@@ -252,10 +252,24 @@ namespace SeguimientoEducativo.Presentacion
                 case "Datos personales":
                     new FrmDatosPersonales(_nombreEstudiante,
                                           _codigoEstudiante)
-                        .ShowDialog();
+                        .Show(this);
                     break;
                 case "Asistencia":
-                    new FrmAsistencia().ShowDialog();
+                    new FrmAsistenciaEstudiante(_nombreEstudiante,
+                                                _codigoEstudiante)
+                        .Show(this);
+                    break;
+                case "Progreso":
+                    new FrmProgreso(_nombreEstudiante, _codigoEstudiante)
+                        .Show(this);
+                    break;
+                case "Observaciones":
+                    new FrmObservaciones(_nombreEstudiante, _codigoEstudiante)
+                        .Show(this);
+                    break;
+                case "Reportes":
+                    new FrmReportes(_nombreEstudiante, _codigoEstudiante)
+                        .Show(this);
                     break;
                 default:
                     MessageBox.Show("Este módulo está en construcción.",

@@ -1,9 +1,8 @@
 using System;
 using System.Windows.Forms;
-using SeguiminrioEducativo.Presentacion;
 using SeguimientoEducativo.Presentacion;
 
-namespace SeGuiminrioEducativo
+namespace SeguimientoEducativo
 {
     internal static class Program
     {
@@ -13,14 +12,15 @@ namespace SeGuiminrioEducativo
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            // Login del docente que entra (ID, nombre y contraseña).
+            // Login del docente que entra (ID, nombre y contrasena).
             var login = new FrmLoginDocente();
             if (login.ShowDialog() == DialogResult.OK)
             {
-                Application.Run(new FrmPrincipal(
-                    login.NombreDocente, login.IdDocente.ToString()));
+                // Despues del login se abre el menu del docente
+                // con las opciones "Lista" e "Info de estudiante".
+                Application.Run(new FrmMenuDocente(
+                    login.NombreDocente, login.IdDocente));
             }
         }
     }
 }
-

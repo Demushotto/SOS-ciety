@@ -8,7 +8,13 @@
     <Compile Update="Presentacion\FrmDatosPersonales.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Presentacion\FrmListaEstudiantes.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Presentacion\FrmLoginDocente.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Presentacion\FrmMenuDocente.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="Presentacion\FrmPrincipal.cs">

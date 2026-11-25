@@ -4,21 +4,15 @@ using System.Windows.Forms;
 using MySqlConnector;
 using SeguimientoEducativo;
 
-namespace SeguiminrioEducativo.Presentacion
+namespace SeguimientoEducativo.Presentacion
 {
     /// <summary>
-    /// Pantalla de inicio de sesi�n del docente que entra al sistema.
-    /// Solicita ID docente, Nombre y Contrase�a, valid�ndose contra la
+    /// Pantalla de inicio de sesion del docente que entra al sistema.
+    /// Solicita ID docente, Nombre y Contrasena, validandose contra la
     /// base de datos (tabla usuario).
     /// </summary>
     public class FrmLoginDocente : Form
     {
-        static readonly Color Navy = Styles.Hex("#0F2A52");
-        static readonly Color Fondo = Styles.Hex("#F4F6FA");
-        static readonly Color Gris = Styles.Hex("#4B5563");
-        static readonly Color Azul = Styles.Hex("#1D4ED8");
-        static readonly Color GrisClaro = Styles.Hex("#E5E7EB");
-
         public int IdDocente { get; private set; }
         public string NombreDocente { get; private set; }
 
@@ -27,53 +21,20 @@ namespace SeguiminrioEducativo.Presentacion
 
         public FrmLoginDocente()
         {
-            Text = "Iniciar sesi�n - Docente - Seguiminrio Educativo";
-            Size = new Size(460, 350);
-            MinimumSize = new Size(420, 310);
+            Text = "Iniciar sesión - Docente - Seguimiento Educativo";
+            Size = new Size(560, 560);
+            MinimumSize = new Size(480, 520);
             StartPosition = FormStartPosition.CenterScreen;
             Font = Styles.F("Segoe UI", 10F);
-            BackColor = Fondo;
+            BackColor = Styles.Fondo;
             MaximizeBox = false;
+            AutoScaleMode = AutoScaleMode.Dpi;
 
-            Controls.Add(Encabezado());
+            var header = CrearEncabezado();
+            var contenido = CrearContenido();
 
-            Controls.Add(Etiqueta("ID docente", 20, 118));
-            Controls.Add(_txtId = new TextBox
-            {
-                Text = "", Left = 190, Top = 113, Width = 200,
-                BackColor = GrisClaro
-            });
-
-            Controls.Add(Etiqueta("Nombre", 20, 168));
-            Controls.Add(_txtNombre = new TextBox
-            {
-                Text = "", Left = 190, Top = 163, Width = 200,
-                BackColor = GrisClaro
-            });
-
-            Controls.Add(Etiqueta("Contrase�a", 20, 218));
-            Controls.Add(_txtPassword = new TextBox
-            {
-                Text = "", Left = 190, Top = 213, Width = 200,
-                BackColor = GrisClaro, PasswordChar = '*',
-                UseSystemPasswordChar = false
-            });
-
-            var btn = new Button
-            {
-                Text = "Ingresar", Dock = DockStyle.Bottom,
-                Height = 42, FlatStyle = FlatStyle.Flat,
-                BackColor = Azul, ForeColor = Color.White,
-                Font = Styles.F("Segoe UI Semibold", 10.5F),
-                Cursor = Cursors.Hand
-            };
-            btn.FlatAppearance.BorderSize = 0;
-            btn.FlatAppearance.MouseOverBackColor =
-                Styles.Hex("#1D66B3");
-            btn.Click += (s, e) => Ingresar();
-            AcceptButton = btn;
-            _btnIngresar = btn;
-            Controls.Add(btn);
+            Controls.Add(contenido); // Fill
+            Controls.Add(header);    // Top
 
             PrefilarDesdeBD();
         }
@@ -84,6 +45,158 @@ namespace SeguiminrioEducativo.Presentacion
             _btnIngresar.Focus();
         }
 
+        // ══════════════════════════════════════════════════════════════
+        //  Interfaz
+        // ══════════════════════════════════════════════════════════════
+        Panel CrearEncabezado()
+        {
+            var p = new Panel
+            {
+                Dock = DockStyle.Top,
+                Height = 104,
+                BackColor = Styles.Navy
+            };
+            p.Controls.Add(Styles.EtiquetaFuerte("Acceso del docente",
+                19F, Color.White, 28, 18));
+            p.Controls.Add(Styles.Etiqueta(
+                "Ingresa tus credenciales para administrar el seguimiento",
+                "Segoe UI", 9.5F, Styles.TextoSuave, 30, 56));
+
+            var icono = new Label
+            {
+                Text = "\uE77B",
+                Font = Styles.F(Styles.Iconos, 26F),
+                ForeColor = Styles.TextoSuave,
+                Dock = DockStyle.Right,
+                Width = 96,
+                TextAlign = ContentAlignment.MiddleCenter,
+                BackColor = Color.Transparent
+            };
+            p.Controls.Add(icono);
+            return p;
+        }
+
+        Panel CrearContenido()
+        {
+            var contenedor = new Panel
+            {
+                Dock = DockStyle.Fill,
+                BackColor = Styles.Fondo,
+                Padding = new Padding(28, 24, 28, 24)
+            };
+
+            var borde = new Panel
+            {
+                Dock = DockStyle.Fill,
+                BackColor = Styles.Borde,
+                Padding = new Padding(1)
+            };
+            var cuerpo = new Panel
+            {
+                Dock = DockStyle.Fill,
+                BackColor = Color.White,
+                Padding = new Padding(28, 22, 28, 22)
+            };
+            borde.Controls.Add(cuerpo);
+            contenedor.Controls.Add(borde);
+
+            var campos = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 1,
+                RowCount = 7,
+                BackColor = Color.White,
+                Margin = new Padding(0),
+                Padding = new Padding(0)
+            };
+            campos.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            campos.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            campos.RowStyles.Add(new RowStyle(SizeType.Absolute, 44F));
+            campos.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            campos.RowStyles.Add(new RowStyle(SizeType.Absolute, 44F));
+            campos.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            campos.RowStyles.Add(new RowStyle(SizeType.Absolute, 44F));
+            campos.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+
+            campos.Controls.Add(CrearEtiqueta("ID docente"), 0, 0);
+
+            _txtId = CrearCampo();
+            _txtId.PlaceholderText = "Ej. 1";
+            campos.Controls.Add(_txtId, 0, 1);
+
+            campos.Controls.Add(CrearEtiqueta("Nombre completo"), 0, 2);
+
+            _txtNombre = CrearCampo();
+            _txtNombre.PlaceholderText = "Nombre y apellido del educador";
+            campos.Controls.Add(_txtNombre, 0, 3);
+
+            campos.Controls.Add(CrearEtiqueta("Contraseña"), 0, 4);
+
+            _txtPassword = CrearCampo();
+            _txtPassword.UseSystemPasswordChar = true;
+            campos.Controls.Add(_txtPassword, 0, 5);
+
+            var pie = new Panel
+            {
+                Dock = DockStyle.Bottom,
+                Height = 102,
+                BackColor = Color.White
+            };
+
+            _btnIngresar = Styles.Boton("Ingresar", Styles.Azul, Color.White);
+            _btnIngresar.Dock = DockStyle.Top;
+            _btnIngresar.Height = 46;
+            _btnIngresar.Click += (s, e) => Ingresar();
+            pie.Controls.Add(_btnIngresar);
+
+            var nota = new Label
+            {
+                Text = "Acceso exclusivo para educadores de la " +
+                       "Fundación Estrellas en la Calle.",
+                Dock = DockStyle.Bottom,
+                Height = 46,
+                AutoSize = false,
+                TextAlign = ContentAlignment.MiddleCenter,
+                ForeColor = Styles.GrisSuave,
+                Font = Styles.F("Segoe UI", 9F),
+                BackColor = Color.Transparent
+            };
+            pie.Controls.Add(nota);
+
+            cuerpo.Controls.Add(campos); // Fill
+            cuerpo.Controls.Add(pie);    // Bottom
+
+            AcceptButton = _btnIngresar;
+            return contenedor;
+        }
+
+        Label CrearEtiqueta(string texto)
+        {
+            return new Label
+            {
+                Text = texto,
+                AutoSize = true,
+                Font = Styles.F("Segoe UI Semibold", 9.5F),
+                ForeColor = Styles.Gris,
+                Margin = new Padding(0, 10, 0, 4),
+                BackColor = Color.Transparent
+            };
+        }
+
+        TextBox CrearCampo()
+        {
+            return new TextBox
+            {
+                Dock = DockStyle.Fill,
+                Font = Styles.F("Segoe UI", 11F),
+                BorderStyle = BorderStyle.FixedSingle,
+                Margin = new Padding(0, 0, 0, 8)
+            };
+        }
+
+        // ══════════════════════════════════════════════════════════════
+        //  Datos y validación
+        // ══════════════════════════════════════════════════════════════
         void PrefilarDesdeBD()
         {
             try
@@ -109,7 +222,7 @@ namespace SeguiminrioEducativo.Presentacion
                     }
                 }
             }
-            catch { /* si falla la BD, dejar los campos vac�os */ }
+            catch { /* si falla la BD, dejar los campos vacios */ }
         }
 
         void Ingresar()
@@ -124,13 +237,19 @@ namespace SeguiminrioEducativo.Presentacion
             }
             if (!int.TryParse(idStr, out int id))
             {
-                MessageBox.Show("El ID docente debe ser num�rico.",
+                MessageBox.Show("El ID docente debe ser numérico.",
+                    Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(_txtNombre.Text))
+            {
+                MessageBox.Show("Ingrese el nombre del docente.",
                     Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
             if (string.IsNullOrEmpty(password))
             {
-                MessageBox.Show("Ingrese la contrase�a.",
+                MessageBox.Show("Ingrese la contraseña.",
                     Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
@@ -145,14 +264,17 @@ namespace SeguiminrioEducativo.Presentacion
                         cmd.Connection = conn;
                         cmd.CommandText =
                             "SELECT id_usuario, nombre, apellido FROM usuario " +
-                            "WHERE id_usuario = @id AND contrasena = @password";
+                            "WHERE id_usuario = @id AND contrasena = @password " +
+                            "AND CONCAT(nombre, ' ', apellido) = @nombre";
                         cmd.Parameters.AddWithValue("@id", id);
                         cmd.Parameters.AddWithValue("@password", password);
+                        cmd.Parameters.AddWithValue("@nombre",
+                            _txtNombre.Text.Trim());
                         using var dr = cmd.ExecuteReader();
                         if (!dr.Read())
                         {
                             MessageBox.Show(
-                                "ID o contrase�a inv�lidos.",
+                                "ID, nombre o contraseña inválidos.",
                                 Text, MessageBoxButtons.OK,
                                 MessageBoxIcon.Information);
                             return;
@@ -160,6 +282,8 @@ namespace SeguiminrioEducativo.Presentacion
                         IdDocente = id;
                         NombreDocente =
                             (dr["nombre"] + " " + dr["apellido"]).ToString();
+                        Sesion.IdDocente = IdDocente;
+                        Sesion.NombreDocente = NombreDocente;
                     }
                 }
             }
@@ -173,40 +297,6 @@ namespace SeguiminrioEducativo.Presentacion
 
             DialogResult = DialogResult.OK;
             Close();
-        }
-
-        Panel Encabezado()
-        {
-            var p = new Panel { Dock = DockStyle.Top, Height = 84,
-                                BackColor = Navy };
-            p.Controls.Add(Etiqueta("Iniciar sesi�n", "Segoe UI Semibold",
-                                    18F, Color.White, 24, 14));
-            p.Controls.Add(Etiqueta("Seguiminrio Educativo", "Segoe UI",
-                                    9F, Styles.Hex("#B8C4DA"), 24, 48));
-            return p;
-        }
-
-        Label Etiqueta(string texto, string fuente, float tamano,
-                       Color color, int x, int y)
-        {
-            return new Label
-            {
-                Text = texto, Font = Styles.F(fuente, tamano),
-                ForeColor = color, AutoSize = true,
-                BackColor = Color.Transparent,
-                Location = new Point(x, y)
-            };
-        }
-
-        Label Etiqueta(string texto, int x, int y)
-        {
-            return new Label
-            {
-                Text = texto, Font = Styles.F("Segoe UI", 10F),
-                ForeColor = Gris, AutoSize = true,
-                BackColor = Color.Transparent,
-                Location = new Point(x, y)
-            };
         }
     }
 }

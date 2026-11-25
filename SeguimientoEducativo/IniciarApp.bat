@@ -1,18 +1,20 @@
 @echo off
-REM === Iniciador de Seguiminrio Educativo ===
-REM Cada clic reconstruye y ejecuta la aplicación
-REM (login del docente -> página principal).
+chcp 65001 >nul
+title Seguimiento Educativo
+REM === Iniciador de Seguimiento Educativo ===
+REM Cada clic reconstruye y ejecuta la aplicacion
+REM (login del docente -> menu docente -> estudiantes).
 
 cd /d "%~dp0"
 
-echo Construyendo Seguiminrio Educativo...
+echo Construyendo Seguimiento Educativo...
 dotnet build SeguimientoEducativo.csproj -v minimal
 if errorlevel 1 (
     echo.
-    echo Error: no se pudo construir la aplicación.
+    echo Error: no se pudo construir la aplicacion.
     pause
     exit /b 1
 )
 
-echo Iniciando Seguiminrio Educativo...
-start "" "SeguimientoEducativo.exe"
+echo Iniciando Seguimiento Educativo...
+dotnet run --no-build

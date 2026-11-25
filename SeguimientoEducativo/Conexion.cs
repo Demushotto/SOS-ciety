@@ -21,7 +21,8 @@ namespace SeguimientoEducativo
             get
             {
                 return $"Server={Server};Port={Port};Database={Database};" +
-                       $"User ID={User};Password={Password};SslMode=none;";
+                       $"User ID={User};Password={Password};SslMode=none;" +
+                       $"Charset=utf8mb4;";
             }
         }
 

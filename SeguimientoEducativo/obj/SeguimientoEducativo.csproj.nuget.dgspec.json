@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\akums\\Downloads\\SeguimientoEducativo\\SeguimientoEducativo.csproj": {}
+    "C:\\Users\\akums\\Documents\\SeguimientoEducativo\\SeguimientoEducativo.csproj": {}
   },
   "projects": {
-    "C:\\Users\\akums\\Downloads\\SeguimientoEducativo\\SeguimientoEducativo.csproj": {
+    "C:\\Users\\akums\\Documents\\SeguimientoEducativo\\SeguimientoEducativo.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\akums\\Downloads\\SeguimientoEducativo\\SeguimientoEducativo.csproj",
+        "projectUniqueName": "C:\\Users\\akums\\Documents\\SeguimientoEducativo\\SeguimientoEducativo.csproj",
         "projectName": "SeguimientoEducativo",
-        "projectPath": "C:\\Users\\akums\\Downloads\\SeguimientoEducativo\\SeguimientoEducativo.csproj",
+        "projectPath": "C:\\Users\\akums\\Documents\\SeguimientoEducativo\\SeguimientoEducativo.csproj",
         "packagesPath": "C:\\Users\\akums\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\akums\\Downloads\\SeguimientoEducativo\\obj\\",
+        "outputPath": "C:\\Users\\akums\\Documents\\SeguimientoEducativo\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
