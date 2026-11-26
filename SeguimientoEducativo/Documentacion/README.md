@@ -15,22 +15,27 @@ C:\Users\akums\Documents\SeguimientoEducativo
 - Login del estudiante por **nombre completo + código**.
 - Menú principal del estudiante (`FrmPrincipal`).
 - Módulo **Datos personales** (datos reales de `estudiante` + cursos).
-- Módulo **Asistencia** (todos los estudiantes, guardar por curso y día).
+- Módulo **Asistencia** (registro diario del docente y consulta individual
+  por materia desde la ficha del estudiante).
+- Módulo **Cursos** (cursos inscritos, actividades por semana, inscripción
+  a cursos disponibles y registro de actividades).
+- Módulo **Observaciones** (historial y nuevas observaciones asociadas a
+  una materia y al educador en sesión).
 - Módulo **Progreso** (evaluaciones y promedio).
+- Módulo **Reportes** (asistencia, evaluaciones y vista previa de impresión).
 - `Sesion.cs` con el docente que inició sesión.
 - Estilos compartidos en `Presentacion/Styles.cs`.
 - Base reimportada con acentos correctos (María, José, López, etc.).
 
-## Lo que falta repartir
+## Piezas de datos pendientes de centralizar
 
-| Responsable | Módulo | Archivos que debe crear |
-|---|---|---|
-| Compañero/a A | Observaciones | `Presentacion/FrmObservaciones.cs` y, si hace falta, `Presentacion/FrmNuevaObservacion.cs` |
-| Compañero/a B | Cursos | `Presentacion/FrmCursos.cs` y, si hace falta, `Presentacion/FrmCursoDetalle.cs` / `FrmInscribirCurso.cs` |
-| Amigo/a C | Lógica interna | `Datos/Modelos.cs`, `Datos/ResultadoOperacion.cs`, `Datos/Validador.cs`, `Datos/RepositorioEstudiantes.cs`, `Datos/RepositorioCursos.cs`, `Datos/RepositorioObservaciones.cs` |
+Los formularios de Cursos y Observaciones ya están conectados al menú.
+El módulo Cursos usa `Datos/RepositorioCursos.cs`; todavía se pueden
+centralizar las consultas de estudiante y observaciones en repositorios
+dedicados si se continúa el refactor de la capa de datos.
 
-> `Sesion.cs` ya está creado en la raíz del proyecto y ya se llena al
-> iniciar sesión. El amigo de lógica debe usarlo, no volver a crearlo.
+`Sesion.cs` ya se llena al iniciar sesión y se usa para asociar nuevas
+observaciones con el educador actual.
 
 ## Reglas para todos
 

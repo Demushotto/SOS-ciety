@@ -9,9 +9,10 @@ namespace SeguimientoEducativo.Presentacion
 {
     /// <summary>
     /// Menú principal del docente después de iniciar sesión.
-    /// Ofrece dos opciones: "Lista" (pasar lista / ver listado de
-    /// estudiantes) e "Info de estudiante" (acceso al menú principal
-    /// con módulos de datos personales, progreso, etc.).
+    /// Ofrece opciones: "Lista" (ver listado de estudiantes),
+    /// "Admin" (acceso completo para administrar el sistema) e
+    /// "Info de estudiante" (ingresar con nombre y código).
+    /// El menú Admin hereda todas las capacidades del docente.
     /// </summary>
     public class FrmMenuDocente : Form
     {
@@ -95,7 +96,20 @@ namespace SeguimientoEducativo.Presentacion
                     (s, e) => AbrirLista()),
                 0, 0);
 
-            // Tarjeta 2 – Info de estudiante
+// Tarjeta 2 – Admin (hereda todo de docente)
+            contenedor.Controls.Add(
+                CrearTarjeta("\uE7AD",             // icono admin / llave
+                    "Admin",
+                    "Acceso completo al sistema:\n" +
+                    "- Ver docentes y sus materias.\n" +
+                    "- Crear nuevas materias.\n" +
+                    "- Añadir nuevos estudiantes.\n" +
+                    "- Ver y gestionar todo el sistema.",
+                    Rojo,
+                    (s, e) => AbrirAdmin()),
+                1, 0);
+
+// Tarjeta 3 – Info de estudiante
             contenedor.Controls.Add(
                 CrearTarjeta("\uE72E",             // icono candado / acceso
                     "Info de estudiante",
@@ -104,7 +118,7 @@ namespace SeguimientoEducativo.Presentacion
                     "menú de información personal.",
                     Rojo,
                     (s, e) => AbrirLoginEstudiante()),
-                1, 0);
+                2, 0);
 
             // ── Barra inferior ──
             var barra = new StatusStrip { BackColor = Hex("#EEF1F6") };
@@ -180,6 +194,14 @@ namespace SeguimientoEducativo.Presentacion
         void AbrirLoginEstudiante()
         {
             AbrirVentana(new FrmLoginEstudiante());
+        }
+
+        // ═══════════════════════════════════════════════════════════════
+        //  Acción: Menú Admin (hereda todo de docente + más permisos)
+        // ═══════════════════════════════════════════════════════════════
+        void AbrirAdmin()
+        {
+            AbrirVentana(new FrmAdmin(_nombreDocente, _idDocente));
         }
 
         /// <summary>

@@ -15,16 +15,19 @@ namespace SeguimientoEducativo.Presentacion
     {
         readonly string _nombreDocente;
         readonly int _idDocente;
+        readonly bool _esAdmin;
 
         DataGridView _grid;
         TextBox _txtBuscar;
         Label _lblTotal;
         Label _lblResumen;
 
-        public FrmListaEstudiantes(string nombreDocente, int idDocente)
+        public FrmListaEstudiantes(string nombreDocente, int idDocente,
+                                   bool esAdmin = false)
         {
             _nombreDocente = nombreDocente ?? "";
             _idDocente = idDocente;
+            _esAdmin = esAdmin;
 
             Text = "Lista de estudiantes - Seguimiento Educativo";
             Size = new Size(1180, 760);
@@ -70,11 +73,8 @@ namespace SeguimientoEducativo.Presentacion
             var menu = new MenuStrip { BackColor = Color.White };
 
             var archivo = new ToolStripMenuItem("Archivo");
-            archivo.DropDownItems.Add("Volver al menú", null,
+            archivo.DropDownItems.Add("Cerrar sesión", null,
                 (s, e) => Close());
-            archivo.DropDownItems.Add(new ToolStripSeparator());
-            archivo.DropDownItems.Add("Salir", null,
-                (s, e) => Application.Exit());
             menu.Items.Add(archivo);
 
             var ver = new ToolStripMenuItem("Ver");
@@ -106,7 +106,7 @@ namespace SeguimientoEducativo.Presentacion
         {
             var p = new Panel { Dock = DockStyle.Fill, BackColor = Styles.Navy };
 
-            var btnSalir = BotonNav("\uE72B", "Volver al menú", false);
+            var btnSalir = BotonNav("\uE7E8", "Cerrar sesión", false);
             btnSalir.Dock = DockStyle.Bottom;
             btnSalir.Height = 48;
             btnSalir.Click += (s, e) => Close();
@@ -117,14 +117,23 @@ namespace SeguimientoEducativo.Presentacion
             btnAsistencia.Click += (s, e) => AbrirAsistencia();
             p.Controls.Add(btnAsistencia);
 
+            // Solo el administrador ve Docentes y Materias.
+            if (_esAdmin)
+            {
+                var btnMaterias = BotonNav("\uE8F1", "Materias", false);
+                btnMaterias.Dock = DockStyle.Top;
+                btnMaterias.Click += (s, e) => AbrirMaterias();
+                p.Controls.Add(btnMaterias);
+
+                var btnDocentes = BotonNav("\uE716", "Docentes", false);
+                btnDocentes.Dock = DockStyle.Top;
+                btnDocentes.Click += (s, e) => AbrirDocentes();
+                p.Controls.Add(btnDocentes);
+            }
+
             var btnLista = BotonNav("\uE716", "Lista de estudiantes", true);
             btnLista.Dock = DockStyle.Top;
             p.Controls.Add(btnLista);
-
-            var btnInicio = BotonNav("\uE80F", "Inicio", false);
-            btnInicio.Dock = DockStyle.Top;
-            btnInicio.Click += (s, e) => Close();
-            p.Controls.Add(btnInicio);
 
             return p;
         }
@@ -407,6 +416,13 @@ namespace SeguimientoEducativo.Presentacion
                 BackColor = Color.White
             };
 
+            var btnAgregar = Styles.Boton("Añadir estudiante",
+                Styles.Verde, Color.White);
+            btnAgregar.Width = 160;
+            btnAgregar.Margin = new Padding(8, 0, 0, 0);
+            btnAgregar.Click += (s, e) => AbrirAgregarEstudiante();
+            acciones.Controls.Add(btnAgregar);
+
             var btnInfo = Styles.Boton("Ver información",
                 Styles.Azul, Color.White);
             btnInfo.Width = 160;
@@ -436,7 +452,8 @@ namespace SeguimientoEducativo.Presentacion
             { ForeColor = Styles.Verde });
             barra.Items.Add(new ToolStripStatusLabel("Conectado a MySQL"));
             barra.Items.Add(new ToolStripStatusLabel { Spring = true });
-            barra.Items.Add(new ToolStripStatusLabel("Docente: " + _nombreDocente));
+            barra.Items.Add(new ToolStripStatusLabel(
+                (_esAdmin ? "Administrador: " : "Docente: ") + _nombreDocente));
             return barra;
         }
 
@@ -544,6 +561,39 @@ namespace SeguimientoEducativo.Presentacion
             Hide();
             var frm = new FrmAsistencia();
             frm.FormClosed += (s, e) => { Show(); Activate(); };
+            frm.Show();
+        }
+
+        void AbrirAgregarEstudiante()
+        {
+            using var dlg = new FrmAgregarEstudiante();
+            if (dlg.ShowDialog(this) == DialogResult.OK)
+                CargarEstudiantes();
+        }
+
+        void AbrirDocentes()
+        {
+            Hide();
+            var frm = new FrmDocentes(_nombreDocente, _idDocente);
+            frm.FormClosed += (s, e) =>
+            {
+                Show();
+                Activate();
+                CargarEstudiantes();
+            };
+            frm.Show();
+        }
+
+        void AbrirMaterias()
+        {
+            Hide();
+            var frm = new FrmMaterias(_nombreDocente, _idDocente);
+            frm.FormClosed += (s, e) =>
+            {
+                Show();
+                Activate();
+                CargarEstudiantes();
+            };
             frm.Show();
         }
     }

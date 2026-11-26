@@ -7,23 +7,28 @@ using SeguimientoEducativo;
 namespace SeguimientoEducativo.Presentacion
 {
     /// <summary>
-    /// Pantalla de inicio de sesion del docente que entra al sistema.
-    /// Solicita ID docente, Nombre y Contrasena, validandose contra la
-    /// base de datos (tabla usuario).
+    /// Inicio de sesión para Docente o Administrador.
+    /// Acepta el ID numérico o el correo electrónico junto con la
+    /// contraseña. Valida el rol seleccionado en la pantalla anterior.
     /// </summary>
     public class FrmLoginDocente : Form
     {
         public int IdDocente { get; private set; }
         public string NombreDocente { get; private set; }
+        public bool EsAdmin { get; private set; }
 
-        TextBox _txtId, _txtNombre, _txtPassword;
+        TextBox _txtUsuario, _txtPassword;
         Button _btnIngresar;
 
-        public FrmLoginDocente()
+        public FrmLoginDocente(bool esAdmin)
         {
-            Text = "Iniciar sesión - Docente - Seguimiento Educativo";
-            Size = new Size(560, 560);
-            MinimumSize = new Size(480, 520);
+            EsAdmin = esAdmin;
+
+            Text = "Iniciar sesión - " +
+                (esAdmin ? "Administrador" : "Docente") +
+                " - Seguimiento Educativo";
+            Size = new Size(560, 520);
+            MinimumSize = new Size(480, 480);
             StartPosition = FormStartPosition.CenterScreen;
             Font = Styles.F("Segoe UI", 10F);
             BackColor = Styles.Fondo;
@@ -35,14 +40,12 @@ namespace SeguimientoEducativo.Presentacion
 
             Controls.Add(contenido); // Fill
             Controls.Add(header);    // Top
-
-            PrefilarDesdeBD();
         }
 
         protected override void OnShown(EventArgs e)
         {
             base.OnShown(e);
-            _btnIngresar.Focus();
+            _txtUsuario.Focus();
         }
 
         // ══════════════════════════════════════════════════════════════
@@ -56,15 +59,16 @@ namespace SeguimientoEducativo.Presentacion
                 Height = 104,
                 BackColor = Styles.Navy
             };
-            p.Controls.Add(Styles.EtiquetaFuerte("Acceso del docente",
+            p.Controls.Add(Styles.EtiquetaFuerte(
+                EsAdmin ? "Acceso del administrador" : "Acceso del docente",
                 19F, Color.White, 28, 18));
             p.Controls.Add(Styles.Etiqueta(
-                "Ingresa tus credenciales para administrar el seguimiento",
+                "Ingresa tu ID o correo y tu contraseña",
                 "Segoe UI", 9.5F, Styles.TextoSuave, 30, 56));
 
             var icono = new Label
             {
-                Text = "\uE77B",
+                Text = EsAdmin ? "\uE7AD" : "\uE77B",
                 Font = Styles.F(Styles.Iconos, 26F),
                 ForeColor = Styles.TextoSuave,
                 Dock = DockStyle.Right,
@@ -104,7 +108,7 @@ namespace SeguimientoEducativo.Presentacion
             {
                 Dock = DockStyle.Fill,
                 ColumnCount = 1,
-                RowCount = 7,
+                RowCount = 5,
                 BackColor = Color.White,
                 Margin = new Padding(0),
                 Padding = new Padding(0)
@@ -114,27 +118,19 @@ namespace SeguimientoEducativo.Presentacion
             campos.RowStyles.Add(new RowStyle(SizeType.Absolute, 44F));
             campos.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             campos.RowStyles.Add(new RowStyle(SizeType.Absolute, 44F));
-            campos.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-            campos.RowStyles.Add(new RowStyle(SizeType.Absolute, 44F));
             campos.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
 
-            campos.Controls.Add(CrearEtiqueta("ID docente"), 0, 0);
+            campos.Controls.Add(CrearEtiqueta("ID o correo electrónico"), 0, 0);
 
-            _txtId = CrearCampo();
-            _txtId.PlaceholderText = "Ej. 1";
-            campos.Controls.Add(_txtId, 0, 1);
+            _txtUsuario = CrearCampo();
+            _txtUsuario.PlaceholderText = "Ej. 1 o correo@estrellasenlacalle.org";
+            campos.Controls.Add(_txtUsuario, 0, 1);
 
-            campos.Controls.Add(CrearEtiqueta("Nombre completo"), 0, 2);
-
-            _txtNombre = CrearCampo();
-            _txtNombre.PlaceholderText = "Nombre y apellido del educador";
-            campos.Controls.Add(_txtNombre, 0, 3);
-
-            campos.Controls.Add(CrearEtiqueta("Contraseña"), 0, 4);
+            campos.Controls.Add(CrearEtiqueta("Contraseña"), 0, 2);
 
             _txtPassword = CrearCampo();
             _txtPassword.UseSystemPasswordChar = true;
-            campos.Controls.Add(_txtPassword, 0, 5);
+            campos.Controls.Add(_txtPassword, 0, 3);
 
             var pie = new Panel
             {
@@ -151,8 +147,9 @@ namespace SeguimientoEducativo.Presentacion
 
             var nota = new Label
             {
-                Text = "Acceso exclusivo para educadores de la " +
-                       "Fundación Estrellas en la Calle.",
+                Text = EsAdmin
+                    ? "Acceso exclusivo para administradores del sistema."
+                    : "Acceso exclusivo para educadores de la Fundación.",
                 Dock = DockStyle.Bottom,
                 Height = 46,
                 AutoSize = false,
@@ -197,95 +194,72 @@ namespace SeguimientoEducativo.Presentacion
         // ══════════════════════════════════════════════════════════════
         //  Datos y validación
         // ══════════════════════════════════════════════════════════════
-        void PrefilarDesdeBD()
-        {
-            try
-            {
-                using (var conn = Conexion.Abrir())
-                {
-                    conn.Open();
-                    using (var cmd = new MySqlCommand())
-                    {
-                        cmd.Connection = conn;
-                        cmd.CommandText =
-                            "SELECT id_usuario, nombre, apellido, contrasena " +
-                            "FROM usuario ORDER BY id_usuario LIMIT 1";
-                        using var dr = cmd.ExecuteReader();
-                        if (dr.Read())
-                        {
-                            IdDocente = Convert.ToInt32(dr["id_usuario"]);
-                            _txtId.Text = IdDocente.ToString();
-                            _txtNombre.Text =
-                                (dr["nombre"] + " " + dr["apellido"]).ToString();
-                            _txtPassword.Text = dr["contrasena"].ToString();
-                        }
-                    }
-                }
-            }
-            catch { /* si falla la BD, dejar los campos vacios */ }
-        }
-
         void Ingresar()
         {
-            string idStr = _txtId.Text.Trim();
+            string usuario = (_txtUsuario.Text ?? "").Trim();
             string password = _txtPassword.Text.Trim();
-            if (string.IsNullOrEmpty(idStr))
+
+            if (string.IsNullOrEmpty(usuario))
             {
-                MessageBox.Show("Ingrese el ID docente.",
+                MessageBox.Show("Ingrese su ID o correo electrónico.",
                     Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-            if (!int.TryParse(idStr, out int id))
-            {
-                MessageBox.Show("El ID docente debe ser numérico.",
-                    Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-            if (string.IsNullOrWhiteSpace(_txtNombre.Text))
-            {
-                MessageBox.Show("Ingrese el nombre del docente.",
-                    Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                _txtUsuario.Focus();
                 return;
             }
             if (string.IsNullOrEmpty(password))
             {
-                MessageBox.Show("Ingrese la contraseña.",
+                MessageBox.Show("Ingrese su contraseña.",
                     Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                _txtPassword.Focus();
                 return;
             }
 
+            string rolEsperado = EsAdmin ? "admin" : "docente";
+
             try
             {
-                using (var conn = Conexion.Abrir())
+                using var conn = Conexion.Abrir();
+                conn.Open();
+                using var cmd = new MySqlCommand(
+                    "SELECT id_usuario, nombre, apellido, correo, rol " +
+                    "FROM usuario " +
+                    "WHERE (id_usuario = @id OR correo = @correo) " +
+                    "  AND contrasena = @password LIMIT 1", conn);
+                cmd.Parameters.AddWithValue("@id",
+                    int.TryParse(usuario, out int id) ? id : 0);
+                cmd.Parameters.AddWithValue("@correo", usuario);
+                cmd.Parameters.AddWithValue("@password", password);
+
+                using var dr = cmd.ExecuteReader();
+                if (!dr.Read())
                 {
-                    conn.Open();
-                    using (var cmd = new MySqlCommand())
-                    {
-                        cmd.Connection = conn;
-                        cmd.CommandText =
-                            "SELECT id_usuario, nombre, apellido FROM usuario " +
-                            "WHERE id_usuario = @id AND contrasena = @password " +
-                            "AND CONCAT(nombre, ' ', apellido) = @nombre";
-                        cmd.Parameters.AddWithValue("@id", id);
-                        cmd.Parameters.AddWithValue("@password", password);
-                        cmd.Parameters.AddWithValue("@nombre",
-                            _txtNombre.Text.Trim());
-                        using var dr = cmd.ExecuteReader();
-                        if (!dr.Read())
-                        {
-                            MessageBox.Show(
-                                "ID, nombre o contraseña inválidos.",
-                                Text, MessageBoxButtons.OK,
-                                MessageBoxIcon.Information);
-                            return;
-                        }
-                        IdDocente = id;
-                        NombreDocente =
-                            (dr["nombre"] + " " + dr["apellido"]).ToString();
-                        Sesion.IdDocente = IdDocente;
-                        Sesion.NombreDocente = NombreDocente;
-                    }
+                    MessageBox.Show(
+                        "ID/correo o contraseña incorrectos.",
+                        Text, MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                    return;
                 }
+
+                string rol = dr["rol"].ToString();
+                if (!string.Equals(rol, rolEsperado,
+                        StringComparison.OrdinalIgnoreCase))
+                {
+                    MessageBox.Show(
+                        EsAdmin
+                            ? "Esta cuenta no tiene permisos de administrador."
+                            : "Esta cuenta es de administrador. " +
+                              "Selecciona Administrador en la pantalla anterior.",
+                        Text, MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                    return;
+                }
+
+                IdDocente = Convert.ToInt32(dr["id_usuario"]);
+                NombreDocente =
+                    (dr["nombre"] + " " + dr["apellido"]).ToString();
+                Sesion.IdDocente = IdDocente;
+                Sesion.NombreDocente = NombreDocente;
+                Sesion.EsAdmin = EsAdmin;
             }
             catch (Exception ex)
             {

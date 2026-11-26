@@ -259,6 +259,10 @@ namespace SeguimientoEducativo.Presentacion
                                                 _codigoEstudiante)
                         .Show(this);
                     break;
+                case "Cursos":
+                    new FrmCursos(_nombreEstudiante, _codigoEstudiante)
+                        .Show(this);
+                    break;
                 case "Progreso":
                     new FrmProgreso(_nombreEstudiante, _codigoEstudiante)
                         .Show(this);

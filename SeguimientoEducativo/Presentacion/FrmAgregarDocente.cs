@@ -1,0 +1,236 @@
+using System;
+using System.Drawing;
+using System.Windows.Forms;
+using MySqlConnector;
+using SeguimientoEducativo;
+
+namespace SeguimientoEducativo.Presentacion
+{
+    /// <summary>
+    /// Formulario para registrar un docente nuevo (tabla usuario,
+    /// rol 'docente').
+    /// </summary>
+    public class FrmAgregarDocente : Form
+    {
+        TextBox _txtNombre, _txtApellido, _txtCorreo, _txtPassword;
+
+        public FrmAgregarDocente()
+        {
+            Text = "Añadir nuevo docente";
+            Size = new Size(580, 560);
+            MinimumSize = new Size(520, 520);
+            StartPosition = FormStartPosition.CenterParent;
+            Font = Styles.F("Segoe UI", 10F);
+            BackColor = Styles.Fondo;
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
+            AutoScaleMode = AutoScaleMode.Dpi;
+
+            var header = CrearEncabezado();
+            var contenido = CrearContenido();
+
+            Controls.Add(contenido); // Fill
+            Controls.Add(header);    // Top
+        }
+
+        Panel CrearEncabezado()
+        {
+            var p = new Panel
+            {
+                Dock = DockStyle.Top,
+                Height = 88,
+                BackColor = Styles.Navy
+            };
+            p.Controls.Add(Styles.EtiquetaFuerte("Nuevo docente",
+                18F, Color.White, 28, 16));
+            p.Controls.Add(Styles.Etiqueta(
+                "El docente podrá iniciar sesión con su ID o correo",
+                "Segoe UI", 9.5F, Styles.TextoSuave, 30, 50));
+            return p;
+        }
+
+        Panel CrearContenido()
+        {
+            var contenedor = new Panel
+            {
+                Dock = DockStyle.Fill,
+                BackColor = Styles.Fondo,
+                Padding = new Padding(28, 20, 28, 20)
+            };
+
+            var borde = new Panel
+            {
+                Dock = DockStyle.Fill,
+                BackColor = Styles.Borde,
+                Padding = new Padding(1)
+            };
+            var cuerpo = new Panel
+            {
+                Dock = DockStyle.Fill,
+                BackColor = Color.White,
+                Padding = new Padding(24, 18, 24, 18)
+            };
+            borde.Controls.Add(cuerpo);
+            contenedor.Controls.Add(borde);
+
+            var campos = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 1,
+                RowCount = 8,
+                BackColor = Color.White,
+                Margin = new Padding(0),
+                Padding = new Padding(0)
+            };
+            campos.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            for (int i = 0; i < 4; i++)
+            {
+                campos.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+                campos.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
+            }
+
+            campos.Controls.Add(CrearEtiqueta("Nombre(s) *"), 0, 0);
+            _txtNombre = CrearCampo("Nombres del docente");
+            campos.Controls.Add(_txtNombre, 0, 1);
+
+            campos.Controls.Add(CrearEtiqueta("Apellido(s) *"), 0, 2);
+            _txtApellido = CrearCampo("Apellidos del docente");
+            campos.Controls.Add(_txtApellido, 0, 3);
+
+            campos.Controls.Add(CrearEtiqueta("Correo electrónico *"), 0, 4);
+            _txtCorreo = CrearCampo("docente@estrellasenlacalle.org");
+            campos.Controls.Add(_txtCorreo, 0, 5);
+
+            campos.Controls.Add(CrearEtiqueta("Contraseña *"), 0, 6);
+            _txtPassword = CrearCampo("Contraseña de acceso");
+            _txtPassword.UseSystemPasswordChar = true;
+            campos.Controls.Add(_txtPassword, 0, 7);
+
+            var pie = new Panel
+            {
+                Dock = DockStyle.Bottom,
+                Height = 56,
+                BackColor = Color.White
+            };
+
+            var acciones = new FlowLayoutPanel
+            {
+                Dock = DockStyle.Right,
+                FlowDirection = FlowDirection.LeftToRight,
+                WrapContents = false,
+                AutoSize = true,
+                BackColor = Color.White
+            };
+
+            var btnCancelar = Styles.BotonContorno("Cancelar",
+                Styles.Borde, Styles.Navy);
+            btnCancelar.Width = 120;
+            btnCancelar.DialogResult = DialogResult.Cancel;
+            acciones.Controls.Add(btnCancelar);
+
+            var btnGuardar = Styles.Boton("Guardar docente",
+                Styles.Azul, Color.White);
+            btnGuardar.Width = 180;
+            btnGuardar.Margin = new Padding(8, 0, 0, 0);
+            btnGuardar.Click += (s, e) => Guardar();
+            acciones.Controls.Add(btnGuardar);
+
+            pie.Controls.Add(acciones);
+
+            cuerpo.Controls.Add(campos); // Fill
+            cuerpo.Controls.Add(pie);    // Bottom
+
+            AcceptButton = btnGuardar;
+            CancelButton = btnCancelar;
+            return contenedor;
+        }
+
+        Label CrearEtiqueta(string texto)
+        {
+            return new Label
+            {
+                Text = texto,
+                AutoSize = true,
+                Font = Styles.F("Segoe UI Semibold", 9.5F),
+                ForeColor = Styles.Gris,
+                Margin = new Padding(0, 8, 0, 3),
+                BackColor = Color.Transparent
+            };
+        }
+
+        TextBox CrearCampo(string placeholder)
+        {
+            return new TextBox
+            {
+                Dock = DockStyle.Fill,
+                Font = Styles.F("Segoe UI", 10.5F),
+                BorderStyle = BorderStyle.FixedSingle,
+                PlaceholderText = placeholder,
+                Margin = new Padding(0, 0, 0, 6)
+            };
+        }
+
+        void Guardar()
+        {
+            string nombre = (_txtNombre.Text ?? "").Trim();
+            string apellido = (_txtApellido.Text ?? "").Trim();
+            string correo = (_txtCorreo.Text ?? "").Trim();
+            string password = _txtPassword.Text ?? "";
+
+            if (nombre.Length == 0 || apellido.Length == 0)
+            {
+                MessageBox.Show("Ingresa el nombre y el apellido.",
+                    Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            if (correo.Length == 0 || !correo.Contains("@"))
+            {
+                MessageBox.Show("Ingresa un correo electrónico válido.",
+                    Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                _txtCorreo.Focus();
+                return;
+            }
+            if (password.Trim().Length < 4)
+            {
+                MessageBox.Show(
+                    "La contraseña debe tener al menos 4 caracteres.",
+                    Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                _txtPassword.Focus();
+                return;
+            }
+
+            try
+            {
+                using var conn = Conexion.Abrir();
+                conn.Open();
+                using var cmd = new MySqlCommand(
+                    "INSERT INTO usuario " +
+                    "(nombre, apellido, correo, contrasena, rol) " +
+                    "VALUES (@nombre, @apellido, @correo, @password, 'docente')",
+                    conn);
+                cmd.Parameters.AddWithValue("@nombre", nombre);
+                cmd.Parameters.AddWithValue("@apellido", apellido);
+                cmd.Parameters.AddWithValue("@correo", correo);
+                cmd.Parameters.AddWithValue("@password", password.Trim());
+                cmd.ExecuteNonQuery();
+
+                MessageBox.Show("Docente registrado correctamente.",
+                    Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                DialogResult = DialogResult.OK;
+                Close();
+            }
+            catch (MySqlException ex) when (ex.Number == 1062)
+            {
+                MessageBox.Show(
+                    "Ya existe un usuario con ese correo.",
+                    Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "No se pudo guardar el docente:\n" + ex.Message,
+                    Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+    }
+}

@@ -25,6 +25,8 @@ sus actividades y permitir inscribirlo en otro curso disponible.
 - Impedir duplicados.
 - Refrescar la lista después de inscribir.
 - Mostrar estado vacío si no tiene cursos.
+- Registrar una actividad en el curso seleccionado. La semana y el año
+  se calculan a partir de la fecha, sin agregar columnas a la base.
 
 ### Opcional (solo si sobra tiempo)
 
@@ -297,6 +299,8 @@ la restricción. Es mejor intentar el `INSERT` y capturar el error.
 - [ ] Luis (`SOS-00001`) muestra **2 cursos**: Apoyo escolar y Música.
 - [ ] Apoyo escolar muestra **4 actividades**.
 - [ ] Música muestra el estado “Sin actividades registradas”.
+- [ ] Se puede registrar una actividad y verla en la semana/año
+      correspondientes a su fecha.
 - [ ] Los nombres con tildes se ven bien: “nivelación”, “música”,
       “panadería”, “carpintería”.
 - [ ] “Inscribir en curso” muestra solo cursos no inscritos.

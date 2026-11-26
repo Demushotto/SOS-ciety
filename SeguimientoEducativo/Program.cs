@@ -12,14 +12,20 @@ namespace SeguimientoEducativo
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            // Login del docente que entra (ID, nombre y contrasena).
-            var login = new FrmLoginDocente();
-            if (login.ShowDialog() == DialogResult.OK)
+            // Ciclo de sesión: seleccionar rol -> iniciar sesión -> lista.
+            // Al cerrar la lista se vuelve a la selección de rol.
+            while (true)
             {
-                // Despues del login se abre el menu del docente
-                // con las opciones "Lista" e "Info de estudiante".
-                Application.Run(new FrmMenuDocente(
-                    login.NombreDocente, login.IdDocente));
+                var seleccion = new FrmSeleccionRol();
+                if (seleccion.ShowDialog() != DialogResult.OK)
+                    return;
+
+                var login = new FrmLoginDocente(seleccion.EsAdmin);
+                if (login.ShowDialog() != DialogResult.OK)
+                    continue;
+
+                Application.Run(new FrmListaEstudiantes(
+                    login.NombreDocente, login.IdDocente, seleccion.EsAdmin));
             }
         }
     }
