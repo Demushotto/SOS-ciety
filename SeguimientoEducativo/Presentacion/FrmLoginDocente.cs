@@ -63,7 +63,7 @@ namespace SeguimientoEducativo.Presentacion
                 EsAdmin ? "Acceso del administrador" : "Acceso del docente",
                 19F, Color.White, 28, 18));
             p.Controls.Add(Styles.Etiqueta(
-                "Ingresa tu ID o correo y tu contraseña",
+                "Ingresa tu ID numérico o correo (no tu nombre) y tu contraseña",
                 "Segoe UI", 9.5F, Styles.TextoSuave, 30, 56));
 
             var icono = new Label
@@ -234,7 +234,9 @@ namespace SeguimientoEducativo.Presentacion
                 if (!dr.Read())
                 {
                     MessageBox.Show(
-                        "ID/correo o contraseña incorrectos.",
+                        "ID/correo o contraseña incorrectos.\n\n" +
+                        "Usa tu ID numérico (por ejemplo, 1) o tu correo " +
+                        "completo; no escribas tu nombre.",
                         Text, MessageBoxButtons.OK,
                         MessageBoxIcon.Information);
                     return;
@@ -264,7 +266,7 @@ namespace SeguimientoEducativo.Presentacion
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    "No se pudo conectar a la base de datos:\n" + ex.Message,
+                    Conexion.MensajeError(ex),
                     Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }

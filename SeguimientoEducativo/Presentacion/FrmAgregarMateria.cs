@@ -217,7 +217,7 @@ namespace SeguimientoEducativo.Presentacion
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    "No se pudo guardar la materia:\n" + ex.Message,
+                    "No se pudo guardar la materia:\n" + Conexion.MensajeError(ex),
                     Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }

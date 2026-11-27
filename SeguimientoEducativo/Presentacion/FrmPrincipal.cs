@@ -16,6 +16,7 @@ namespace SeguimientoEducativo.Presentacion
         static readonly Color Amarillo = Hex("#F5B800");
         const string Iconos = "Segoe MDL2 Assets";
         readonly string _nombreEstudiante, _codigoEstudiante;
+        Form _moduloAbierto;
 
         public FrmPrincipal(string nombre, string codigo)
         {
@@ -247,39 +248,51 @@ namespace SeguimientoEducativo.Presentacion
 
         void AbrirModulo(string modulo)
         {
+            if (_moduloAbierto != null && !_moduloAbierto.IsDisposed)
+            {
+                _moduloAbierto.Close();
+                _moduloAbierto = null;
+            }
+
+            Form siguiente = null;
             switch (modulo)
             {
                 case "Datos personales":
-                    new FrmDatosPersonales(_nombreEstudiante,
-                                          _codigoEstudiante)
-                        .Show(this);
+                    siguiente = new FrmDatosPersonales(_nombreEstudiante,
+                                                       _codigoEstudiante);
                     break;
                 case "Asistencia":
-                    new FrmAsistenciaEstudiante(_nombreEstudiante,
-                                                _codigoEstudiante)
-                        .Show(this);
+                    siguiente = new FrmAsistenciaEstudiante(_nombreEstudiante,
+                                                            _codigoEstudiante);
                     break;
                 case "Cursos":
-                    new FrmCursos(_nombreEstudiante, _codigoEstudiante)
-                        .Show(this);
+                    siguiente = new FrmCursos(_nombreEstudiante, _codigoEstudiante);
                     break;
                 case "Progreso":
-                    new FrmProgreso(_nombreEstudiante, _codigoEstudiante)
-                        .Show(this);
+                    siguiente = new FrmProgreso(_nombreEstudiante, _codigoEstudiante);
                     break;
                 case "Observaciones":
-                    new FrmObservaciones(_nombreEstudiante, _codigoEstudiante)
-                        .Show(this);
+                    siguiente = new FrmObservaciones(_nombreEstudiante, _codigoEstudiante);
                     break;
                 case "Reportes":
-                    new FrmReportes(_nombreEstudiante, _codigoEstudiante)
-                        .Show(this);
+                    siguiente = new FrmReportes(_nombreEstudiante, _codigoEstudiante);
                     break;
                 default:
                     MessageBox.Show("Este módulo está en construcción.",
                         modulo + " - " + _nombreEstudiante,
                         MessageBoxButtons.OK, MessageBoxIcon.Information);
                     break;
+            }
+
+            if (siguiente != null)
+            {
+                _moduloAbierto = siguiente;
+                siguiente.FormClosed += (s, e) =>
+                {
+                    if (ReferenceEquals(_moduloAbierto, siguiente))
+                        _moduloAbierto = null;
+                };
+                siguiente.Show(this);
             }
         }
     }

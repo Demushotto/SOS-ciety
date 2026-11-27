@@ -1,4 +1,4 @@
-# Reparto de trabajo — Seguimiento Educativo
+# Seguimiento Educativo — SOS-ciety
 
 Aplicación WinForms (`net11.0-windows`) conectada a MySQL/Laragon, base
 `sos_star`. El proyecto está en:
@@ -7,11 +7,105 @@ Aplicación WinForms (`net11.0-windows`) conectada a MySQL/Laragon, base
 C:\Users\akums\Documents\SeguimientoEducativo
 ```
 
+## Flujo actual
+
+1. **Selección de rol** (`FrmSeleccionRol`): Docente o Administrador.
+2. **Inicio de sesión** (`FrmLoginDocente`): se entra con **ID o correo**
+   y contraseña. El sistema valida que la cuenta tenga el rol elegido.
+3. **Lista de estudiantes** (`FrmListaEstudiantes`): se abre directamente
+   después del login, sin pasar por un menú intermedio.
+   - Búsqueda por nombre, apellido o código.
+   - Botón **Añadir estudiante**.
+   - Botón **Pasar lista** (Asistencia).
+   - Doble clic o **Ver información** para abrir la ficha del estudiante.
+   - **Cerrar sesión** vuelve a la selección de rol.
+
+El **administrador hereda todo lo del docente** y además ve en el costado:
+
+- **Docentes**: listado con ID, nombre, correo y materia asignada.
+  Permite añadir docentes y asignarles una materia.
+- **Materias**: listado con ID, materia, fecha, docente y número de alumnos.
+  Permite crear materias, asignarles un docente e inscribir alumnos.
+  Las materias creadas aparecen de inmediato y pueden asignarse a los
+  estudiantes.
+
+El **docente** no ve las secciones Docentes ni Materias.
+
+## Credenciales de prueba
+
+- **Administrador**: Oscar Bustamante Zurita
+  - ID: `1`
+  - Correo: `oscar.bustamante@estrellasenlacalle.org`
+  - Contraseña: `12345678`
+  - Rol en la base: `admin`
+- **Docente**: Silvana Rocío Méndez Ferrufino
+  - ID: `2`
+  - Correo: `silvana.mendez@estrellasenlacalle.org`
+  - Contraseña: `23456789`
+  - Rol en la base: `docente`
+
+## Cómo ejecutar
+
+1. Abre **Laragon** y pulsa **Start All** (MySQL debe escuchar en
+   `127.0.0.1:3306`), **o** haz doble clic en `Iniciar.bat`, que inicia
+   MySQL si hace falta y luego abre la aplicación.
+2. Si compilas desde consola:
+
+   ```
+   dotnet build SeguimientoEducativo.csproj -v minimal
+   ```
+
+   Cierra la aplicación antes de compilar: Windows bloquea el `.exe`.
+3. Ejecuta:
+
+   ```
+   bin\Debug\net11.0-windows\SeguimientoEducativo.exe
+   ```
+
+## Solución de problemas
+
+### “No se pudo conectar con MySQL”
+
+MySQL no está iniciado. Abre Laragon y pulsa **Start All**, o usa
+`Iniciar.bat`. La cadena de conexión está en `Conexion.cs`
+(`127.0.0.1:3306`, usuario `root`, sin contraseña, base `sos_star`).
+
+### Windows bloquea `SeguimientoEducativo.dll`
+
+No es un virus. Es **Smart App Control** de Windows 11 bloqueando un
+binario local sin firma digital. El evento de Code Integrity lo confirma:
+
+```
+Smart App Control Block Details
+SeguimientoEducativo.exe intentó cargar SeguimientoEducativo.dll
+```
+
+Opciones:
+
+1. **Desactivar Smart App Control**:
+   Seguridad de Windows → Control de aplicaciones y navegador →
+   Smart App Control → **Desactivar**.
+   Advertencia: una vez desactivado, no se puede volver a activar sin
+   reinstalar Windows.
+2. **Firmar la aplicación** con un certificado de firma de código
+   reconocido (no práctico para un proyecto escolar).
+3. Mantener Smart App Control activo y usar la aplicación en un equipo
+   donde esté desactivado.
+
+Las exclusiones de Windows Defender no evitan el bloqueo de Smart App
+Control porque son mecanismos distintos. No es necesario desactivar la
+protección en tiempo real de Defender para este proyecto; si se
+desactiva, conviene volver a activarla y resolver el bloqueo con la
+opción 1 o 2.
+
 ## Lo que ya está terminado
 
-- Login del docente (ID, nombre y contraseña) contra la tabla `usuario`.
-- Menú del docente con **Lista** e **Info de estudiante**.
-- Lista de estudiantes en ventana independiente, con búsqueda y doble clic.
+- Selección de rol Docente/Administrador.
+- Login por ID o correo + contraseña, con validación de rol.
+- Lista de estudiantes con búsqueda, añadir estudiante y asistencia.
+- Módulo **Docentes** (solo admin): listado, alta y asignación de materia.
+- Módulo **Materias** (solo admin): alta, asignación de docente e
+  inscripción de alumnos.
 - Login del estudiante por **nombre completo + código**.
 - Menú principal del estudiante (`FrmPrincipal`).
 - Módulo **Datos personales** (datos reales de `estudiante` + cursos).
@@ -23,9 +117,21 @@ C:\Users\akums\Documents\SeguimientoEducativo
   una materia y al educador en sesión).
 - Módulo **Progreso** (evaluaciones y promedio).
 - Módulo **Reportes** (asistencia, evaluaciones y vista previa de impresión).
-- `Sesion.cs` con el docente que inició sesión.
+- `Sesion.cs` con el docente que inició sesión y su rol.
 - Estilos compartidos en `Presentacion/Styles.cs`.
-- Base reimportada con acentos correctos (María, José, López, etc.).
+- Base con acentos correctos (María, José, López, etc.).
+
+## Estructura de datos relevante
+
+- `usuario`: `id_usuario`, `nombre`, `apellido`, `correo`, `contrasena`,
+  `rol` (`admin` o `docente`).
+- `curso`: `id_curso`, `nombre`, `fecha`, `descripcion`, `id_docente`
+  (FK a `usuario`; un docente por materia).
+- `estudiante`: `id_estudiante`, `codigo_estudiante`, `nombre`,
+  `apellido`, `numero_contacto`, `direccion`.
+- `inscripciones`: `id_inscripcion`, `fecha_inscripcion`, `id_estudiante`,
+  `id_curso`; tiene `UNIQUE(id_estudiante, id_curso)`, por lo que un
+  alumno no puede inscribirse dos veces en la misma materia.
 
 ## Piezas de datos pendientes de centralizar
 
@@ -34,7 +140,7 @@ El módulo Cursos usa `Datos/RepositorioCursos.cs`; todavía se pueden
 centralizar las consultas de estudiante y observaciones en repositorios
 dedicados si se continúa el refactor de la capa de datos.
 
-`Sesion.cs` ya se llena al iniciar sesión y se usa para asociar nuevas
+`Sesion.cs` se llena al iniciar sesión y se usa para asociar nuevas
 observaciones con el educador actual.
 
 ## Reglas para todos
@@ -47,20 +153,13 @@ observaciones con el educador actual.
    tocan `FrmPrincipal.cs`, háganlo en momentos distintos.
 5. **Compilen antes de entregar**:
    `dotnet build SeguimientoEducativo.csproj -v minimal`
-   Cierren la aplicación antes de compilar (Windows bloquea el `.exe`).
+   Cierren la aplicación antes de compilar.
 6. **Cuiden la codificación**: guarden los `.cs` en UTF-8. Si ven `??` en
    nombres o tildes, algo se guardó mal; avisen antes de continuar.
 7. **Estilo visual**: usen `Styles.Navy`, `Styles.Fondo`, `Styles.Azul`,
    `Styles.Borde`, `Styles.Boton(...)`, `Styles.EtiquetaFuerte(...)`.
 8. **Navegación**: desde `FrmPrincipal` los módulos se abren con
    `.Show(this)`, no con `ShowDialog()`.
-
-## Orden recomendado
-
-1. El amigo de lógica crea los modelos, contratos y repositorios.
-2. Los dos compañeros arman sus formularios contra esos métodos.
-3. Se agregan los dos `case` en `FrmPrincipal.AbrirModulo`.
-4. Se prueba todo junto y se revisa que no haya `??` ni datos cortados.
 
 ## Guías detalladas
 
@@ -70,13 +169,11 @@ observaciones con el educador actual.
 
 ## Datos de prueba útiles
 
-- Docente: **Oscar Bustamante Zurita**, ID `1`, contraseña `12345678`
-  (el login ya la precarga).
+- Hay 12 cursos, 22 estudiantes, 10 docentes y 1 administrador.
+  Los números pueden cambiar al usar la aplicación.
 - Estudiante: **Luis Fernando Quispe Mamani**, código `SOS-00001`.
   Tiene 2 cursos y 2 observaciones.
 - Estudiante: **María Elena Choquehuanca Flores**, código `SOS-00002`.
   Tiene 2 cursos y 1 observación.
 - Estudiante: **Nayra Alejandra Ticona Vargas**, código `SOS-00004`.
   No tiene evaluaciones (sirve para probar el estado vacío de Progreso).
-- Hay 22 estudiantes, 9 cursos, 25 inscripciones, 15 observaciones y
-  8 evaluaciones.

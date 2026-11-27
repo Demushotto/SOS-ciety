@@ -16,3 +16,8 @@ C:\Users\akums\Documents\SeguimientoEducativo\obj\Debug\net11.0-windows\refint\S
 C:\Users\akums\Documents\SeguimientoEducativo\obj\Debug\net11.0-windows\SeguimientoEducativo.pdb
 C:\Users\akums\Documents\SeguimientoEducativo\obj\Debug\net11.0-windows\SeguimientoEducativo.genruntimeconfig.cache
 C:\Users\akums\Documents\SeguimientoEducativo\obj\Debug\net11.0-windows\ref\SeguimientoEducativo.dll
+C:\Users\akums\Documents\Codex\2026-11-25\referenced-chatgpt-conversation-this-is-an-2\work\build-verify\SeguimientoEducativo.deps.json
+C:\Users\akums\Documents\Codex\2026-11-25\referenced-chatgpt-conversation-this-is-an-2\work\build-verify\SeguimientoEducativo.runtimeconfig.json
+C:\Users\akums\Documents\Codex\2026-11-25\referenced-chatgpt-conversation-this-is-an-2\work\build-verify\SeguimientoEducativo.runtimeconfig.dev.json
+C:\Users\akums\Documents\Codex\2026-11-25\referenced-chatgpt-conversation-this-is-an-2\work\build-verify\SeguimientoEducativo.dll
+C:\Users\akums\Documents\Codex\2026-11-25\referenced-chatgpt-conversation-this-is-an-2\work\build-verify\SeguimientoEducativo.pdb

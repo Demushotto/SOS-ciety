@@ -112,10 +112,12 @@ namespace SeguimientoEducativo.Presentacion
                 AllowUserToResizeRows = false, RowHeadersVisible = false, MultiSelect = false,
                 SelectionMode = DataGridViewSelectionMode.FullRowSelect, AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
                 AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells, BackgroundColor = Color.White,
-                BorderStyle = BorderStyle.None, EnableHeadersVisualStyles = false, GridColor = Styles.Borde };
+                BorderStyle = BorderStyle.None, ColumnHeadersHeight = 38,
+                EnableHeadersVisualStyles = false, GridColor = Styles.Borde };
             g.ColumnHeadersDefaultCellStyle.BackColor = Styles.Navy;
             g.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
             g.ColumnHeadersDefaultCellStyle.Font = Styles.F("Segoe UI Semibold", 9F);
+            g.ColumnHeadersDefaultCellStyle.Padding = new Padding(6, 0, 6, 0);
             g.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
             g.DefaultCellStyle.Padding = new Padding(6);
             g.RowTemplate.MinimumHeight = 38;

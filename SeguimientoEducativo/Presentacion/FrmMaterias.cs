@@ -76,6 +76,8 @@ namespace SeguimientoEducativo.Presentacion
             var ver = new ToolStripMenuItem("Ver");
             ver.DropDownItems.Add("Actualizar materias", null,
                 (s, e) => CargarMaterias());
+            ver.DropDownItems.Add("Horario semanal", null,
+                (s, e) => new FrmHorarioMaterias().ShowDialog(this));
             menu.Items.Add(ver);
             return menu;
         }
@@ -487,7 +489,7 @@ namespace SeguimientoEducativo.Presentacion
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    "No se pudo cargar la lista de materias:\n" + ex.Message,
+                    "No se pudo cargar la lista de materias:\n" + Conexion.MensajeError(ex),
                     Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             ActualizarAsignacion();
@@ -538,7 +540,7 @@ namespace SeguimientoEducativo.Presentacion
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    "No se pudieron cargar los docentes:\n" + ex.Message,
+                    "No se pudieron cargar los docentes:\n" + Conexion.MensajeError(ex),
                     Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             if (_cmbDocente.Items.Count > 0)
@@ -568,7 +570,7 @@ namespace SeguimientoEducativo.Presentacion
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    "No se pudieron cargar los estudiantes:\n" + ex.Message,
+                    "No se pudieron cargar los estudiantes:\n" + Conexion.MensajeError(ex),
                     Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             if (_cmbEstudiante.Items.Count > 0)
@@ -601,7 +603,7 @@ namespace SeguimientoEducativo.Presentacion
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    "No se pudo asignar el docente:\n" + ex.Message,
+                    "No se pudo asignar el docente:\n" + Conexion.MensajeError(ex),
                     Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
@@ -641,7 +643,7 @@ namespace SeguimientoEducativo.Presentacion
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    "No se pudo inscribir al alumno:\n" + ex.Message,
+                    "No se pudo inscribir al alumno:\n" + Conexion.MensajeError(ex),
                     Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }

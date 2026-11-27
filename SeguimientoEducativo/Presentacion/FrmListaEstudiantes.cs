@@ -497,7 +497,7 @@ namespace SeguimientoEducativo.Presentacion
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    "No se pudo cargar la lista de estudiantes:\n" + ex.Message,
+                    "No se pudo cargar la lista de estudiantes:\n" + Conexion.MensajeError(ex),
                     Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 

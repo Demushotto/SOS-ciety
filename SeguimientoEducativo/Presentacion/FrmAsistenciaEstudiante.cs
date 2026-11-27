@@ -10,8 +10,8 @@ namespace SeguimientoEducativo.Presentacion
     {
         readonly string _nombre;
         readonly string _codigo;
-        DataGridView _grid;
-        Label _subtitulo, _resumen, _vacio;
+        DataGridView _grid, _gridDetalle;
+        Label _subtitulo, _resumen, _vacio, _vacioDetalle;
 
         public FrmAsistenciaEstudiante(string nombreEstudiante, string codigoEstudiante)
         {
@@ -65,17 +65,24 @@ namespace SeguimientoEducativo.Presentacion
         {
             var outer = new Panel { Dock = DockStyle.Fill, BackColor = Styles.Fondo, Padding = new Padding(28, 22, 28, 22) };
             var card = new Panel { Dock = DockStyle.Fill, BackColor = Color.White, Padding = new Padding(20) };
-            _resumen = new Label { Text = "Registros de asistencia", Dock = DockStyle.Top, Height = 48,
+            var layout = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 3, BackColor = Color.White };
+            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 48));
+            layout.RowStyles.Add(new RowStyle(SizeType.Percent, 43));
+            layout.RowStyles.Add(new RowStyle(SizeType.Percent, 57));
+            _resumen = new Label { Text = "Registros de asistencia", Dock = DockStyle.Fill,
                 Font = Styles.F("Segoe UI Semibold", 14F), ForeColor = Styles.Navy, TextAlign = ContentAlignment.MiddleLeft };
-            _grid = new DataGridView { ReadOnly = true, AllowUserToAddRows = false, AllowUserToDeleteRows = false,
+            _grid = new DataGridView { Dock = DockStyle.Fill, ReadOnly = true,
+                AllowUserToAddRows = false, AllowUserToDeleteRows = false,
                 AllowUserToResizeRows = false, RowHeadersVisible = false, MultiSelect = false,
                 SelectionMode = DataGridViewSelectionMode.FullRowSelect,
-                AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
+                AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells,
                 BackgroundColor = Color.White, BorderStyle = BorderStyle.None,
+                ColumnHeadersHeight = 38,
                 EnableHeadersVisualStyles = false, GridColor = Styles.Borde };
             _grid.ColumnHeadersDefaultCellStyle.BackColor = Styles.Navy;
             _grid.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
             _grid.ColumnHeadersDefaultCellStyle.Font = Styles.F("Segoe UI Semibold", 9F);
+            _grid.ColumnHeadersDefaultCellStyle.Padding = new Padding(6, 0, 6, 0);
             _grid.DefaultCellStyle.Padding = new Padding(6);
             _grid.RowTemplate.MinimumHeight = 38;
             _grid.Columns.Add("Materia", "Materia");
@@ -83,17 +90,53 @@ namespace SeguimientoEducativo.Presentacion
             _grid.Columns.Add("Presentes", "Asistencias");
             _grid.Columns.Add("Ausencias", "Inasistencias");
             _grid.Columns.Add("Porcentaje", "Porcentaje");
-            _grid.Columns[0].FillWeight = 40;
+            _grid.Columns[0].MinimumWidth = 220;
+            _grid.Columns[1].MinimumWidth = 120;
+            _grid.Columns[2].MinimumWidth = 100;
+            _grid.Columns[3].MinimumWidth = 110;
+            _grid.Columns[4].MinimumWidth = 95;
+            _grid.Columns[4].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
             foreach (DataGridViewColumn c in _grid.Columns)
             { c.HeaderCell.Style.BackColor = Styles.Navy; c.HeaderCell.Style.ForeColor = Color.White; }
             _vacio = new Label { Text = "Sin asistencias aún.", Dock = DockStyle.Fill,
                 TextAlign = ContentAlignment.MiddleCenter, ForeColor = Styles.Gris,
                 Font = Styles.F("Segoe UI Semibold", 14F), Visible = false };
-            card.Controls.Add(_grid);
-            card.Controls.Add(_vacio);
-            card.Controls.Add(_resumen);
+            var totales = new Panel { Dock = DockStyle.Fill, BackColor = Color.White };
+            totales.Controls.Add(_grid); totales.Controls.Add(_vacio);
+            var detalle = new Panel { Dock = DockStyle.Fill, BackColor = Color.White };
+            var tituloDetalle = new Label { Text = "Historial de clases: asistencias y ausencias", Dock = DockStyle.Top,
+                Height = 36, Font = Styles.F("Segoe UI Semibold", 12F), ForeColor = Styles.Navy,
+                TextAlign = ContentAlignment.MiddleLeft };
+            _gridDetalle = CrearGridDetalle();
+            _vacioDetalle = new Label { Text = "Todavía no hay clases registradas.", Dock = DockStyle.Fill,
+                TextAlign = ContentAlignment.MiddleCenter, ForeColor = Styles.Gris, Visible = false };
+            detalle.Controls.Add(_gridDetalle); detalle.Controls.Add(_vacioDetalle); detalle.Controls.Add(tituloDetalle);
+            layout.Controls.Add(_resumen, 0, 0); layout.Controls.Add(totales, 0, 1); layout.Controls.Add(detalle, 0, 2);
+            card.Controls.Add(layout);
             outer.Controls.Add(card);
             return outer;
+        }
+
+        static DataGridView CrearGridDetalle()
+        {
+            var g = new DataGridView { Dock = DockStyle.Fill, ReadOnly = true,
+                AllowUserToAddRows = false, AllowUserToDeleteRows = false, AllowUserToResizeRows = false,
+                RowHeadersVisible = false, MultiSelect = false, SelectionMode = DataGridViewSelectionMode.FullRowSelect,
+                AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells, BackgroundColor = Color.White,
+                BorderStyle = BorderStyle.None, ColumnHeadersHeight = 38,
+                EnableHeadersVisualStyles = false, GridColor = Styles.Borde };
+            g.ColumnHeadersDefaultCellStyle.BackColor = Styles.Navy; g.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            g.ColumnHeadersDefaultCellStyle.Font = Styles.F("Segoe UI Semibold", 9F);
+            g.ColumnHeadersDefaultCellStyle.Padding = new Padding(6, 0, 6, 0);
+            g.Columns.Add("Fecha", "Fecha"); g.Columns.Add("Materia", "Materia");
+            g.Columns.Add("Actividad", "Clase / actividad"); g.Columns.Add("Estado", "Estado");
+            g.Columns[0].MinimumWidth = 95;
+            g.Columns[1].MinimumWidth = 200;
+            g.Columns[2].MinimumWidth = 180;
+            g.Columns[3].MinimumWidth = 95;
+            g.Columns[3].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            foreach (DataGridViewColumn c in g.Columns) { c.HeaderCell.Style.BackColor = Styles.Navy; c.HeaderCell.Style.ForeColor = Color.White; }
+            return g;
         }
 
         void CargarAsistencias()
@@ -164,9 +207,27 @@ namespace SeguimientoEducativo.Presentacion
                 else
                 {
                     _vacio.Visible = false;
-                    _resumen.Text = "Total: " + totalRegistros + " clases  ·  " + totalPresentes +
-                        " asistencias  ·  " + totalAusencias + " inasistencias";
+                    decimal promedio = Math.Round(totalPresentes * 100m / totalRegistros, 1);
+                    _resumen.Text = "Asistencia promedio: " + promedio.ToString("0.#") + "%  ·  " + totalPresentes +
+                        " presentes de " + totalRegistros + " clases  ·  " + totalAusencias + " ausencias";
                 }
+
+                using var detalleCmd = new MySqlCommand(
+                    "SELECT a.fecha,c.nombre AS materia,COALESCE(ac.nombre,'Clase registrada') AS actividad,a.estado " +
+                    "FROM asistencia a INNER JOIN curso c ON c.id_curso=a.id_curso " +
+                    "LEFT JOIN actividad ac ON ac.id_actividad=a.id_actividad " +
+                    "WHERE a.id_estudiante=@id ORDER BY a.fecha DESC,a.id_asistencia DESC", conn);
+                detalleCmd.Parameters.AddWithValue("@id", idEstudiante);
+                using var detalleDr = detalleCmd.ExecuteReader();
+                _gridDetalle.Rows.Clear();
+                while (detalleDr.Read())
+                {
+                    string estado = detalleDr["estado"].ToString() == "asistio" ? "Asistió" : "No asistió";
+                    _gridDetalle.Rows.Add(Convert.ToDateTime(detalleDr["fecha"]).ToString("dd/MM/yyyy"),
+                        detalleDr["materia"].ToString(), detalleDr["actividad"].ToString(), estado);
+                }
+                _gridDetalle.Visible = _gridDetalle.Rows.Count > 0;
+                _vacioDetalle.Visible = _gridDetalle.Rows.Count == 0;
             }
             catch (Exception ex)
             {

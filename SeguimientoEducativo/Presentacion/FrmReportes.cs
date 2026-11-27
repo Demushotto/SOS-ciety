@@ -71,12 +71,22 @@ namespace SeguimientoEducativo.Presentacion
             var panelAsistencia = PanelTabla("Asistencia por curso", out _gridAsistencia);
             _gridAsistencia.Columns.Add("Curso", "Curso"); _gridAsistencia.Columns.Add("Registros", "Registros");
             _gridAsistencia.Columns.Add("Presentes", "Presentes"); _gridAsistencia.Columns.Add("Ausencias", "Ausencias"); _gridAsistencia.Columns.Add("Porcentaje", "Asistencia");
-            _gridAsistencia.Columns[0].FillWeight = 42;
+            _gridAsistencia.Columns[0].MinimumWidth = 230;
+            _gridAsistencia.Columns[1].MinimumWidth = 90;
+            _gridAsistencia.Columns[2].MinimumWidth = 90;
+            _gridAsistencia.Columns[3].MinimumWidth = 100;
+            _gridAsistencia.Columns[4].MinimumWidth = 95;
+            _gridAsistencia.Columns[4].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
             var panelEval = PanelTabla("Evaluaciones recientes", out _gridEvaluaciones);
             _gridEvaluaciones.Columns.Add("Fecha", "Fecha"); _gridEvaluaciones.Columns.Add("Curso", "Curso");
             _gridEvaluaciones.Columns.Add("Tipo", "Evaluación"); _gridEvaluaciones.Columns.Add("Puntaje", "Puntaje");
-            _gridEvaluaciones.Columns.Add("Porcentaje", "%"); _gridEvaluaciones.Columns[1].FillWeight = 30;
-            _gridEvaluaciones.Columns[2].FillWeight = 30;
+            _gridEvaluaciones.Columns.Add("Porcentaje", "%");
+            _gridEvaluaciones.Columns[0].MinimumWidth = 95;
+            _gridEvaluaciones.Columns[1].MinimumWidth = 230;
+            _gridEvaluaciones.Columns[2].MinimumWidth = 130;
+            _gridEvaluaciones.Columns[3].MinimumWidth = 100;
+            _gridEvaluaciones.Columns[4].MinimumWidth = 60;
+            _gridEvaluaciones.Columns[4].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
             _lblVacio = new Label { Text = "No hay registros de asistencia ni evaluaciones para este estudiante.", Dock = DockStyle.Fill,
                 AutoSize = false, TextAlign = ContentAlignment.MiddleCenter, ForeColor = Styles.Gris, Visible = false, Height = 50 };
             stack.Controls.Add(resumen, 0, 0); stack.Controls.Add(panelAsistencia, 0, 1); stack.Controls.Add(panelEval, 0, 2); stack.Controls.Add(_lblVacio, 0, 3);
@@ -96,14 +106,19 @@ namespace SeguimientoEducativo.Presentacion
         static Panel PanelTabla(string titulo, out DataGridView grid)
         {
             var p = new Panel { Dock = DockStyle.Fill, BackColor = Color.White, Padding = new Padding(14), Margin = new Padding(0, 0, 0, 12) };
-            p.Controls.Add(new Label { Text = titulo, Dock = DockStyle.Top, Height = 34, Font = Styles.F("Segoe UI Semibold", 12F), ForeColor = Styles.Navy, TextAlign = ContentAlignment.MiddleLeft });
+            var tituloTabla = new Label { Text = titulo, Dock = DockStyle.Top, Height = 34, Font = Styles.F("Segoe UI Semibold", 12F), ForeColor = Styles.Navy, TextAlign = ContentAlignment.MiddleLeft };
             grid = new DataGridView { ReadOnly = true, AllowUserToAddRows = false, AllowUserToDeleteRows = false, AllowUserToResizeRows = false,
                 RowHeadersVisible = false, MultiSelect = false, SelectionMode = DataGridViewSelectionMode.FullRowSelect,
-                AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill, BackgroundColor = Color.White, BorderStyle = BorderStyle.None,
+                AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells, BackgroundColor = Color.White, BorderStyle = BorderStyle.None,
+                ColumnHeadersHeight = 38,
                 EnableHeadersVisualStyles = false, GridColor = Styles.Borde, Dock = DockStyle.Fill };
             grid.ColumnHeadersDefaultCellStyle.BackColor = Styles.Navy; grid.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            grid.ColumnHeadersDefaultCellStyle.Font = Styles.F("Segoe UI Semibold", 9F); grid.DefaultCellStyle.Padding = new Padding(5);
-            p.Controls.Add(grid); return p;
+            grid.ColumnHeadersDefaultCellStyle.Font = Styles.F("Segoe UI Semibold", 9F);
+            grid.ColumnHeadersDefaultCellStyle.Padding = new Padding(6, 0, 6, 0);
+            grid.DefaultCellStyle.Padding = new Padding(5);
+            p.Controls.Add(grid);
+            p.Controls.Add(tituloTabla);
+            return p;
         }
 
         void CargarReporte()

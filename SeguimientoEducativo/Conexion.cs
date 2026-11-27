@@ -30,5 +30,29 @@ namespace SeguimientoEducativo
         {
             return new MySqlConnection(Cadena);
         }
+
+        /// <summary>
+        /// Devuelve un mensaje claro para el usuario. Si el problema es
+        /// que MySQL no está iniciado, indica cómo levantarlo con Laragon.
+        /// </summary>
+        public static string MensajeError(Exception ex)
+        {
+            bool sinServidor =
+                ex is MySqlException &&
+                (ex.Message.IndexOf("Unable to connect",
+                     StringComparison.OrdinalIgnoreCase) >= 0 ||
+                 ex.Message.IndexOf("No se puede conectar",
+                     StringComparison.OrdinalIgnoreCase) >= 0);
+
+            if (sinServidor)
+            {
+                return "No se pudo conectar con MySQL.\n\n" +
+                       "Abre Laragon y pulsa \"Start All\" para iniciar " +
+                       "el servidor de base de datos.\n" +
+                       "Luego vuelve a intentarlo.";
+            }
+
+            return ex.Message;
+        }
     }
 }

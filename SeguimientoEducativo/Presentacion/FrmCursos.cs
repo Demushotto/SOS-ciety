@@ -164,10 +164,12 @@ namespace SeguimientoEducativo.Presentacion
                 AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
                 BackgroundColor = Color.White, BorderStyle = BorderStyle.None,
                 AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells,
+                ColumnHeadersHeight = 38,
                 EnableHeadersVisualStyles = false, GridColor = Styles.Borde };
             g.ColumnHeadersDefaultCellStyle.BackColor = Styles.Navy;
             g.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
             g.ColumnHeadersDefaultCellStyle.Font = Styles.F("Segoe UI Semibold", 9F);
+            g.ColumnHeadersDefaultCellStyle.Padding = new Padding(6, 0, 6, 0);
             g.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
             g.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Semana", DataPropertyName = "Semana", FillWeight = 24 });
             g.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Fecha", DataPropertyName = "Fecha", FillWeight = 20 });

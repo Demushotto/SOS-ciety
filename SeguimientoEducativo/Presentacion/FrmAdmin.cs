@@ -13,7 +13,6 @@ namespace SeguimientoEducativo.Presentacion
 
         DataGridView _gridDocentes;
         TextBox _txtNombreMateria;
-        TextBox _txtCodigoEstudiante;
 
         public FrmAdmin(string nombreDocente, int idDocente) : base(nombreDocente, idDocente)
         {

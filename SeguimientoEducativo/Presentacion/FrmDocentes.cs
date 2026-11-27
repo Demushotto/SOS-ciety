@@ -416,7 +416,7 @@ namespace SeguimientoEducativo.Presentacion
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    "No se pudo cargar la lista de docentes:\n" + ex.Message,
+                    "No se pudo cargar la lista de docentes:\n" + Conexion.MensajeError(ex),
                     Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             ActualizarAsignacion();
@@ -463,7 +463,7 @@ namespace SeguimientoEducativo.Presentacion
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    "No se pudieron cargar las materias:\n" + ex.Message,
+                    "No se pudieron cargar las materias:\n" + Conexion.MensajeError(ex),
                     Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             if (_cmbMateria.Items.Count > 0)
@@ -498,7 +498,7 @@ namespace SeguimientoEducativo.Presentacion
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    "No se pudo asignar la materia:\n" + ex.Message,
+                    "No se pudo asignar la materia:\n" + Conexion.MensajeError(ex),
                     Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
