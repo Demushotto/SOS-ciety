@@ -136,7 +136,20 @@ namespace SeguimientoEducativo.Datos
                 cmd.Parameters.AddWithValue("@fecha", fecha.Date);
                 cmd.Parameters.AddWithValue("@curso", idCurso);
                 cmd.ExecuteNonQuery();
-                return ResultadoOperacion.Bien("Actividad guardada.", (int)cmd.LastInsertedId);
+                int idActividad = (int)cmd.LastInsertedId;
+                string curso;
+                using (var cmdCurso = new MySqlCommand(
+                    "SELECT nombre FROM curso WHERE id_curso = @curso", cn))
+                {
+                    cmdCurso.Parameters.AddWithValue("@curso", idCurso);
+                    curso = Convert.ToString(cmdCurso.ExecuteScalar());
+                }
+                bool avisosListos = ServicioNotificaciones.NotificarNuevaActividad(
+                    titulo, curso);
+                return ResultadoOperacion.Bien(avisosListos
+                    ? "Actividad guardada y notificada a los usuarios."
+                    : "Actividad guardada. Para distribuir avisos, instala " +
+                      "Documentacion\\13_MIGRACION_NOTIFICACIONES.sql.", idActividad);
             }
             catch (MySqlException ex) when (ex.Number == 1452)
             {

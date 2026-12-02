@@ -8,6 +8,7 @@ namespace SeguimientoEducativo
     public static class Sesion
     {
         public static int IdDocente { get; set; }
+        public static string UuidUsuario { get; set; }
         public static string NombreDocente { get; set; }
         public static bool EsAdmin { get; set; }
 

@@ -1,19 +1,19 @@
 -- Carga repetible para una base SOS_star recién restaurada.
 -- Las cuentas usan hashes PBKDF2; contraseñas para la defensa en README.md.
 
-INSERT INTO usuario (nombre,apellido,correo,contrasena,rol)
-SELECT 'Oscar','Bustamante Zurita','oscar.bustamante@estrellasenlacalle.org','pbkdf2-sha256$210000$4FyiwWU1YCYpg6OzSCAwEw==$lrg0uGpUL91NxQK3xHlmZVlQj/FhhOIYWN0uX0KaIos=','admin'
+INSERT INTO usuario (uuid_usuario,nombre,apellido,correo,contrasena,rol)
+SELECT UUID(),'Oscar','Bustamante Zurita','oscar.bustamante@estrellasenlacalle.org','pbkdf2-sha256$210000$4FyiwWU1YCYpg6OzSCAwEw==$lrg0uGpUL91NxQK3xHlmZVlQj/FhhOIYWN0uX0KaIos=','admin'
 WHERE NOT EXISTS (SELECT 1 FROM usuario WHERE correo='oscar.bustamante@estrellasenlacalle.org');
 UPDATE usuario SET rol='admin', contrasena='pbkdf2-sha256$210000$4FyiwWU1YCYpg6OzSCAwEw==$lrg0uGpUL91NxQK3xHlmZVlQj/FhhOIYWN0uX0KaIos=' WHERE correo='oscar.bustamante@estrellasenlacalle.org';
 
-INSERT INTO usuario (nombre,apellido,correo,contrasena,rol)
-SELECT 'Lucía Fernanda','Paredes Rojas','lucia.paredes.demo@estrellasenlacalle.org','pbkdf2-sha256$210000$sRHzHLUuvODcBwnSCXR4qA==$MrxdGiq8MPjnZopvWBl28MDKoXG7mLXBdBYBu0RGSZs=','docente'
+INSERT INTO usuario (uuid_usuario,nombre,apellido,correo,contrasena,rol)
+SELECT UUID(),'Lucía Fernanda','Paredes Rojas','lucia.paredes.demo@estrellasenlacalle.org','pbkdf2-sha256$210000$sRHzHLUuvODcBwnSCXR4qA==$MrxdGiq8MPjnZopvWBl28MDKoXG7mLXBdBYBu0RGSZs=','docente'
 WHERE NOT EXISTS (SELECT 1 FROM usuario WHERE correo='lucia.paredes.demo@estrellasenlacalle.org');
-INSERT INTO usuario (nombre,apellido,correo,contrasena,rol)
-SELECT 'Diego Marcelo','Rojas Alarcón','diego.rojas.demo@estrellasenlacalle.org','pbkdf2-sha256$210000$FfiaTT7/fYoszvphpObHwQ==$TnrCNqEy5ehZG6ZiIXumPe2K7o6+FYI3jWNCaDcqUFE=','docente'
+INSERT INTO usuario (uuid_usuario,nombre,apellido,correo,contrasena,rol)
+SELECT UUID(),'Diego Marcelo','Rojas Alarcón','diego.rojas.demo@estrellasenlacalle.org','pbkdf2-sha256$210000$FfiaTT7/fYoszvphpObHwQ==$TnrCNqEy5ehZG6ZiIXumPe2K7o6+FYI3jWNCaDcqUFE=','docente'
 WHERE NOT EXISTS (SELECT 1 FROM usuario WHERE correo='diego.rojas.demo@estrellasenlacalle.org');
-INSERT INTO usuario (nombre,apellido,correo,contrasena,rol)
-SELECT 'Valeria Natalia','Flores Quispe','valeria.flores.demo@estrellasenlacalle.org','pbkdf2-sha256$210000$SfcoPWLIUyXDTV5b5PJsxA==$UK8HRiOzcH1hZ8lZx8TqlSGRMmP5StvL9fbdx+qT714=','docente'
+INSERT INTO usuario (uuid_usuario,nombre,apellido,correo,contrasena,rol)
+SELECT UUID(),'Valeria Natalia','Flores Quispe','valeria.flores.demo@estrellasenlacalle.org','pbkdf2-sha256$210000$SfcoPWLIUyXDTV5b5PJsxA==$UK8HRiOzcH1hZ8lZx8TqlSGRMmP5StvL9fbdx+qT714=','docente'
 WHERE NOT EXISTS (SELECT 1 FROM usuario WHERE correo='valeria.flores.demo@estrellasenlacalle.org');
 UPDATE usuario SET contrasena='pbkdf2-sha256$210000$sRHzHLUuvODcBwnSCXR4qA==$MrxdGiq8MPjnZopvWBl28MDKoXG7mLXBdBYBu0RGSZs=' WHERE correo='lucia.paredes.demo@estrellasenlacalle.org';
 UPDATE usuario SET contrasena='pbkdf2-sha256$210000$FfiaTT7/fYoszvphpObHwQ==$TnrCNqEy5ehZG6ZiIXumPe2K7o6+FYI3jWNCaDcqUFE=' WHERE correo='diego.rojas.demo@estrellasenlacalle.org';

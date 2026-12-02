@@ -1,28 +1,72 @@
 using System;
+using System.IO;
+using System.Text.Json;
 using MySqlConnector;
 
 namespace SeguimientoEducativo
 {
     /// <summary>
-    /// Cadena de conexión y ayuda para abrir la conexión con la base de
-    /// datos SOS_star (servidor Laragon, MySQL 8, puerto 3306, usuario
-    /// root sin contraseña por defecto).
+    /// Cadena de conexión de SOS_star. Los parámetros SSL se configuran en
+    /// dbsettings.json para permitir servidores locales o TLS verificado.
     /// </summary>
     public static class Conexion
     {
-        public const string Server = "127.0.0.1";
-        public const int Port = 3306;
-        public const string User = "root";
-        public const string Password = "";
-        public const string Database = "sos_star";
+        sealed class AjustesBaseDatos
+        {
+            public string Server { get; set; } = "127.0.0.1";
+            public uint Port { get; set; } = 3306;
+            public string User { get; set; } = "root";
+            public string Password { get; set; } = "";
+            public string Database { get; set; } = "sos_star";
+            public string SslMode { get; set; } = "None";
+            public string SslCa { get; set; } = "";
+        }
+
+        static AjustesBaseDatos LeerAjustes()
+        {
+            string ruta = Path.Combine(AppContext.BaseDirectory, "dbsettings.json");
+            if (!File.Exists(ruta)) return new AjustesBaseDatos();
+            try
+            {
+                return JsonSerializer.Deserialize<AjustesBaseDatos>(
+                    File.ReadAllText(ruta), new JsonSerializerOptions
+                    {
+                        PropertyNameCaseInsensitive = true
+                    }) ?? new AjustesBaseDatos();
+            }
+            catch (Exception ex)
+            {
+                throw new InvalidOperationException(
+                    "No se pudo leer dbsettings.json. Revisa sus valores y formato.", ex);
+            }
+        }
 
         public static string Cadena
         {
             get
             {
-                return $"Server={Server};Port={Port};Database={Database};" +
-                       $"User ID={User};Password={Password};SslMode=none;" +
-                       $"Charset=utf8mb4;";
+                var ajustes = LeerAjustes();
+                if (!Enum.TryParse(ajustes.SslMode, true, out MySqlSslMode sslMode))
+                    throw new InvalidOperationException(
+                        "El valor sslMode de dbsettings.json no es válido.");
+
+                string sslCa = string.IsNullOrWhiteSpace(ajustes.SslCa)
+                    ? null
+                    : (Path.IsPathRooted(ajustes.SslCa)
+                        ? ajustes.SslCa
+                        : Path.Combine(AppContext.BaseDirectory, ajustes.SslCa));
+
+                return new MySqlConnectionStringBuilder
+                {
+                    Server = ajustes.Server,
+                    Port = ajustes.Port,
+                    Database = ajustes.Database,
+                    UserID = ajustes.User,
+                    Password = ajustes.Password,
+                    SslMode = sslMode,
+                    SslCa = sslCa,
+                    CharacterSet = "utf8mb4"
+                }.ConnectionString;
             }
         }
 
@@ -32,8 +76,8 @@ namespace SeguimientoEducativo
         }
 
         /// <summary>
-        /// Devuelve un mensaje claro para el usuario. Si el problema es
-        /// que MySQL no está iniciado, indica cómo levantarlo con Laragon.
+        /// Devuelve un mensaje claro para el usuario cuando no se puede
+        /// alcanzar el servidor configurado.
         /// </summary>
         public static string MensajeError(Exception ex)
         {
@@ -47,8 +91,8 @@ namespace SeguimientoEducativo
             if (sinServidor)
             {
                 return "No se pudo conectar con MySQL.\n\n" +
-                       "Abre Laragon y pulsa \"Start All\" para iniciar " +
-                       "el servidor de base de datos.\n" +
+                       "Comprueba que el servidor indicado en dbsettings.json esté activo, " +
+                       "que el host y puerto sean correctos y que la cuenta tenga acceso.\n" +
                        "Luego vuelve a intentarlo.";
             }
 

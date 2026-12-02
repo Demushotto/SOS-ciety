@@ -6,14 +6,14 @@ INSERT INTO curso (nombre,fecha,descripcion) SELECT 'Apoyo en humanidades',NULL,
 INSERT INTO curso (nombre,fecha,descripcion) SELECT 'Producción agrícola',NULL,'Huertos, cultivo sostenible y producción de alimentos.' WHERE NOT EXISTS (SELECT 1 FROM curso WHERE nombre='Producción agrícola');
 INSERT INTO curso (nombre,fecha,descripcion) SELECT 'Prevención y salud',NULL,'Autocuidado, prevención y hábitos saludables.' WHERE NOT EXISTS (SELECT 1 FROM curso WHERE nombre='Prevención y salud');
 
-INSERT INTO usuario (nombre,apellido,correo,contrasena,rol)
-SELECT 'Lucía Fernanda','Paredes Rojas','lucia.paredes.demo@estrellasenlacalle.org','pbkdf2-sha256$210000$sRHzHLUuvODcBwnSCXR4qA==$MrxdGiq8MPjnZopvWBl28MDKoXG7mLXBdBYBu0RGSZs=','docente'
+INSERT INTO usuario (uuid_usuario,nombre,apellido,correo,contrasena,rol)
+SELECT UUID(),'Lucía Fernanda','Paredes Rojas','lucia.paredes.demo@estrellasenlacalle.org','pbkdf2-sha256$210000$sRHzHLUuvODcBwnSCXR4qA==$MrxdGiq8MPjnZopvWBl28MDKoXG7mLXBdBYBu0RGSZs=','docente'
 WHERE NOT EXISTS (SELECT 1 FROM usuario WHERE correo='lucia.paredes.demo@estrellasenlacalle.org');
-INSERT INTO usuario (nombre,apellido,correo,contrasena,rol)
-SELECT 'Diego Marcelo','Rojas Alarcón','diego.rojas.demo@estrellasenlacalle.org','pbkdf2-sha256$210000$FfiaTT7/fYoszvphpObHwQ==$TnrCNqEy5ehZG6ZiIXumPe2K7o6+FYI3jWNCaDcqUFE=','docente'
+INSERT INTO usuario (uuid_usuario,nombre,apellido,correo,contrasena,rol)
+SELECT UUID(),'Diego Marcelo','Rojas Alarcón','diego.rojas.demo@estrellasenlacalle.org','pbkdf2-sha256$210000$FfiaTT7/fYoszvphpObHwQ==$TnrCNqEy5ehZG6ZiIXumPe2K7o6+FYI3jWNCaDcqUFE=','docente'
 WHERE NOT EXISTS (SELECT 1 FROM usuario WHERE correo='diego.rojas.demo@estrellasenlacalle.org');
-INSERT INTO usuario (nombre,apellido,correo,contrasena,rol)
-SELECT 'Valeria Natalia','Flores Quispe','valeria.flores.demo@estrellasenlacalle.org','pbkdf2-sha256$210000$SfcoPWLIUyXDTV5b5PJsxA==$UK8HRiOzcH1hZ8lZx8TqlSGRMmP5StvL9fbdx+qT714=','docente'
+INSERT INTO usuario (uuid_usuario,nombre,apellido,correo,contrasena,rol)
+SELECT UUID(),'Valeria Natalia','Flores Quispe','valeria.flores.demo@estrellasenlacalle.org','pbkdf2-sha256$210000$SfcoPWLIUyXDTV5b5PJsxA==$UK8HRiOzcH1hZ8lZx8TqlSGRMmP5StvL9fbdx+qT714=','docente'
 WHERE NOT EXISTS (SELECT 1 FROM usuario WHERE correo='valeria.flores.demo@estrellasenlacalle.org');
 
 UPDATE usuario SET contrasena='pbkdf2-sha256$210000$sRHzHLUuvODcBwnSCXR4qA==$MrxdGiq8MPjnZopvWBl28MDKoXG7mLXBdBYBu0RGSZs=' WHERE correo='lucia.paredes.demo@estrellasenlacalle.org';
