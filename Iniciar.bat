@@ -2,7 +2,7 @@
 setlocal
 set "MYSQL=C:\laragon\bin\mysql\mysql-8.4.3-winx64\bin\mysqld.exe"
 set "MYINI=C:\laragon\bin\mysql\mysql-8.4.3-winx64\my.ini"
-set "APP=%~dp0bin\BentoAjustesVisuales6\SeguimientoEducativo.exe"
+set "APP=%~dp0bin\BentoAjustesVisuales7\SeguimientoEducativo.exe"
 
 rem Iniciar MySQL solo si el puerto 3306 no esta escuchando.
 netstat -an | findstr ":3306" | findstr "LISTENING" >nul
