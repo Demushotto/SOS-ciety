@@ -132,15 +132,39 @@ namespace SeguimientoEducativo.Presentacion
             var pie = new BufferedPanel
             {
                 Dock = DockStyle.Bottom,
-                Height = 102,
+                Height = 126,
                 BackColor = Color.White
             };
 
             _btnIngresar = Styles.Boton("Ingresar", Styles.Azul, Color.White);
-            _btnIngresar.Dock = DockStyle.Top;
-            _btnIngresar.Height = 46;
+            _btnIngresar.Dock = DockStyle.Fill;
+            _btnIngresar.Margin = new Padding(0, 0, 0, 4);
             _btnIngresar.Click += (s, e) => Ingresar();
-            pie.Controls.Add(_btnIngresar);
+
+            var btnVolver = Styles.BotonContorno(
+                "Volver a elegir rol", Styles.Borde, Styles.Navy);
+            btnVolver.Dock = DockStyle.Fill;
+            btnVolver.Margin = new Padding(0, 0, 0, 0);
+            btnVolver.Click += (s, e) =>
+            {
+                DialogResult = DialogResult.Cancel;
+                Close();
+            };
+
+            var acciones = new BufferedTableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 1,
+                RowCount = 2,
+                BackColor = Color.White,
+                Margin = new Padding(0),
+                Padding = new Padding(0)
+            };
+            acciones.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            acciones.RowStyles.Add(new RowStyle(SizeType.Percent, 56F));
+            acciones.RowStyles.Add(new RowStyle(SizeType.Percent, 44F));
+            acciones.Controls.Add(_btnIngresar, 0, 0);
+            acciones.Controls.Add(btnVolver, 0, 1);
 
             var nota = new Label
             {
@@ -155,12 +179,14 @@ namespace SeguimientoEducativo.Presentacion
                 Font = Styles.F("Segoe UI", 9F),
                 
             };
+            pie.Controls.Add(acciones);
             pie.Controls.Add(nota);
 
             cuerpo.Controls.Add(campos); // Fill
             cuerpo.Controls.Add(pie);    // Bottom
 
             AcceptButton = _btnIngresar;
+            CancelButton = btnVolver;
             return contenedor;
         }
 
@@ -217,35 +243,39 @@ namespace SeguimientoEducativo.Presentacion
             {
                 using var conn = Conexion.Abrir();
                 conn.Open();
-                using var cmd = new MySqlCommand(
-                    "SELECT id_usuario, nombre, apellido, correo, rol, contrasena " +
-                    "FROM usuario " +
-                    "WHERE (id_usuario = @id OR correo = @correo) LIMIT 1", conn);
-                cmd.Parameters.AddWithValue("@id",
-                    int.TryParse(usuario, out int id) ? id : 0);
-                cmd.Parameters.AddWithValue("@correo", usuario);
                 int idUsuario;
                 string nombreCompleto;
+                string uuidUsuario;
                 string rol;
                 string upgradedPassword;
-                using (var dr = cmd.ExecuteReader())
+                using (var cmd = new MySqlCommand(
+                    "SELECT id_usuario, uuid_usuario, nombre, apellido, correo, rol, contrasena " +
+                    "FROM usuario " +
+                    "WHERE (id_usuario = @id OR correo = @correo) LIMIT 1", conn))
                 {
-                    if (!dr.Read())
+                    cmd.Parameters.AddWithValue("@id",
+                        int.TryParse(usuario, out int id) ? id : 0);
+                    cmd.Parameters.AddWithValue("@correo", usuario);
+                    using (var dr = cmd.ExecuteReader())
                     {
-                        MostrarCredencialesIncorrectas();
-                        return;
-                    }
+                        if (!dr.Read())
+                        {
+                            MostrarCredencialesIncorrectas();
+                            return;
+                        }
 
-                    string storedPassword = dr["contrasena"].ToString();
-                    if (!PasswordHasher.Verify(password, storedPassword, out upgradedPassword))
-                    {
-                        MostrarCredencialesIncorrectas();
-                        return;
-                    }
+                        string storedPassword = dr["contrasena"].ToString();
+                        if (!PasswordHasher.Verify(password, storedPassword, out upgradedPassword))
+                        {
+                            MostrarCredencialesIncorrectas();
+                            return;
+                        }
 
-                    idUsuario = Convert.ToInt32(dr["id_usuario"]);
-                    nombreCompleto = (dr["nombre"] + " " + dr["apellido"]).ToString();
-                    rol = dr["rol"].ToString();
+                        idUsuario = Convert.ToInt32(dr["id_usuario"]);
+                        uuidUsuario = dr["uuid_usuario"] == DBNull.Value ? null : dr["uuid_usuario"].ToString();
+                        nombreCompleto = (dr["nombre"] + " " + dr["apellido"]).ToString();
+                        rol = dr["rol"].ToString();
+                    }
                 }
 
                 if (upgradedPassword != null)
@@ -272,9 +302,20 @@ namespace SeguimientoEducativo.Presentacion
 
                 IdDocente = idUsuario;
                 NombreDocente = nombreCompleto;
+                Sesion.UuidUsuario = uuidUsuario;
                 Sesion.IdDocente = IdDocente;
                 Sesion.NombreDocente = NombreDocente;
                 Sesion.EsAdmin = EsAdmin;
+            }
+            catch (MySqlException ex) when (ex.Number == 1054 &&
+                ex.Message.IndexOf("uuid_usuario", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                MessageBox.Show(
+                    "Falta actualizar la base de datos para UUID. En Laragon/HeidiSQL, " +
+                    "ejecuta una sola vez Documentacion\\11_MIGRACION_UUID_USUARIO.sql " +
+                    "y vuelve a iniciar sesión.",
+                    Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
             }
             catch (Exception ex)
             {

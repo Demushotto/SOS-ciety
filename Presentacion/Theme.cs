@@ -288,6 +288,17 @@ namespace SeguimientoEducativo.Presentacion
                 return;
             }
 
+            // Los botones creados con Styles.Boton traen un color de acción
+            // intencional (azul, verde, rojo, etc.). No lo cambiamos por gris.
+            if (button is RoundedButton customAction && customAction.PreserveActionColor)
+            {
+                button.FlatStyle = FlatStyle.Flat;
+                button.FlatAppearance.BorderSize = 0;
+                button.Cursor = Cursors.Hand;
+                button.UseVisualStyleBackColor = false;
+                return;
+            }
+
             bool primary = caption.Contains("guardar") || caption.Contains("ingresar") ||
                 caption.Contains("asignar") || caption.Contains("crear") ||
                 caption.Contains("inscribir") || caption.Contains("buscar") ||
@@ -529,6 +540,9 @@ namespace SeguimientoEducativo.Presentacion
 
         private static void StyleFixedCardChild(Control control, BentoCard card)
         {
+            if (control is RoundedButton action && action.PreserveActionColor)
+                return;
+
             bool darkFill = card.FillColor.GetBrightness() < 0.45F;
             Color ink = darkFill ? Color.White : Color.FromArgb(25, 25, 25);
             if (control is Label label)

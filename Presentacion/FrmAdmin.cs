@@ -3,6 +3,7 @@ using System.Drawing;
 using System.Windows.Forms;
 using MySqlConnector;
 using SeguimientoEducativo;
+using SeguimientoEducativo.Datos;
 
 namespace SeguimientoEducativo.Presentacion
 {
@@ -202,6 +203,7 @@ namespace SeguimientoEducativo.Presentacion
                 cmd.Parameters.AddWithValue("@nombre", nombre);
                 cmd.Parameters.AddWithValue("@fecha", DateTime.Today);
                 cmd.ExecuteNonQuery();
+                ServicioNotificaciones.NotificarNuevaMateria(nombre);
                 MessageBox.Show("Materia creada correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 _txtNombreMateria.Clear();
                 CargarDocentesEnGrid();

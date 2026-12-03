@@ -15,10 +15,16 @@ namespace SeguimientoEducativo.Datos
     {
         public const int FaltasParaAlerta = 2;
 
-        /// <summary>(parte / total) x 100, con 2 decimales. 0 si total = 0.</summary>
+        /// <summary>
+        /// (parte / total) x 100, con 2 decimales. Devuelve 0 si el total no
+        /// es positivo y limita el resultado a 0..100 para que datos
+        /// inconsistentes no produzcan porcentajes fuera de rango.
+        /// </summary>
         public static decimal Porcentaje(decimal parte, decimal total)
         {
-            return total > 0 ? Math.Round(parte * 100m / total, 2) : 0m;
+            if (total <= 0m || parte <= 0m) return 0m;
+            if (parte >= total) return 100m;
+            return Math.Round(parte * 100m / total, 2);
         }
 
         public static bool HayAlerta(int faltas)

@@ -68,6 +68,26 @@ namespace SeguimientoEducativo.Presentacion
                 Padding = new Padding(8, 3, 8, 3),
                 Margin = new Padding(0)
             };
+            var avisos = new ToolStripMenuItem("\uE7F4")
+            {
+                Tag = "notifications-icon",
+                Alignment = ToolStripItemAlignment.Right,
+                Font = Theme.Font(14F, FontWeight.Regular, "Segoe MDL2 Assets"),
+                ToolTipText = "Notificaciones: alertas y novedades",
+                Padding = new Padding(8, 3, 8, 3),
+                Margin = new Padding(0)
+            };
+            avisos.Click += (sender, args) =>
+            {
+                if (Sesion.IdDocente <= 0)
+                {
+                    MessageBox.Show("Inicia sesión para consultar las notificaciones.",
+                        "Notificaciones", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+                using var ventana = new FrmNotificaciones(Sesion.IdDocente);
+                ventana.ShowDialog(menu.FindForm());
+            };
 
             if (refreshAction != null)
                 gear.DropDownItems.Add(refreshText ?? "Actualizar", null,
@@ -92,6 +112,7 @@ namespace SeguimientoEducativo.Presentacion
                     (sender, args) => closeAction());
             }
 
+            menu.Items.Add(avisos);
             menu.Items.Add(gear);
             return menu;
         }

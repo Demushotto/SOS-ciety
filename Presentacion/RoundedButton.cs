@@ -18,6 +18,10 @@ namespace SeguimientoEducativo.Presentacion
         private float _iconSize = 13F;
         private bool _navigationActive;
         private bool _navigationItem;
+        private bool _preserveActionColor;
+        private bool _useShadow;
+        private Color _borderColor = Color.Transparent;
+        private float _borderThickness;
         private Color _baseColor = Theme.Accent;
         private readonly Timer _hoverTimer = new Timer { Interval = 15 };
         private float _hoverScale = 1F;
@@ -91,6 +95,41 @@ namespace SeguimientoEducativo.Presentacion
             set { _navigationItem = value; Invalidate(); }
         }
 
+        /// <summary>
+        /// Mantiene el color de fondo y de texto elegidos al crear el botón.
+        /// Evita que <see cref="Theme"/> los sustituya por el gris neutro.
+        /// </summary>
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public bool PreserveActionColor
+        {
+            get => _preserveActionColor;
+            set { _preserveActionColor = value; Invalidate(); }
+        }
+
+        /// <summary>Dibuja una sombra suave debajo del botón.</summary>
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public bool UseShadow
+        {
+            get => _useShadow;
+            set { _useShadow = value; Invalidate(); }
+        }
+
+        /// <summary>Color del contorno; transparente para ocultarlo.</summary>
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public Color BorderColor
+        {
+            get => _borderColor;
+            set { _borderColor = value; Invalidate(); }
+        }
+
+        /// <summary>Grosor del contorno en píxeles; 0 para ocultarlo.</summary>
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public float BorderThickness
+        {
+            get => _borderThickness;
+            set { _borderThickness = Math.Max(0F, value); Invalidate(); }
+        }
+
         protected override void OnBackColorChanged(EventArgs e)
         {
             base.OnBackColorChanged(e);
@@ -147,6 +186,8 @@ namespace SeguimientoEducativo.Presentacion
             float inset = _pressed ? 3.5F : navigationItem
                 ? 2.5F - (1.9F * hoverProgress)
                 : _hovered ? 0.75F : 2.5F;
+            if (_useShadow && !_pressed)
+                inset = Math.Max(inset, 4.5F);
             var bounds = new RectangleF(inset, inset,
                 Math.Max(0F, ClientSize.Width - inset * 2F),
                 Math.Max(0F, ClientSize.Height - inset * 2F));
@@ -166,9 +207,39 @@ namespace SeguimientoEducativo.Presentacion
                 graphics.ScaleTransform(scale, scale);
                 graphics.TranslateTransform(-ClientSize.Width / 2F, -ClientSize.Height / 2F);
             }
+            if (_useShadow && Enabled && !_pressed)
+            {
+                for (int layer = 3; layer >= 1; layer--)
+                {
+                    float grow = layer * 0.85F;
+                    var shadowBounds = new RectangleF(
+                        bounds.X - grow * 0.55F,
+                        bounds.Y + 1.1F + layer * 0.4F,
+                        bounds.Width + grow * 1.1F,
+                        bounds.Height + grow);
+                    using GraphicsPath shadowPath =
+                        RoundedGeometry.GetPath(shadowBounds, _borderRadius + grow * 0.5F);
+                    using var shadowBrush = new SolidBrush(
+                        Color.FromArgb(6 + layer * 4, 15, 42, 82));
+                    graphics.FillPath(shadowBrush, shadowPath);
+                }
+            }
+
             using (GraphicsPath path = RoundedGeometry.GetPath(bounds, _borderRadius))
-            using (var brush = new SolidBrush(Enabled ? surface : Theme.DisabledSurface))
-                graphics.FillPath(brush, path);
+            {
+                using (var brush = new SolidBrush(Enabled ? surface : Theme.DisabledSurface))
+                    graphics.FillPath(brush, path);
+
+                if (_borderThickness > 0F && _borderColor.A > 0)
+                {
+                    float half = _borderThickness / 2F;
+                    var borderBounds = RectangleF.Inflate(bounds, -half, -half);
+                    using GraphicsPath borderPath = RoundedGeometry.GetPath(
+                        borderBounds, Math.Max(0F, _borderRadius - half));
+                    using var pen = new Pen(_borderColor, _borderThickness);
+                    graphics.DrawPath(pen, borderPath);
+                }
+            }
 
             if (navigationItem && hoverProgress > 0.02F)
             {

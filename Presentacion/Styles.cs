@@ -84,9 +84,10 @@ namespace SeguimientoEducativo.Presentacion
             };
         }
 
-        /// <summary>Botón plano de acción principal.</summary>
+        /// <summary>Botón de acción con color propio, borde sutil y sombra.</summary>
         public static Button Boton(string texto, Color fondo, Color letra)
         {
+            bool fondoClaro = fondo.GetBrightness() > 0.9F;
             var b = new RoundedButton
             {
                 Text = texto,
@@ -96,13 +97,17 @@ namespace SeguimientoEducativo.Presentacion
                 ForeColor = letra,
                 Font = F("Segoe UI Semibold", 10F),
                 Cursor = Cursors.Hand,
-                UseVisualStyleBackColor = false
+                UseVisualStyleBackColor = false,
+                PreserveActionColor = true,
+                UseShadow = !fondoClaro,
+                BorderColor = fondoClaro ? Borde : ControlPaint.Dark(fondo, 0.16F),
+                BorderThickness = 1F
             };
             b.FlatAppearance.BorderSize = 0;
             return b;
         }
 
-        /// <summary>Botón plano con borde (acción secundaria).</summary>
+        /// <summary>Botón blanco con contorno (acción secundaria).</summary>
         public static Button BotonContorno(string texto, Color borde, Color letra)
         {
             var b = new RoundedButton
@@ -114,7 +119,10 @@ namespace SeguimientoEducativo.Presentacion
                 ForeColor = letra,
                 Font = F("Segoe UI", 10F),
                 Cursor = Cursors.Hand,
-                UseVisualStyleBackColor = false
+                UseVisualStyleBackColor = false,
+                PreserveActionColor = true,
+                BorderColor = borde,
+                BorderThickness = 1.2F
             };
             b.FlatAppearance.BorderSize = 0;
             return b;

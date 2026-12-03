@@ -37,10 +37,40 @@ namespace SeguimientoEducativo.Presentacion
         }
 
         // ---------- Menú superior ----------
-        RoundedButton CrearMenu()
+        Panel CrearMenu()
         {
             var menu = SettingsMenu.CreateContextMenu(
                 closeAction: () => Close(), closeText: "Volver a estudiantes");
+            var acciones = new BufferedFlowLayoutPanel
+            {
+                Size = new Size(92, 40),
+                FlowDirection = FlowDirection.LeftToRight,
+                WrapContents = false,
+                BackColor = Color.White,
+                Margin = Padding.Empty,
+                Padding = Padding.Empty,
+                Anchor = AnchorStyles.Top | AnchorStyles.Right
+            };
+            var avisos = new RoundedButton
+            {
+                Name = "btnNotificacionesPrincipal",
+                AccessibleName = "Notificaciones",
+                IconGlyph = "\uE7F4",
+                IconSize = 17F,
+                IconColor = Navy,
+                ForeColor = Navy,
+                BackColor = Color.White,
+                BorderRadius = 10F,
+                Size = new Size(40, 40),
+                Margin = new Padding(0, 0, 4, 0),
+                Padding = Padding.Empty
+            };
+            avisos.Click += (sender, args) =>
+            {
+                if (Sesion.IdDocente <= 0) return;
+                using var ventana = new FrmNotificaciones(Sesion.IdDocente);
+                ventana.ShowDialog(this);
+            };
             var gear = new RoundedButton
             {
                 Name = "btnConfiguracionPrincipal",
@@ -51,14 +81,16 @@ namespace SeguimientoEducativo.Presentacion
                 ForeColor = Navy,
                 BackColor = Color.White,
                 BorderRadius = 10F,
-                Size = new Size(44, 40),
+                Size = new Size(40, 40),
                 Margin = Padding.Empty,
                 Padding = Padding.Empty,
                 ContextMenuStrip = menu
             };
             gear.Click += (sender, args) =>
                 menu.Show(gear, new Point(Math.Max(0, gear.Width - menu.Width), gear.Height));
-            return gear;
+            acciones.Controls.Add(avisos);
+            acciones.Controls.Add(gear);
+            return acciones;
         }
 
         // ---------- Barra lateral ----------
@@ -243,17 +275,17 @@ namespace SeguimientoEducativo.Presentacion
                 rejilla.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
 
             rejilla.Controls.Add(Tarjeta("", "Datos personales",
-                "Ficha y datos de contacto.", Azul), 0, 0);
+                "Ficha y datos de contacto.", Hex("#F5D900")), 0, 0);
             rejilla.Controls.Add(Tarjeta("", "Asistencia",
-                "Presentes y ausentes.", Rojo), 1, 0);
+                "Presentes y ausentes.", Hex("#4774E8")), 1, 0);
             rejilla.Controls.Add(Tarjeta("", "Cursos",
-                "Cursos y actividades inscritas.", Amarillo), 2, 0);
+                "Cursos y actividades inscritas.", Hex("#F5D900")), 2, 0);
             rejilla.Controls.Add(Tarjeta("", "Observaciones",
-                "Comentarios de los educadores.", Azul), 0, 1);
+                "Comentarios de los educadores.", Hex("#4774E8")), 0, 1);
             rejilla.Controls.Add(Tarjeta("", "Progreso",
-                "Evaluaciones y avances.", Rojo), 1, 1);
+                "Evaluaciones y avances.", Hex("#F5D900")), 1, 1);
             rejilla.Controls.Add(Tarjeta("", "Reportes",
-                "Historial e indicadores.", Amarillo), 2, 1);
+                "Historial e indicadores.", Hex("#4774E8")), 2, 1);
             return rejilla;
         }
 
@@ -269,25 +301,98 @@ namespace SeguimientoEducativo.Presentacion
                 BorderRadius = 14F,
                 Cursor = Cursors.Hand
             };
-            tarjeta.Controls.Add(Etiqueta(icono, Iconos, 24F, Navy, 22, 26));
-            tarjeta.Controls.Add(Etiqueta(titulo, "Segoe UI Semibold",
-                13F, Hex("#111827"), 22, 88));
-            tarjeta.Controls.Add(Etiqueta(detalle, "Segoe UI", 10F,
-                Gris, 22, 122));
-            tarjeta.Controls.Add(new Label
+            var contenido = new BufferedTableLayoutPanel
             {
-                Text = "Abrir  →", Dock = DockStyle.Bottom, Height = 46,
-                Font = F("Segoe UI Semibold", 10F),
-                ForeColor = Theme.Accent, Padding = new Padding(22, 0, 0, 14),
-                TextAlign = ContentAlignment.MiddleLeft
-            });
+                Dock = DockStyle.Fill,
+                BackColor = Color.White,
+                ColumnCount = 1,
+                RowCount = 3,
+                Margin = Padding.Empty,
+                Padding = Padding.Empty
+            };
+            contenido.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            contenido.RowStyles.Add(new RowStyle(SizeType.Percent, 28F));
+            contenido.RowStyles.Add(new RowStyle(SizeType.Percent, 44F));
+            contenido.RowStyles.Add(new RowStyle(SizeType.Percent, 28F));
+
+            var etiquetaDetalle = new Label
+            {
+                Text = detalle,
+                Dock = DockStyle.Fill,
+                AutoSize = false,
+                TextAlign = ContentAlignment.MiddleCenter,
+                Font = Theme.Font(10F, FontWeight.Regular),
+                ForeColor = Gris,
+                Padding = new Padding(4, 0, 4, 0),
+                BackColor = Color.White
+            };
+            var insignia = new InsigniaIcono(icono, acento)
+            {
+                Size = new Size(82, 82),
+                Anchor = AnchorStyles.None,
+                Margin = Padding.Empty
+            };
+            var etiquetaTitulo = new Label
+            {
+                Text = titulo,
+                Dock = DockStyle.Fill,
+                AutoSize = false,
+                TextAlign = ContentAlignment.TopCenter,
+                Font = Theme.Font(14F, FontWeight.Bold),
+                ForeColor = Hex("#111827"),
+                Padding = new Padding(0, 4, 0, 0),
+                BackColor = Color.White
+            };
+
+            contenido.Controls.Add(etiquetaDetalle, 0, 0);
+            contenido.Controls.Add(insignia, 0, 1);
+            contenido.Controls.Add(etiquetaTitulo, 0, 2);
+            tarjeta.Controls.Add(contenido);
 
             // Un clic en cualquier parte de la tarjeta abre el módulo
             void Abrir(object s, EventArgs e) => AbrirModulo(titulo);
             tarjeta.Click += Abrir;
-            foreach (Control c in tarjeta.Controls) c.Click += Abrir;
+            contenido.Click += Abrir;
+            etiquetaDetalle.Click += Abrir;
+            insignia.Click += Abrir;
+            etiquetaTitulo.Click += Abrir;
             tarjeta.HoverGrowthEnabled = true;
             return tarjeta;
+        }
+
+        sealed class InsigniaIcono : Control
+        {
+            readonly string _glifo;
+            readonly Color _relleno;
+
+            public InsigniaIcono(string glifo, Color relleno)
+            {
+                _glifo = glifo ?? "";
+                _relleno = relleno;
+                SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint |
+                    ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
+                BackColor = Color.White;
+                Cursor = Cursors.Hand;
+            }
+
+            protected override void OnPaint(PaintEventArgs e)
+            {
+                Graphics g = e.Graphics;
+                g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                g.Clear(Parent?.BackColor ?? Color.White);
+                int diametro = Math.Min(ClientSize.Width, ClientSize.Height) - 4;
+                var circulo = new RectangleF(
+                    (ClientSize.Width - diametro) / 2F,
+                    (ClientSize.Height - diametro) / 2F,
+                    diametro, diametro);
+                using (var brocha = new SolidBrush(_relleno))
+                    g.FillEllipse(brocha, circulo);
+                TextRenderer.DrawText(g, _glifo,
+                    F(Iconos, 27F), Rectangle.Round(circulo), Navy,
+                    TextFormatFlags.HorizontalCenter |
+                    TextFormatFlags.VerticalCenter |
+                    TextFormatFlags.NoPadding);
+            }
         }
 
         // ---------- Utilidades ----------

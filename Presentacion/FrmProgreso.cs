@@ -1,26 +1,34 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Linq;
 using System.Windows.Forms;
-using MySqlConnector;
+using SeguimientoEducativo.Datos;
 
 namespace SeguimientoEducativo.Presentacion
 {
     /// <summary>
-    /// Módulo "Progreso": muestra las evaluaciones registradas del
-    /// estudiante, su promedio general y un resumen por curso.
+    /// Módulo "Progreso" de un estudiante. Tiene tres secciones:
+    ///  - Resumen: asistencia (CA, CF, TA, PA, PF, PAG), promedio de
+    ///    evaluaciones y alerta de faltas por curso.
+    ///  - Asistencia: cada registro; se puede cambiar el estado o eliminar.
+    ///  - Evaluaciones: cada nota; se puede agregar, editar o eliminar.
+    /// Los porcentajes se calculan desde la base cada vez, así que al
+    /// cambiar una nota o una asistencia se actualizan solos.
     /// </summary>
     public class FrmProgreso : BentoForm
     {
         readonly string _nombreEstudiante;
         readonly string _codigoEstudiante;
+        int _idEstudiante;
+        bool _ocupado;
 
-        DataGridView _grid;
-        Label _lblPromedio;
-        Label _lblEvaluaciones;
-        Label _lblCursos;
-        Label _lblVacio;
-        Label _lblSubtitulo;
+        DataGridView _gridResumen, _gridAsistencia, _gridEvaluaciones;
+        GraficoProgreso _grafico;
+        Label _lblAsistencia, _lblPromedio, _lblEvaluaciones, _lblCursos;
+        Label _lblSubtitulo, _lblAlerta;
+        Panel _seccionResumen, _seccionAsistencia, _seccionEvaluaciones;
+        Button _tabResumen, _tabAsistencia, _tabEvaluaciones;
 
         public FrmProgreso(string nombreEstudiante, string codigoEstudiante)
         {
@@ -28,8 +36,8 @@ namespace SeguimientoEducativo.Presentacion
             _codigoEstudiante = codigoEstudiante ?? "";
 
             Text = "Progreso - " + _nombreEstudiante;
-            Size = new Size(1080, 760);
-            MinimumSize = new Size(860, 620);
+            Size = new Size(1180, 800);
+            MinimumSize = new Size(960, 660);
             StartPosition = FormStartPosition.CenterScreen;
             Font = Styles.F("Segoe UI", 10F);
             BackColor = Styles.Fondo;
@@ -37,21 +45,65 @@ namespace SeguimientoEducativo.Presentacion
 
             var header = CrearEncabezado();
             var footer = CrearPie();
-            var contenido = CrearContenido();
 
-            Controls.Add(contenido); // Fill
-            Controls.Add(footer);    // Bottom
-            Controls.Add(header);    // Top
+            var contenedor = new Panel
+            {
+                Dock = DockStyle.Fill,
+                BackColor = Styles.Fondo,
+                Padding = new Padding(28, 20, 28, 20)
+            };
 
-            CargarProgreso();
+            // Borde fino alrededor de las secciones.
+            var borde = new Panel
+            {
+                Dock = DockStyle.Fill,
+                BackColor = Styles.Borde,
+                Padding = new Padding(1)
+            };
+            var cuerpo = new Panel
+            {
+                Dock = DockStyle.Fill,
+                BackColor = Color.White
+            };
+            borde.Controls.Add(cuerpo);
+
+            _seccionResumen = CrearSeccionResumen();
+            _seccionAsistencia = CrearSeccionAsistencia();
+            _seccionEvaluaciones = CrearSeccionEvaluaciones();
+            cuerpo.Controls.Add(_seccionResumen);
+            cuerpo.Controls.Add(_seccionAsistencia);
+            cuerpo.Controls.Add(_seccionEvaluaciones);
+
+            var tabs = CrearTabs();
+            var tarjetas = CrearTarjetas();
+
+            // El último control Top agregado queda arriba del todo.
+            contenedor.Controls.Add(borde);    // Fill
+            contenedor.Controls.Add(tabs);     // Top (debajo de tarjetas)
+            contenedor.Controls.Add(tarjetas); // Top (arriba)
+
+            Controls.Add(contenedor); // Fill
+            Controls.Add(footer);     // Bottom
+            Controls.Add(header);     // Top
+
+            MostrarSeccion(_seccionResumen);
+
+            // Si se cambia algo desde otra ventana (por ejemplo "Asistencia"),
+            // al volver aquí se recalculan los porcentajes.
+            Activated += (s, e) =>
+            {
+                if (!_ocupado) Recargar(true);
+            };
+
+            Recargar(false);
         }
 
         // ══════════════════════════════════════════════════════════════
-        //  Interfaz
+        //  Interfaz: encabezado, pie, tarjetas y pestañas
         // ══════════════════════════════════════════════════════════════
         Panel CrearEncabezado()
         {
-            var p = new BufferedPanel
+            var p = new Panel
             {
                 Dock = DockStyle.Top,
                 Height = 96,
@@ -62,21 +114,37 @@ namespace SeguimientoEducativo.Presentacion
 
             _lblSubtitulo = new Label
             {
-                Text = "Cargando evaluaciones del estudiante...",
+                Text = "Cargando información del estudiante...",
                 Font = Styles.F("Segoe UI", 9.5F),
                 ForeColor = Styles.TextoSuave,
                 AutoSize = true,
-                
+                BackColor = Color.Transparent,
                 Location = new Point(30, 56)
             };
             p.Controls.Add(_lblSubtitulo);
 
+            var btnCerrar = new Button
+            {
+                Text = "",
+                Font = Styles.F(Styles.Iconos, 12F),
+                FlatStyle = FlatStyle.Flat,
+                BackColor = Styles.Navy,
+                ForeColor = Color.White,
+                Dock = DockStyle.Right,
+                Width = 56,
+                Cursor = Cursors.Hand,
+                UseVisualStyleBackColor = false
+            };
+            btnCerrar.FlatAppearance.BorderSize = 0;
+            btnCerrar.FlatAppearance.MouseOverBackColor = Styles.NavyClaro;
+            btnCerrar.Click += (s, e) => Close();
+            p.Controls.Add(btnCerrar);
             return p;
         }
 
         Panel CrearPie()
         {
-            var p = new BufferedPanel
+            var p = new Panel
             {
                 Dock = DockStyle.Bottom,
                 Height = 64,
@@ -86,87 +154,83 @@ namespace SeguimientoEducativo.Presentacion
 
             p.Controls.Add(new Label
             {
-                Text = "Evaluaciones registradas en la base de datos sos_star.",
+                Text = "Los porcentajes se calculan con los registros de " +
+                       "asistencia y evaluación de la base sos_star.",
                 Dock = DockStyle.Fill,
                 AutoSize = false,
                 TextAlign = ContentAlignment.MiddleLeft,
                 ForeColor = Styles.Gris,
                 Font = Styles.F("Segoe UI", 9F),
-                
+                BackColor = Color.Transparent
             });
 
+            var btnCerrar = Styles.Boton("Cerrar", Styles.Navy, Color.White);
+            btnCerrar.Dock = DockStyle.Right;
+            btnCerrar.Width = 130;
+            btnCerrar.Click += (s, e) => Close();
+
+            var btnActualizar = Styles.BotonContorno("Actualizar",
+                Styles.Borde, Styles.Navy);
+            btnActualizar.Dock = DockStyle.Right;
+            btnActualizar.Width = 130;
+            btnActualizar.Click += (s, e) => Recargar(false);
+
+            p.Controls.Add(btnActualizar);
+            p.Controls.Add(btnCerrar);
             return p;
         }
 
-        Panel CrearContenido()
+        TableLayoutPanel CrearTarjetas()
         {
-            var contenedor = new BufferedPanel
+            var grid = new TableLayoutPanel
             {
-                Dock = DockStyle.Fill,
-                BackColor = Styles.Fondo,
-                Padding = new Padding(28, 24, 28, 24)
-            };
-
-            var stack = new BufferedTableLayoutPanel
-            {
-                Dock = DockStyle.Fill,
-                ColumnCount = 1,
-                RowCount = 2,
-                BackColor = Styles.Fondo,
-                Margin = new Padding(0),
-                Padding = new Padding(0)
-            };
-            stack.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            stack.RowStyles.Add(new RowStyle(SizeType.Absolute, 124F));
-            stack.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-
-            stack.Controls.Add(CrearResumen(), 0, 0);
-            stack.Controls.Add(CrearTarjetaEvaluaciones(), 0, 1);
-            contenedor.Controls.Add(stack);
-            return contenedor;
-        }
-
-        TableLayoutPanel CrearResumen()
-        {
-            var grid = new BufferedTableLayoutPanel
-            {
-                Dock = DockStyle.Fill,
-                ColumnCount = 3,
+                Dock = DockStyle.Top,
+                Height = 124,
+                ColumnCount = 4,
                 RowCount = 1,
                 BackColor = Styles.Fondo,
                 Margin = new Padding(0),
                 Padding = new Padding(0)
             };
-            grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33F));
-            grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33F));
-            grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.34F));
+            for (int i = 0; i < 4; i++)
+                grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
             grid.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
 
-            _lblPromedio = CrearTarjetaResumen(grid, 0,
-                "Promedio general", "\uE9D9", Styles.Azul, "—");
-            _lblEvaluaciones = CrearTarjetaResumen(grid, 1,
-                "Evaluaciones", "\uE9D5", Styles.Rojo, "0");
-            _lblCursos = CrearTarjetaResumen(grid, 2,
-                "Cursos evaluados", "\uE82D", Styles.Amarillo, "0");
+            _lblAsistencia = CrearTarjetaResumen(grid, 0,
+                "Asistencia general", "", Styles.Verde, "—");
+            _lblPromedio = CrearTarjetaResumen(grid, 1,
+                "Promedio general", "", Styles.Azul, "—");
+            _lblEvaluaciones = CrearTarjetaResumen(grid, 2,
+                "Evaluaciones", "", Styles.Rojo, "0");
+            _lblCursos = CrearTarjetaResumen(grid, 3,
+                "Cursos evaluados", "", Styles.Amarillo, "0");
             return grid;
         }
 
         Label CrearTarjetaResumen(TableLayoutPanel grid, int columna,
             string titulo, string icono, Color acento, string valorInicial)
         {
-            var borde = new BentoCard
+            var borde = new Panel
             {
                 Dock = DockStyle.Fill,
-                FillColor = Color.White,
-                BorderColor = Styles.Borde,
-                BorderThickness = 1F,
-                BorderRadius = 14F,
-                Padding = new Padding(16),
+                BackColor = Styles.Borde,
+                Padding = new Padding(1),
                 Margin = new Padding(columna == 0 ? 0 : 8, 0,
-                                     columna == 2 ? 0 : 8, 16)
+                                     columna == 3 ? 0 : 8, 16)
             };
-            var cuerpo = borde;
+            var cuerpo = new Panel
+            {
+                Dock = DockStyle.Fill,
+                BackColor = Color.White
+            };
+            borde.Controls.Add(cuerpo);
 
+            cuerpo.Controls.Add(new Panel
+            {
+                Dock = DockStyle.Top,
+                Height = 4,
+                BackColor = acento
+            });
             cuerpo.Controls.Add(Styles.Etiqueta(icono, Styles.Iconos,
                 18F, acento, 22, 24));
             cuerpo.Controls.Add(Styles.Etiqueta(titulo, "Segoe UI",
@@ -175,9 +239,10 @@ namespace SeguimientoEducativo.Presentacion
             var valor = new Label
             {
                 Text = valorInicial,
-                Font = Styles.F("Segoe UI Bold", 22F),
+                Font = Styles.F("Segoe UI Semibold", 22F),
                 ForeColor = Styles.Navy,
                 AutoSize = true,
+                BackColor = Color.Transparent,
                 Location = new Point(22, 48)
             };
             cuerpo.Controls.Add(valor);
@@ -186,60 +251,269 @@ namespace SeguimientoEducativo.Presentacion
             return valor;
         }
 
-        Panel CrearTarjetaEvaluaciones()
+        FlowLayoutPanel CrearTabs()
         {
-            var borde = new BentoCard
+            var flow = new FlowLayoutPanel
+            {
+                Dock = DockStyle.Top,
+                Height = 52,
+                BackColor = Styles.Fondo,
+                Padding = new Padding(0, 0, 0, 8),
+                WrapContents = false
+            };
+            _tabResumen = CrearTab("Resumen",
+                (s, e) => MostrarSeccion(_seccionResumen));
+            _tabAsistencia = CrearTab("Asistencia",
+                (s, e) => MostrarSeccion(_seccionAsistencia));
+            _tabEvaluaciones = CrearTab("Evaluaciones",
+                (s, e) => MostrarSeccion(_seccionEvaluaciones));
+            flow.Controls.Add(_tabResumen);
+            flow.Controls.Add(_tabAsistencia);
+            flow.Controls.Add(_tabEvaluaciones);
+            return flow;
+        }
+
+        static Button CrearTab(string texto, EventHandler alHacerClic)
+        {
+            var b = Styles.Boton(texto, Color.White, Styles.Navy);
+            b.Width = 170;
+            b.Height = 40;
+            b.Margin = new Padding(0, 0, 10, 0);
+            b.FlatAppearance.BorderSize = 1;
+            b.FlatAppearance.BorderColor = Styles.Borde;
+            b.Click += alHacerClic;
+            return b;
+        }
+
+        void MostrarSeccion(Panel seccion)
+        {
+            _seccionResumen.Visible = seccion == _seccionResumen;
+            _seccionAsistencia.Visible = seccion == _seccionAsistencia;
+            _seccionEvaluaciones.Visible = seccion == _seccionEvaluaciones;
+            PintarTab(_tabResumen, seccion == _seccionResumen);
+            PintarTab(_tabAsistencia, seccion == _seccionAsistencia);
+            PintarTab(_tabEvaluaciones, seccion == _seccionEvaluaciones);
+        }
+
+        static void PintarTab(Button b, bool activo)
+        {
+            b.BackColor = activo ? Styles.Navy : Color.White;
+            b.ForeColor = activo ? Color.White : Styles.Navy;
+        }
+
+        // ══════════════════════════════════════════════════════════════
+        //  Interfaz: secciones
+        // ══════════════════════════════════════════════════════════════
+        Panel CrearSeccionResumen()
+        {
+            var p = new Panel { Dock = DockStyle.Fill, BackColor = Color.White };
+
+            _gridResumen = CrearGrid(
+                ("Curso", "Curso", 25F, false),
+                ("CA", "Asistió (CA)", 9F, true),
+                ("CF", "Faltas (CF)", 9F, true),
+                ("TA", "Total (TA)", 9F, true),
+                ("PA", "% Asistencia (PA)", 11F, true),
+                ("PF", "% Faltas (PF)", 10F, true),
+                ("PAG", "Asistencia del curso (PAG)", 12F, true),
+                ("Prom", "Promedio evaluaciones", 12F, true),
+                ("Estado", "Estado", 10F, true));
+
+            var formulas = new Label
+            {
+                Text = "PA = CA / TA x 100     PF = CF / TA x 100     " +
+                       "TA = CA + CF     Alerta de revisión si CF ≥ " +
+                       CalculosProgreso.FaltasParaAlerta,
+                Dock = DockStyle.Bottom,
+                Height = 38,
+                TextAlign = ContentAlignment.MiddleLeft,
+                Padding = new Padding(16, 0, 0, 0),
+                ForeColor = Styles.GrisSuave,
+                Font = Styles.F("Segoe UI", 9F),
+                BackColor = Color.White
+            };
+
+            _lblAlerta = new Label
+            {
+                Dock = DockStyle.Top,
+                Height = 46,
+                TextAlign = ContentAlignment.MiddleLeft,
+                Padding = new Padding(16, 0, 16, 0),
+                ForeColor = Styles.Rojo,
+                BackColor = Styles.Hex("#FEF2F2"),
+                Font = Styles.F("Segoe UI Semibold", 10F),
+                Visible = false
+            };
+
+            var graficoCard = new BentoCard
             {
                 Dock = DockStyle.Fill,
                 FillColor = Color.White,
                 BorderColor = Styles.Borde,
                 BorderThickness = 1F,
                 BorderRadius = 14F,
-                Padding = new Padding(16),
-                Margin = new Padding(0)
+                Padding = new Padding(14),
+                Margin = new Padding(0, 0, 0, 8)
             };
-            var cuerpo = borde;
-
-            var cabecera = new BufferedPanel
+            var cabeceraGrafico = new BufferedPanel
             {
                 Dock = DockStyle.Top,
-                Height = 62,
-                BackColor = Color.White
-            };
-            cabecera.Controls.Add(Styles.Etiqueta("\uE9D5", Styles.Iconos,
-                17F, Styles.Azul, 22, 18));
-            cabecera.Controls.Add(Styles.EtiquetaFuerte(
-                "Evaluaciones registradas", 12.5F, Styles.Navy, 54, 18));
-
-            var area = new BufferedPanel
-            {
-                Dock = DockStyle.Fill,
-                BackColor = Color.White
-            };
-            _grid = CrearGrid();
-            area.Controls.Add(_grid);
-
-            _lblVacio = new Label
-            {
-                Text = "Este estudiante aún no tiene evaluaciones registradas.",
-                Dock = DockStyle.Fill,
-                AutoSize = false,
-                TextAlign = ContentAlignment.MiddleCenter,
-                ForeColor = Styles.GrisSuave,
-                Font = Styles.F("Segoe UI", 10.5F),
+                Height = 30,
                 BackColor = Color.White,
-                Visible = false
+                Padding = new Padding(0, 0, 0, 4)
             };
-            area.Controls.Add(_lblVacio);
-            _lblVacio.BringToFront();
+            cabeceraGrafico.Controls.Add(new Label
+            {
+                Text = "Promedio por materia",
+                Dock = DockStyle.Fill,
+                TextAlign = ContentAlignment.MiddleLeft,
+                ForeColor = Styles.Navy,
+                BackColor = Color.White,
+                Font = Styles.F("Segoe UI Semibold", 12F)
+            });
+            _grafico = new GraficoProgreso
+            {
+                Dock = DockStyle.Fill
+            };
+            graficoCard.Controls.Add(_grafico);
+            graficoCard.Controls.Add(cabeceraGrafico);
 
-            cuerpo.Controls.Add(area);     // Fill
-            cuerpo.Controls.Add(cabecera); // Top
+            var tablaCard = new BentoCard
+            {
+                Dock = DockStyle.Fill,
+                FillColor = Color.White,
+                BorderColor = Styles.Borde,
+                BorderThickness = 1F,
+                BorderRadius = 14F,
+                Padding = new Padding(10),
+                Margin = Padding.Empty
+            };
+            tablaCard.Controls.Add(_gridResumen); // Fill
+            tablaCard.Controls.Add(formulas);     // Bottom
+            tablaCard.Controls.Add(_lblAlerta);   // Top
 
-            return borde;
+            var layout = new BufferedTableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 1,
+                RowCount = 2,
+                BackColor = Color.White,
+                Padding = Padding.Empty,
+                Margin = Padding.Empty
+            };
+            layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            layout.RowStyles.Add(new RowStyle(SizeType.Percent, 43F));
+            layout.RowStyles.Add(new RowStyle(SizeType.Percent, 57F));
+            layout.Controls.Add(graficoCard, 0, 0);
+            layout.Controls.Add(tablaCard, 0, 1);
+            p.Controls.Add(layout);
+            return p;
         }
 
-        DataGridView CrearGrid()
+        Panel CrearSeccionAsistencia()
+        {
+            var p = new Panel { Dock = DockStyle.Fill, BackColor = Color.White };
+
+            _gridAsistencia = CrearGrid(
+                ("Fecha", "Fecha", 14F, false),
+                ("Curso", "Curso", 38F, false),
+                ("Actividad", "Actividad", 30F, false),
+                ("Estado", "Estado", 18F, true));
+
+            var barra = CrearBarra();
+            var btnEstado = Styles.Boton("Cambiar estado", Styles.Azul,
+                Color.White);
+            btnEstado.Width = 170;
+            btnEstado.Click += CambiarEstadoAsistencia;
+            var btnEliminar = Styles.BotonContorno("Eliminar registro",
+                Styles.Rojo, Styles.Rojo);
+            btnEliminar.Width = 170;
+            btnEliminar.Click += EliminarAsistencia;
+            var ayuda = CrearAyuda("Selecciona un registro y pulsa " +
+                "\"Cambiar estado\" (asistió o faltó). Los porcentajes " +
+                "se recalculan al instante.");
+            barra.Controls.Add(btnEstado);
+            barra.Controls.Add(btnEliminar);
+            barra.Controls.Add(ayuda);
+
+            p.Controls.Add(_gridAsistencia); // Fill
+            p.Controls.Add(barra);           // Top
+            p.Visible = false;
+            return p;
+        }
+
+        Panel CrearSeccionEvaluaciones()
+        {
+            var p = new Panel { Dock = DockStyle.Fill, BackColor = Color.White };
+
+            _gridEvaluaciones = CrearGrid(
+                ("Fecha", "Fecha", 11F, false),
+                ("Curso", "Curso", 28F, false),
+                ("Evaluacion", "Evaluación", 17F, false),
+                ("Puntaje", "Puntaje", 11F, true),
+                ("Porcentaje", "%", 8F, true),
+                ("Observacion", "Observación", 25F, false));
+
+            var barra = CrearBarra();
+            var btnAgregar = Styles.Boton("Agregar evaluación", Styles.Azul,
+                Color.White);
+            btnAgregar.Width = 190;
+            btnAgregar.Click += (s, e) => AbrirEditorEvaluacion(null);
+            var btnEditar = Styles.BotonContorno("Editar nota", Styles.Azul,
+                Styles.Azul);
+            btnEditar.Width = 140;
+            btnEditar.Click += EditarEvaluacion;
+            var btnEliminar = Styles.BotonContorno("Eliminar", Styles.Rojo,
+                Styles.Rojo);
+            btnEliminar.Width = 120;
+            btnEliminar.Click += EliminarEvaluacion;
+            var ayuda = CrearAyuda("Doble clic sobre una fila para editar " +
+                "la nota. El promedio se recalcula al guardar.");
+            barra.Controls.Add(btnAgregar);
+            barra.Controls.Add(btnEditar);
+            barra.Controls.Add(btnEliminar);
+            barra.Controls.Add(ayuda);
+
+            _gridEvaluaciones.CellDoubleClick += (s, e) =>
+            {
+                if (e.RowIndex >= 0) EditarEvaluacion(s, EventArgs.Empty);
+            };
+
+            p.Controls.Add(_gridEvaluaciones); // Fill
+            p.Controls.Add(barra);             // Top
+            p.Visible = false;
+            return p;
+        }
+
+        static FlowLayoutPanel CrearBarra()
+        {
+            return new FlowLayoutPanel
+            {
+                Dock = DockStyle.Top,
+                Height = 60,
+                BackColor = Color.White,
+                Padding = new Padding(12, 10, 12, 6),
+                WrapContents = false
+            };
+        }
+
+        static Label CrearAyuda(string texto)
+        {
+            return new Label
+            {
+                Text = texto,
+                AutoSize = false,
+                Width = 420,
+                Height = 40,
+                TextAlign = ContentAlignment.MiddleLeft,
+                ForeColor = Styles.GrisSuave,
+                Font = Styles.F("Segoe UI", 9F),
+                Margin = new Padding(14, 0, 0, 0)
+            };
+        }
+
+        DataGridView CrearGrid(
+            params (string nombre, string titulo, float peso, bool centro)[] columnas)
         {
             var g = new DataGridView
             {
@@ -255,13 +529,13 @@ namespace SeguimientoEducativo.Presentacion
                 BackgroundColor = Color.White,
                 AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
                 EnableHeadersVisualStyles = false,
-                ColumnHeadersHeight = 42,
+                ColumnHeadersHeight = 52,
                 GridColor = Styles.Hex("#EEF1F6"),
                 CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal,
                 Font = Styles.F("Segoe UI", 10F)
             };
-            g.RowTemplate.Height = 42;
-            g.DefaultCellStyle.Padding = new Padding(10, 0, 10, 0);
+            g.RowTemplate.Height = 40;
+            g.DefaultCellStyle.Padding = new Padding(8, 0, 8, 0);
             g.DefaultCellStyle.BackColor = Color.White;
             g.DefaultCellStyle.ForeColor = Styles.Texto;
             g.DefaultCellStyle.SelectionBackColor = Styles.Hex("#DBEAFE");
@@ -269,186 +543,384 @@ namespace SeguimientoEducativo.Presentacion
             g.AlternatingRowsDefaultCellStyle.BackColor = Styles.Hex("#FAFBFD");
             g.ColumnHeadersDefaultCellStyle.BackColor = Styles.Navy;
             g.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            g.ColumnHeadersDefaultCellStyle.SelectionBackColor = Styles.Navy;
+            g.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.White;
             g.ColumnHeadersDefaultCellStyle.Font =
-                Styles.F("Segoe UI Semibold", 10F);
-            g.ColumnHeadersDefaultCellStyle.Padding =
-                new Padding(10, 0, 10, 0);
+                Styles.F("Segoe UI Semibold", 9.5F);
+            g.ColumnHeadersDefaultCellStyle.Padding = new Padding(8, 0, 8, 0);
+            g.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.True;
             g.ColumnHeadersDefaultCellStyle.Alignment =
                 DataGridViewContentAlignment.MiddleLeft;
 
-            g.Columns.Add(new DataGridViewTextBoxColumn
+            foreach (var c in columnas)
             {
-                Name = "Fecha",
-                HeaderText = "Fecha",
-                FillWeight = 11
-            });
-            g.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                Name = "Curso",
-                HeaderText = "Curso",
-                FillWeight = 34
-            });
-            g.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                Name = "Evaluacion",
-                HeaderText = "Evaluación",
-                FillWeight = 18
-            });
-            g.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                Name = "Puntaje",
-                HeaderText = "Puntaje",
-                FillWeight = 11,
-                DefaultCellStyle =
+                var col = new DataGridViewTextBoxColumn
                 {
-                    Alignment = DataGridViewContentAlignment.MiddleCenter
-                }
-            });
-            g.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                Name = "Porcentaje",
-                HeaderText = "%",
-                FillWeight = 7,
-                DefaultCellStyle =
+                    Name = c.nombre,
+                    HeaderText = c.titulo,
+                    FillWeight = c.peso
+                };
+                if (c.centro)
                 {
-                    Alignment = DataGridViewContentAlignment.MiddleCenter
+                    col.DefaultCellStyle.Alignment =
+                        DataGridViewContentAlignment.MiddleCenter;
+                    col.HeaderCell.Style.Alignment =
+                        DataGridViewContentAlignment.MiddleCenter;
                 }
-            });
-            g.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                Name = "Observacion",
-                HeaderText = "Observación",
-                FillWeight = 26
-            });
-
-            foreach (DataGridViewColumn col in g.Columns)
-            {
-                col.HeaderCell.Style.BackColor = Styles.Navy;
-                col.HeaderCell.Style.ForeColor = Color.White;
-                col.HeaderCell.Style.SelectionBackColor = Styles.Navy;
-                col.HeaderCell.Style.SelectionForeColor = Color.White;
-                col.HeaderCell.Style.Font = Styles.F("Segoe UI Semibold", 10F);
-                col.HeaderCell.Style.Padding = new Padding(10, 0, 10, 0);
+                g.Columns.Add(col);
             }
             return g;
         }
 
         // ══════════════════════════════════════════════════════════════
-        //  Datos
+        //  Carga de datos y cálculo
         // ══════════════════════════════════════════════════════════════
-        void CargarProgreso()
+        void Recargar(bool silencioso)
         {
-            int idEstudiante = 0;
-            string nombreCompleto = _nombreEstudiante;
-
+            if (_ocupado) return;
+            _ocupado = true;
             try
             {
-                using (var conn = Conexion.Abrir())
+                _idEstudiante = RepositorioCursos.ObtenerIdEstudiante(
+                    _codigoEstudiante);
+                if (_idEstudiante <= 0)
                 {
-                    conn.Open();
-
-                    using (var cmdEst = new MySqlCommand(
-                        "SELECT id_estudiante, CONCAT(nombre, ' ', apellido) " +
-                        "AS nombre_completo FROM estudiante " +
-                        "WHERE codigo_estudiante = @codigo LIMIT 1", conn))
-                    {
-                        cmdEst.Parameters.AddWithValue("@codigo",
-                            _codigoEstudiante);
-                        using var dr = cmdEst.ExecuteReader();
-                        if (dr.Read())
-                        {
-                            idEstudiante = Convert.ToInt32(dr["id_estudiante"]);
-                            nombreCompleto =
-                                dr["nombre_completo"].ToString();
-                        }
-                    }
-
-                    if (idEstudiante == 0)
-                    {
-                        _lblSubtitulo.Text =
-                            "No se encontró el estudiante en la base de datos.";
-                        return;
-                    }
-
-                    _lblSubtitulo.Text = nombreCompleto +
-                        "  ·  Código " + _codigoEstudiante;
-
-                    var cursos = new HashSet<int>();
-                    decimal sumaPuntajes = 0;
-                    decimal sumaMaximos = 0;
-                    int evaluaciones = 0;
-
-                    using (var cmd = new MySqlCommand(
-                        "SELECT e.fecha, c.id_curso, c.nombre AS curso, " +
-                        "e.tipo_evaluacion, e.puntaje, e.puntaje_maximo, " +
-                        "e.observacion " +
-                        "FROM evaluacion e " +
-                        "INNER JOIN curso c ON c.id_curso = e.id_curso " +
-                        "WHERE e.id_estudiante = @id " +
-                        "ORDER BY e.fecha DESC, e.id_evaluacion DESC", conn))
-                    {
-                        cmd.Parameters.AddWithValue("@id", idEstudiante);
-                        using var dr = cmd.ExecuteReader();
-                        while (dr.Read())
-                        {
-                            int idCurso = Convert.ToInt32(dr["id_curso"]);
-                            decimal puntaje = Convert.ToDecimal(dr["puntaje"]);
-                            decimal maximo = Convert.ToDecimal(
-                                dr["puntaje_maximo"]);
-                            decimal porcentaje = maximo > 0
-                                ? Math.Round(puntaje / maximo * 100, 0)
-                                : 0;
-
-                            int fila = _grid.Rows.Add(
-                                Convert.ToDateTime(dr["fecha"])
-                                    .ToString("dd/MM/yyyy"),
-                                dr["curso"].ToString(),
-                                dr["tipo_evaluacion"].ToString(),
-                                puntaje.ToString("0.##") + " / " +
-                                    maximo.ToString("0.##"),
-                                porcentaje.ToString("0") + " %",
-                                dr.IsDBNull(dr.GetOrdinal("observacion"))
-                                    ? "" : dr["observacion"].ToString());
-
-                            Color color = porcentaje >= 70 ? Styles.Verde
-                                : porcentaje >= 50 ? Styles.Hex("#B45309")
-                                : Styles.Rojo;
-                            _grid.Rows[fila].Cells["Porcentaje"].Style.ForeColor =
-                                color;
-                            _grid.Rows[fila].Cells["Porcentaje"].Style.Font =
-                                Styles.F("Segoe UI Semibold", 10F);
-
-                            cursos.Add(idCurso);
-                            sumaPuntajes += puntaje;
-                            sumaMaximos += maximo;
-                            evaluaciones++;
-                        }
-                    }
-
-                    decimal promedio = sumaMaximos > 0
-                        ? Math.Round(sumaPuntajes / sumaMaximos * 100, 1)
-                        : 0;
-
-                    _lblPromedio.Text = evaluaciones > 0
-                        ? promedio.ToString("0.#") + " %"
-                        : "—";
-                    _lblEvaluaciones.Text = evaluaciones.ToString();
-                    _lblCursos.Text = cursos.Count.ToString();
-
-                    if (evaluaciones == 0)
-                    {
-                        _grid.Visible = false;
-                        _lblVacio.Visible = true;
-                    }
+                    _lblSubtitulo.Text =
+                        "No se encontró el estudiante en la base de datos.";
+                    return;
                 }
+                _lblSubtitulo.Text = _nombreEstudiante +
+                    "  ·  Código " + _codigoEstudiante;
+
+                var resumen = RepositorioProgreso.ListarResumenCursos(
+                    _idEstudiante);
+                var asistencias = RepositorioProgreso.ListarAsistencia(
+                    _idEstudiante);
+                var evaluaciones = RepositorioProgreso.ListarEvaluaciones(
+                    _idEstudiante);
+
+                int idAsistSel = IdSeleccionado(_gridAsistencia);
+                int idEvalSel = IdSeleccionado(_gridEvaluaciones);
+
+                LlenarResumen(resumen);
+                LlenarAsistencia(asistencias);
+                LlenarEvaluaciones(evaluaciones);
+                ActualizarTarjetas(resumen, evaluaciones);
+
+                Seleccionar(_gridAsistencia, idAsistSel);
+                Seleccionar(_gridEvaluaciones, idEvalSel);
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    "No se pudo cargar el progreso del estudiante:\n" +
-                    ex.Message, Text, MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+                if (!silencioso)
+                {
+                    MessageBox.Show(
+                        "No se pudo cargar el progreso del estudiante:\n" +
+                        ex.Message, Text,
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
+            finally
+            {
+                _ocupado = false;
+            }
+        }
+
+        void LlenarResumen(List<ResumenCursoProgreso> resumen)
+        {
+            _grafico.Cargar(resumen);
+            _gridResumen.Rows.Clear();
+            var enAlerta = new List<string>();
+
+            foreach (var r in resumen)
+            {
+                int fila = _gridResumen.Rows.Add(
+                    r.Curso,
+                    r.Asistio,
+                    r.Faltas,
+                    r.Total,
+                    r.Total > 0 ? Pct(r.PorcentajeAsistencia) : "—",
+                    r.Total > 0 ? Pct(r.PorcentajeFaltas) : "—",
+                    r.PorcentajeCurso.HasValue
+                        ? Pct(r.PorcentajeCurso.Value) : "—",
+                    r.PromedioEvaluaciones.HasValue
+                        ? Pct(r.PromedioEvaluaciones.Value) : "—",
+                    r.Alerta ? "Alerta" : "Sin alerta");
+
+                var celdas = _gridResumen.Rows[fila].Cells;
+                if (r.Total > 0)
+                    celdas["PA"].Style.ForeColor = ColorPorcentaje(
+                        r.PorcentajeAsistencia);
+                if (r.PromedioEvaluaciones.HasValue)
+                    celdas["Prom"].Style.ForeColor = ColorPorcentaje(
+                        r.PromedioEvaluaciones.Value);
+                celdas["Estado"].Style.ForeColor =
+                    r.Alerta ? Styles.Rojo : Styles.Verde;
+                celdas["Estado"].Style.Font = Styles.F("Segoe UI Semibold", 10F);
+
+                if (r.Alerta) enAlerta.Add(r.Curso);
+            }
+
+            if (enAlerta.Count > 0)
+            {
+                _lblAlerta.Text = "Alerta de revisión: " +
+                    CalculosProgreso.FaltasParaAlerta + " o más faltas en " +
+                    string.Join(", ", enAlerta) + ".";
+                _lblAlerta.Visible = true;
+            }
+            else
+            {
+                _lblAlerta.Visible = false;
+            }
+        }
+
+        void LlenarAsistencia(List<AsistenciaItem> lista)
+        {
+            _gridAsistencia.Rows.Clear();
+            foreach (var a in lista)
+            {
+                int fila = _gridAsistencia.Rows.Add(
+                    a.Fecha.ToString("dd/MM/yyyy"),
+                    a.Curso,
+                    a.Actividad,
+                    a.Presente ? "Asistió" : "Faltó");
+                var row = _gridAsistencia.Rows[fila];
+                row.Tag = a;
+                row.Cells["Estado"].Style.ForeColor =
+                    a.Presente ? Styles.Verde : Styles.Rojo;
+                row.Cells["Estado"].Style.Font =
+                    Styles.F("Segoe UI Semibold", 10F);
+            }
+        }
+
+        void LlenarEvaluaciones(List<EvaluacionItem> lista)
+        {
+            _gridEvaluaciones.Rows.Clear();
+            foreach (var e in lista)
+            {
+                int fila = _gridEvaluaciones.Rows.Add(
+                    e.Fecha.ToString("dd/MM/yyyy"),
+                    e.Curso,
+                    e.Tipo,
+                    e.Puntaje.ToString("0.##") + " / " +
+                        e.Maximo.ToString("0.##"),
+                    Pct(e.Porcentaje),
+                    e.Observacion);
+                var row = _gridEvaluaciones.Rows[fila];
+                row.Tag = e;
+                row.Cells["Porcentaje"].Style.ForeColor =
+                    ColorPorcentaje(e.Porcentaje);
+                row.Cells["Porcentaje"].Style.Font =
+                    Styles.F("Segoe UI Semibold", 10F);
+            }
+        }
+
+        void ActualizarTarjetas(List<ResumenCursoProgreso> resumen,
+                                List<EvaluacionItem> evaluaciones)
+        {
+            // Asistencia general: CA total / TA total x 100.
+            int ca = resumen.Sum(r => r.Asistio);
+            int ta = resumen.Sum(r => r.Total);
+            _lblAsistencia.Text = ta > 0
+                ? Pct(CalculosProgreso.Porcentaje(ca, ta)) : "—";
+
+            // Promedio general: suma de puntajes / suma de máximos x 100.
+            decimal sumaPuntaje = evaluaciones.Sum(e => e.Puntaje);
+            decimal sumaMaximo = evaluaciones.Sum(e => e.Maximo);
+            _lblPromedio.Text = sumaMaximo > 0
+                ? Pct(CalculosProgreso.Porcentaje(sumaPuntaje, sumaMaximo))
+                : "—";
+
+            _lblEvaluaciones.Text = evaluaciones.Count.ToString();
+            _lblCursos.Text = evaluaciones.Select(e => e.IdCurso)
+                .Distinct().Count().ToString();
+        }
+
+        // ══════════════════════════════════════════════════════════════
+        //  Acciones
+        // ══════════════════════════════════════════════════════════════
+        void CambiarEstadoAsistencia(object sender, EventArgs e)
+        {
+            var item = AsistenciaSeleccionada();
+            if (item == null)
+            {
+                Aviso("Selecciona primero un registro de asistencia.");
+                return;
+            }
+            Ejecutar(() => RepositorioProgreso.CambiarEstadoAsistencia(
+                item.Id, !item.Presente));
+        }
+
+        void EliminarAsistencia(object sender, EventArgs e)
+        {
+            var item = AsistenciaSeleccionada();
+            if (item == null)
+            {
+                Aviso("Selecciona primero un registro de asistencia.");
+                return;
+            }
+            if (!Confirmar("¿Eliminar el registro del " +
+                item.Fecha.ToString("dd/MM/yyyy") + " en " + item.Curso + "?"))
+                return;
+            Ejecutar(() => RepositorioProgreso.EliminarAsistencia(item.Id));
+        }
+
+        void EditarEvaluacion(object sender, EventArgs e)
+        {
+            var item = EvaluacionSeleccionada();
+            if (item == null)
+            {
+                Aviso("Selecciona primero una evaluación.");
+                return;
+            }
+            AbrirEditorEvaluacion(item);
+        }
+
+        void EliminarEvaluacion(object sender, EventArgs e)
+        {
+            var item = EvaluacionSeleccionada();
+            if (item == null)
+            {
+                Aviso("Selecciona primero una evaluación.");
+                return;
+            }
+            if (!Confirmar("¿Eliminar la evaluación \"" + item.Tipo +
+                "\" de " + item.Curso + "?"))
+                return;
+            Ejecutar(() => RepositorioProgreso.EliminarEvaluacion(item.Id));
+        }
+
+        void AbrirEditorEvaluacion(EvaluacionItem existente)
+        {
+            if (_idEstudiante <= 0) return;
+
+            List<CursoResumen> cursos;
+            try
+            {
+                cursos = RepositorioCursos.ListarDelEstudiante(_idEstudiante);
+            }
+            catch (Exception ex)
+            {
+                Aviso("No se pudieron leer los cursos:\n" +
+                      ex.Message);
+                return;
+            }
+
+            if (existente == null)
+            {
+                if (cursos.Count == 0)
+                {
+                    Aviso("El estudiante no está inscrito en ningún curso.");
+                    return;
+                }
+                if (!Sesion.HayDocente)
+                {
+                    Aviso("Inicia sesión como educador para registrar " +
+                          "evaluaciones.");
+                    return;
+                }
+            }
+
+            _ocupado = true; // evita recargas mientras el diálogo está abierto
+            EvaluacionItem nueva;
+            try
+            {
+                using var dlg = new FrmEditarEvaluacion(cursos, existente);
+                if (dlg.ShowDialog(this) != DialogResult.OK) return;
+                nueva = dlg.Resultado;
+            }
+            finally
+            {
+                _ocupado = false;
+            }
+
+            if (existente == null) nueva.IdUsuario = Sesion.IdDocente;
+            Ejecutar(() => RepositorioProgreso.GuardarEvaluacion(
+                _idEstudiante, nueva));
+        }
+
+        /// <summary>Ejecuta un cambio en la base y recalcula todo.</summary>
+        void Ejecutar(Func<ResultadoOperacion> accion)
+        {
+            _ocupado = true;
+            try
+            {
+                var r = accion();
+                if (!r.Ok)
+                {
+                    MessageBox.Show(r.Mensaje, Text, MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                }
+            }
+            finally
+            {
+                _ocupado = false;
+            }
+            Recargar(false);
+        }
+
+        // ══════════════════════════════════════════════════════════════
+        //  Utilidades
+        // ══════════════════════════════════════════════════════════════
+        AsistenciaItem AsistenciaSeleccionada()
+        {
+            if (_gridAsistencia.CurrentRow == null) return null;
+            return _gridAsistencia.CurrentRow.Tag as AsistenciaItem;
+        }
+
+        EvaluacionItem EvaluacionSeleccionada()
+        {
+            if (_gridEvaluaciones.CurrentRow == null) return null;
+            return _gridEvaluaciones.CurrentRow.Tag as EvaluacionItem;
+        }
+
+        static int IdSeleccionado(DataGridView g)
+        {
+            if (g.CurrentRow == null) return 0;
+            if (g.CurrentRow.Tag is AsistenciaItem a) return a.Id;
+            if (g.CurrentRow.Tag is EvaluacionItem e) return e.Id;
+            return 0;
+        }
+
+        static void Seleccionar(DataGridView g, int id)
+        {
+            if (id <= 0) return;
+            foreach (DataGridViewRow row in g.Rows)
+            {
+                int rowId = row.Tag is AsistenciaItem a ? a.Id
+                    : row.Tag is EvaluacionItem e ? e.Id : 0;
+                if (rowId == id)
+                {
+                    g.ClearSelection();
+                    row.Selected = true;
+                    g.CurrentCell = row.Cells[0];
+                    return;
+                }
+            }
+        }
+
+        static string Pct(decimal valor)
+        {
+            return valor.ToString("0.##") + " %";
+        }
+
+        static Color ColorPorcentaje(decimal pct)
+        {
+            return pct >= 70 ? Styles.Verde
+                : pct >= 50 ? Styles.Hex("#B45309")
+                : Styles.Rojo;
+        }
+
+        void Aviso(string texto)
+        {
+            MessageBox.Show(texto, Text, MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
+        }
+
+        bool Confirmar(string texto)
+        {
+            return MessageBox.Show(texto, Text, MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question) == DialogResult.Yes;
         }
     }
 }

@@ -12,6 +12,13 @@
 
   <ItemGroup>
     <PackageReference Include="MySqlConnector" Version="3.0.0" />
+    <PackageReference Include="OxyPlot.WindowsForms" Version="2.2.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="dbsettings.json"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
@@ -20,6 +27,12 @@
     <EmbeddedResource Include="Resources\Fonts\Inter-SemiBold.ttf" />
     <EmbeddedResource Include="Resources\Fonts\Inter-Bold.ttf" />
     <EmbeddedResource Include="Resources\Fonts\OFL.txt" />
+  </ItemGroup>
+
+  <!-- No compilar las copias de otros proyectos guardadas dentro de la carpeta. -->
+  <ItemGroup>
+    <Compile Remove="SeguimientoEducativo\**\*.cs" />
+    <Compile Remove="C#\**\*.cs" />
   </ItemGroup>
 
 </Project>

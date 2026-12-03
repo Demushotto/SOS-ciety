@@ -3,6 +3,7 @@ using System.Drawing;
 using System.Windows.Forms;
 using MySqlConnector;
 using SeguimientoEducativo;
+using SeguimientoEducativo.Datos;
 
 namespace SeguimientoEducativo.Presentacion
 {
@@ -200,7 +201,12 @@ namespace SeguimientoEducativo.Presentacion
                         ? (object)DBNull.Value : descripcion);
                 cmd.ExecuteNonQuery();
 
-                MessageBox.Show("Materia creada correctamente.",
+                bool avisosListos = ServicioNotificaciones.NotificarNuevaMateria(nombre);
+
+                MessageBox.Show(avisosListos
+                    ? "Materia creada correctamente. Se avisó a los usuarios del sistema."
+                    : "Materia creada correctamente. Para compartir el aviso, " +
+                      "instala primero Documentacion\\13_MIGRACION_NOTIFICACIONES.sql.",
                     Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
                 DialogResult = DialogResult.OK;
                 Close();

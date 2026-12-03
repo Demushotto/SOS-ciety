@@ -287,7 +287,7 @@ namespace SeguimientoEducativo.Presentacion
                 MessageBox.Show(resultado.Mensaje, Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            MessageBox.Show("La actividad se registró correctamente.", Text,
+            MessageBox.Show(resultado.Mensaje, Text,
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
             CargarCursos(curso.Id);
         }

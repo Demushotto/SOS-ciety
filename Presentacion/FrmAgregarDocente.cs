@@ -232,11 +232,13 @@ namespace SeguimientoEducativo.Presentacion
             {
                 using var conn = Conexion.Abrir();
                 conn.Open();
+                string uuidUsuario = Guid.NewGuid().ToString("D");
                 using var cmd = new MySqlCommand(
                     "INSERT INTO usuario " +
-                    "(nombre, apellido, correo, contrasena, rol) " +
-                    "VALUES (@nombre, @apellido, @correo, @password, 'docente')",
+                    "(uuid_usuario, nombre, apellido, correo, contrasena, rol) " +
+                    "VALUES (@uuid, @nombre, @apellido, @correo, @password, 'docente')",
                     conn);
+                cmd.Parameters.AddWithValue("@uuid", uuidUsuario);
                 cmd.Parameters.AddWithValue("@nombre", nombre);
                 cmd.Parameters.AddWithValue("@apellido", apellido);
                 cmd.Parameters.AddWithValue("@correo", correo);
@@ -252,6 +254,14 @@ namespace SeguimientoEducativo.Presentacion
             {
                 MessageBox.Show(
                     "Ya existe un usuario con ese correo.",
+                    Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            catch (MySqlException ex) when (ex.Number == 1054 &&
+                ex.Message.IndexOf("uuid_usuario", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                MessageBox.Show(
+                    "Falta actualizar la base de datos para UUID. Ejecuta una sola vez " +
+                    "Documentacion\\11_MIGRACION_UUID_USUARIO.sql en Laragon/HeidiSQL.",
                     Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             catch (Exception ex)
