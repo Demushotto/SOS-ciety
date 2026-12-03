@@ -1,0 +1,278 @@
+using System;
+using System.Drawing;
+using System.Windows.Forms;
+using MySqlConnector;
+using SeguimientoEducativo;
+
+namespace SeguimientoEducativo.Presentacion
+{
+    /// <summary>
+    /// Inicio de sesión para Docente o Administrador.
+    /// Acepta el ID numérico o el correo electrónico junto con la
+    /// contraseña. Valida el rol seleccionado en la pantalla anterior.
+    /// </summary>
+    public class FrmLoginDocente : Form
+    {
+        public int IdDocente { get; private set; }
+        public string NombreDocente { get; private set; }
+        public bool EsAdmin { get; private set; }
+
+        TextBox _txtUsuario, _txtPassword;
+        Button _btnIngresar;
+
+        public FrmLoginDocente(bool esAdmin)
+        {
+            EsAdmin = esAdmin;
+
+            Text = "Iniciar sesión - " +
+                (esAdmin ? "Administrador" : "Docente") +
+                " - Seguimiento Educativo";
+            Size = new Size(560, 520);
+            MinimumSize = new Size(480, 480);
+            StartPosition = FormStartPosition.CenterScreen;
+            Font = Styles.F("Segoe UI", 10F);
+            BackColor = Styles.Fondo;
+            MaximizeBox = false;
+            AutoScaleMode = AutoScaleMode.Dpi;
+
+            var header = CrearEncabezado();
+            var contenido = CrearContenido();
+
+            Controls.Add(contenido); // Fill
+            Controls.Add(header);    // Top
+        }
+
+        protected override void OnShown(EventArgs e)
+        {
+            base.OnShown(e);
+            _txtUsuario.Focus();
+        }
+
+        // ══════════════════════════════════════════════════════════════
+        //  Interfaz
+        // ══════════════════════════════════════════════════════════════
+        Panel CrearEncabezado()
+        {
+            var p = new Panel
+            {
+                Dock = DockStyle.Top,
+                Height = 104,
+                BackColor = Styles.Navy
+            };
+            p.Controls.Add(Styles.EtiquetaFuerte(
+                EsAdmin ? "Acceso del administrador" : "Acceso del docente",
+                19F, Color.White, 28, 18));
+            p.Controls.Add(Styles.Etiqueta(
+                "Ingresa tu ID numérico o correo (no tu nombre) y tu contraseña",
+                "Segoe UI", 9.5F, Styles.TextoSuave, 30, 56));
+
+            var icono = new Label
+            {
+                Text = EsAdmin ? "\uE7AD" : "\uE77B",
+                Font = Styles.F(Styles.Iconos, 26F),
+                ForeColor = Styles.TextoSuave,
+                Dock = DockStyle.Right,
+                Width = 96,
+                TextAlign = ContentAlignment.MiddleCenter,
+                BackColor = Color.Transparent
+            };
+            p.Controls.Add(icono);
+            return p;
+        }
+
+        Panel CrearContenido()
+        {
+            var contenedor = new Panel
+            {
+                Dock = DockStyle.Fill,
+                BackColor = Styles.Fondo,
+                Padding = new Padding(28, 24, 28, 24)
+            };
+
+            var borde = new Panel
+            {
+                Dock = DockStyle.Fill,
+                BackColor = Styles.Borde,
+                Padding = new Padding(1)
+            };
+            var cuerpo = new Panel
+            {
+                Dock = DockStyle.Fill,
+                BackColor = Color.White,
+                Padding = new Padding(28, 22, 28, 22)
+            };
+            borde.Controls.Add(cuerpo);
+            contenedor.Controls.Add(borde);
+
+            var campos = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 1,
+                RowCount = 5,
+                BackColor = Color.White,
+                Margin = new Padding(0),
+                Padding = new Padding(0)
+            };
+            campos.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            campos.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            campos.RowStyles.Add(new RowStyle(SizeType.Absolute, 44F));
+            campos.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            campos.RowStyles.Add(new RowStyle(SizeType.Absolute, 44F));
+            campos.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+
+            campos.Controls.Add(CrearEtiqueta("ID o correo electrónico"), 0, 0);
+
+            _txtUsuario = CrearCampo();
+            _txtUsuario.PlaceholderText = "Ej. 1 o correo@estrellasenlacalle.org";
+            campos.Controls.Add(_txtUsuario, 0, 1);
+
+            campos.Controls.Add(CrearEtiqueta("Contraseña"), 0, 2);
+
+            _txtPassword = CrearCampo();
+            _txtPassword.UseSystemPasswordChar = true;
+            campos.Controls.Add(_txtPassword, 0, 3);
+
+            var pie = new Panel
+            {
+                Dock = DockStyle.Bottom,
+                Height = 102,
+                BackColor = Color.White
+            };
+
+            _btnIngresar = Styles.Boton("Ingresar", Styles.Azul, Color.White);
+            _btnIngresar.Dock = DockStyle.Top;
+            _btnIngresar.Height = 46;
+            _btnIngresar.Click += (s, e) => Ingresar();
+            pie.Controls.Add(_btnIngresar);
+
+            var nota = new Label
+            {
+                Text = EsAdmin
+                    ? "Acceso exclusivo para administradores del sistema."
+                    : "Acceso exclusivo para educadores de la Fundación.",
+                Dock = DockStyle.Bottom,
+                Height = 46,
+                AutoSize = false,
+                TextAlign = ContentAlignment.MiddleCenter,
+                ForeColor = Styles.GrisSuave,
+                Font = Styles.F("Segoe UI", 9F),
+                BackColor = Color.Transparent
+            };
+            pie.Controls.Add(nota);
+
+            cuerpo.Controls.Add(campos); // Fill
+            cuerpo.Controls.Add(pie);    // Bottom
+
+            AcceptButton = _btnIngresar;
+            return contenedor;
+        }
+
+        Label CrearEtiqueta(string texto)
+        {
+            return new Label
+            {
+                Text = texto,
+                AutoSize = true,
+                Font = Styles.F("Segoe UI Semibold", 9.5F),
+                ForeColor = Styles.Gris,
+                Margin = new Padding(0, 10, 0, 4),
+                BackColor = Color.Transparent
+            };
+        }
+
+        TextBox CrearCampo()
+        {
+            return new TextBox
+            {
+                Dock = DockStyle.Fill,
+                Font = Styles.F("Segoe UI", 11F),
+                BorderStyle = BorderStyle.FixedSingle,
+                Margin = new Padding(0, 0, 0, 8)
+            };
+        }
+
+        // ══════════════════════════════════════════════════════════════
+        //  Datos y validación
+        // ══════════════════════════════════════════════════════════════
+        void Ingresar()
+        {
+            string usuario = (_txtUsuario.Text ?? "").Trim();
+            string password = _txtPassword.Text.Trim();
+
+            if (string.IsNullOrEmpty(usuario))
+            {
+                MessageBox.Show("Ingrese su ID o correo electrónico.",
+                    Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                _txtUsuario.Focus();
+                return;
+            }
+            if (string.IsNullOrEmpty(password))
+            {
+                MessageBox.Show("Ingrese su contraseña.",
+                    Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                _txtPassword.Focus();
+                return;
+            }
+
+            string rolEsperado = EsAdmin ? "admin" : "docente";
+
+            try
+            {
+                using var conn = Conexion.Abrir();
+                conn.Open();
+                using var cmd = new MySqlCommand(
+                    "SELECT id_usuario, nombre, apellido, correo, rol " +
+                    "FROM usuario " +
+                    "WHERE (id_usuario = @id OR correo = @correo) " +
+                    "  AND contrasena = @password LIMIT 1", conn);
+                cmd.Parameters.AddWithValue("@id",
+                    int.TryParse(usuario, out int id) ? id : 0);
+                cmd.Parameters.AddWithValue("@correo", usuario);
+                cmd.Parameters.AddWithValue("@password", password);
+
+                using var dr = cmd.ExecuteReader();
+                if (!dr.Read())
+                {
+                    MessageBox.Show(
+                        "ID/correo o contraseña incorrectos.\n\n" +
+                        "Usa tu ID numérico (por ejemplo, 1) o tu correo " +
+                        "completo; no escribas tu nombre.",
+                        Text, MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                    return;
+                }
+
+                string rol = dr["rol"].ToString();
+                if (!string.Equals(rol, rolEsperado,
+                        StringComparison.OrdinalIgnoreCase))
+                {
+                    MessageBox.Show(
+                        EsAdmin
+                            ? "Esta cuenta no tiene permisos de administrador."
+                            : "Esta cuenta es de administrador. " +
+                              "Selecciona Administrador en la pantalla anterior.",
+                        Text, MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                    return;
+                }
+
+                IdDocente = Convert.ToInt32(dr["id_usuario"]);
+                NombreDocente =
+                    (dr["nombre"] + " " + dr["apellido"]).ToString();
+                Sesion.IdDocente = IdDocente;
+                Sesion.NombreDocente = NombreDocente;
+                Sesion.EsAdmin = EsAdmin;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    Conexion.MensajeError(ex),
+                    Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            DialogResult = DialogResult.OK;
+            Close();
+        }
+    }
+}
