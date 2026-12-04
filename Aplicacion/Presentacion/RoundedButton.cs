@@ -6,7 +6,7 @@ using System.Windows.Forms;
 
 namespace SeguimientoEducativo.Presentacion
 {
-    /// <summary>Botón dibujado por completo en un único paso y sin región de recorte.</summary>
+                                                                                                
     public class RoundedButton : Button
     {
         private bool _hovered;
@@ -91,6 +91,44 @@ namespace SeguimientoEducativo.Presentacion
             set { _navigationItem = value; Invalidate(); }
         }
 
+<<<<<<< HEAD:Aplicacion/Presentacion/RoundedButton.cs
+=======
+                     
+                                                                             
+                                                                           
+                      
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public bool PreserveActionColor
+        {
+            get => _preserveActionColor;
+            set { _preserveActionColor = value; Invalidate(); }
+        }
+
+                                                                        
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public bool UseShadow
+        {
+            get => _useShadow;
+            set { _useShadow = value; Invalidate(); }
+        }
+
+                                                                               
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public Color BorderColor
+        {
+            get => _borderColor;
+            set { _borderColor = value; Invalidate(); }
+        }
+
+                                                                                
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public float BorderThickness
+        {
+            get => _borderThickness;
+            set { _borderThickness = Math.Max(0F, value); Invalidate(); }
+        }
+
+>>>>>>> 88e360e (version final semana 18):Presentacion/RoundedButton.cs
         protected override void OnBackColorChanged(EventArgs e)
         {
             base.OnBackColorChanged(e);
@@ -131,7 +169,7 @@ namespace SeguimientoEducativo.Presentacion
 
         protected override void OnPaintBackground(PaintEventArgs e)
         {
-            // Evita que el pintado nativo dibuje una segunda capa cuadrada.
+                                                                            
         }
 
         protected override void OnPaint(PaintEventArgs e)
@@ -156,8 +194,8 @@ namespace SeguimientoEducativo.Presentacion
                     ? Blend(_baseColor, navigationHover, 0.94F * hoverProgress)
                     : _hovered ? Blend(_baseColor, Color.White, 0.10F) : _baseColor;
 
-            // El pill de navegación se expande dentro de su área, sin escalar
-            // el Graphics, para conservar el tamaño y posición del texto.
+                                                                              
+                                                                          
             float scale = navigationItem ? 1F : _pressed ? 0.99F : _hoverScale;
             GraphicsState state = graphics.Save();
             if (scale != 1F)

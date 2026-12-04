@@ -6,10 +6,10 @@ using MySqlConnector;
 
 namespace SeguimientoEducativo.Presentacion
 {
-    /// <summary>
-    /// Pasar lista del día para un curso. Muestra a todos los
-    /// estudiantes y permite marcar presentes con una casilla.
-    /// </summary>
+                 
+                                                              
+                                                               
+                  
     public class FrmAsistencia : Form
     {
         DataGridView _grid;
@@ -32,18 +32,18 @@ namespace SeguimientoEducativo.Presentacion
             var contenido = CrearContenido();
             var barra = CrearBarraEstado();
 
-            Controls.Add(contenido); // Fill
-            Controls.Add(barra);     // Bottom
-            Controls.Add(header);    // Top
+            Controls.Add(contenido);        
+            Controls.Add(barra);              
+            Controls.Add(header);          
 
             CargarEstudiantes();
             CargarCursos();
             CargarAsistenciaDelDia();
         }
 
-        // ══════════════════════════════════════════════════════════════
-        //  Interfaz
-        // ══════════════════════════════════════════════════════════════
+                                                                         
+                    
+                                                                         
         Panel CrearEncabezado()
         {
             var p = new Panel
@@ -109,9 +109,9 @@ namespace SeguimientoEducativo.Presentacion
             var pie = CrearPie();
             var barra = CrearBarraHerramientas();
 
-            cuerpo.Controls.Add(_grid);  // Fill
-            cuerpo.Controls.Add(pie);    // Bottom
-            cuerpo.Controls.Add(barra);  // Top
+            cuerpo.Controls.Add(_grid);         
+            cuerpo.Controls.Add(pie);             
+            cuerpo.Controls.Add(barra);        
             return contenedor;
         }
 
@@ -347,9 +347,9 @@ namespace SeguimientoEducativo.Presentacion
             return barra;
         }
 
-        // ══════════════════════════════════════════════════════════════
-        //  Carga de datos
-        // ══════════════════════════════════════════════════════════════
+                                                                         
+                          
+                                                                         
         void CargarEstudiantes()
         {
             try
@@ -473,9 +473,9 @@ namespace SeguimientoEducativo.Presentacion
             ActualizarResumen();
         }
 
-        // ══════════════════════════════════════════════════════════════
-        //  Acciones
-        // ══════════════════════════════════════════════════════════════
+                                                                         
+                    
+                                                                         
         void MarcarTodos(bool presente)
         {
             _grid.EndEdit();

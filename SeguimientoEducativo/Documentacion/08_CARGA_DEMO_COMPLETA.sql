@@ -1,5 +1,5 @@
--- Carga repetible para una base SOS_star recién restaurada.
--- Las cuentas demo usan Demo2026!; administrador: 12345678.
+                                                            
+                                                            
 
 INSERT INTO usuario (nombre,apellido,correo,contrasena,rol)
 SELECT 'Oscar','Bustamante Zurita','oscar.bustamante@estrellasenlacalle.org','12345678','admin'

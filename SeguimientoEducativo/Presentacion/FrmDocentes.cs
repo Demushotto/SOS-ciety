@@ -6,11 +6,11 @@ using MySqlConnector;
 
 namespace SeguimientoEducativo.Presentacion
 {
-    /// <summary>
-    /// Lista de docentes con su ID, correo y materia asignada.
-    /// Solo accesible para administradores. Permite añadir docentes
-    /// y asignarles una materia.
-    /// </summary>
+                 
+                                                               
+                                                                    
+                                 
+                  
     public class FrmDocentes : Form
     {
         readonly string _nombreDocente;
@@ -196,9 +196,9 @@ namespace SeguimientoEducativo.Presentacion
             var pie = CrearPie();
             var asignacion = CrearPanelAsignacion();
 
-            cuerpo.Controls.Add(_grid);        // Fill
-            cuerpo.Controls.Add(asignacion);   // Bottom
-            cuerpo.Controls.Add(pie);          // Bottom
+            cuerpo.Controls.Add(_grid);               
+            cuerpo.Controls.Add(asignacion);            
+            cuerpo.Controls.Add(pie);                   
             return contenedor;
         }
 
@@ -382,9 +382,9 @@ namespace SeguimientoEducativo.Presentacion
             return barra;
         }
 
-        // ══════════════════════════════════════════════════════════════
-        //  Datos
-        // ══════════════════════════════════════════════════════════════
+                                                                         
+                 
+                                                                         
         void CargarDocentes()
         {
             _grid.Rows.Clear();

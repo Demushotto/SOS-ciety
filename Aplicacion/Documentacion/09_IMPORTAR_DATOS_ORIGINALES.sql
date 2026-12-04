@@ -1,9 +1,9 @@
--- Incorpora de forma aditiva el conjunto de ejemplo compartido por el usuario.
--- Conserva los cinco estudiantes y registros que ya existen.
--- Los IDs de curso del archivo original se traducen a los cursos actuales por materia.
+                                                                               
+                                                             
+                                                                                       
 START TRANSACTION;
 
--- Estudiantes originales 6 a 22. Los cinco primeros ya están cargados y se conservan.
+                                                                                      
 INSERT IGNORE INTO estudiante
 (id_estudiante,codigo_estudiante,nombre,apellido,numero_contacto,direccion) VALUES
 (6,'SOS-00006','Ruth Noemí','Challapa Cruz','69874125','Cerro San Pedro, calle S/N'),
@@ -24,7 +24,7 @@ INSERT IGNORE INTO estudiante
 (21,'SOS-00021','José Luis','Puma Huayta','71567823','Zona San Antonio, calle 2 Nº 8'),
 (22,'SOS-00022','Griselda Roxana','Sejas Arce','74985231','Arocagua, calle S/N');
 
--- Actividades del conjunto original; se asignan al curso actual equivalente.
+                                                                             
 INSERT INTO actividad (nombre,descripcion,fecha,id_curso)
 SELECT s.nombre,s.descripcion,s.fecha,c.id_curso
 FROM (
@@ -44,7 +44,7 @@ FROM (
 JOIN curso c ON c.id_curso=CASE s.curso_original WHEN 1 THEN 4 WHEN 2 THEN 5 WHEN 3 THEN 6 WHEN 4 THEN 7 WHEN 5 THEN 8 WHEN 6 THEN 9 WHEN 7 THEN 10 WHEN 8 THEN 11 WHEN 9 THEN 12 END
 WHERE NOT EXISTS (SELECT 1 FROM actividad a WHERE a.id_curso=c.id_curso AND a.nombre=s.nombre AND a.fecha=s.fecha);
 
--- Inscripciones originales. Se omiten solo las relaciones que ya existan.
+                                                                          
 INSERT INTO inscripciones (fecha_inscripcion,id_estudiante,id_curso)
 SELECT s.fecha,s.id_estudiante,c.id_curso
 FROM (
@@ -62,7 +62,7 @@ JOIN curso c ON c.id_curso=CASE s.curso_original WHEN 1 THEN 4 WHEN 2 THEN 5 WHE
 JOIN estudiante e ON e.id_estudiante=s.id_estudiante
 WHERE NOT EXISTS (SELECT 1 FROM inscripciones i WHERE i.id_estudiante=s.id_estudiante AND i.id_curso=c.id_curso);
 
--- Asistencias de días anteriores, enlazadas a la actividad correspondiente cuando existe.
+                                                                                          
 INSERT INTO asistencia (fecha,estado,id_estudiante,id_curso,id_actividad)
 SELECT s.fecha,s.estado,s.id_estudiante,c.id_curso,
  (SELECT MIN(a.id_actividad) FROM actividad a WHERE a.id_curso=c.id_curso AND a.fecha=s.fecha)
@@ -81,7 +81,7 @@ JOIN curso c ON c.id_curso=CASE s.curso_original WHEN 1 THEN 4 WHEN 2 THEN 5 WHE
 JOIN estudiante e ON e.id_estudiante=s.id_estudiante
 WHERE NOT EXISTS (SELECT 1 FROM asistencia x WHERE x.id_estudiante=s.id_estudiante AND x.id_curso=c.id_curso AND x.fecha=s.fecha);
 
--- Habilidades del archivo original.
+                                    
 INSERT IGNORE INTO habilidad (nombre,descripcion) VALUES
 ('Comunicación','Capacidad para expresar ideas y comunicarse con otras personas.'),
 ('Trabajo en equipo','Capacidad para colaborar y trabajar con otras personas.'),
@@ -92,7 +92,7 @@ INSERT IGNORE INTO habilidad (nombre,descripcion) VALUES
 ('Coordinación motriz','Capacidad para realizar movimientos y actividades físicas.'),
 ('Emprendimiento','Capacidad para planificar y desarrollar ideas de negocio.');
 
--- Observaciones del archivo original, vinculadas a la materia más relacionada.
+                                                                               
 INSERT INTO observacion (fecha,comentario,id_estudiante,id_usuario,id_curso)
 SELECT s.fecha,s.comentario,s.id_estudiante,COALESCE(c.id_docente,(SELECT MIN(id_usuario) FROM usuario WHERE rol='docente')),c.id_curso
 FROM (
@@ -116,7 +116,7 @@ JOIN estudiante e ON e.id_estudiante=s.id_estudiante
 LEFT JOIN curso c ON c.id_curso=CASE s.curso_original WHEN 1 THEN 4 WHEN 2 THEN 5 WHEN 3 THEN 6 WHEN 4 THEN 7 WHEN 5 THEN 8 WHEN 6 THEN 9 WHEN 7 THEN 10 WHEN 8 THEN 11 WHEN 9 THEN 12 END
 WHERE NOT EXISTS (SELECT 1 FROM observacion o WHERE o.id_estudiante=s.id_estudiante AND o.fecha=s.fecha AND o.comentario=s.comentario);
 
--- Evaluaciones; responsable docente y actividad se resuelven en la base activa.
+                                                                                
 INSERT INTO evaluacion (id_estudiante,id_curso,id_actividad,id_usuario,fecha,tipo_evaluacion,puntaje,puntaje_maximo,observacion)
 SELECT s.id_estudiante,c.id_curso,a.id_actividad,COALESCE(c.id_docente,(SELECT MIN(id_usuario) FROM usuario WHERE rol='docente')),
  s.fecha,s.tipo,s.puntaje,s.maximo,s.observacion
@@ -136,7 +136,7 @@ LEFT JOIN actividad a ON a.id_curso=c.id_curso AND a.nombre=CASE s.actividad_ori
  WHEN 7 THEN 'Comprensión lectora' WHEN 9 THEN 'Matemáticas básicas' WHEN 11 THEN 'Entrenamiento deportivo' ELSE NULL END
 WHERE NOT EXISTS (SELECT 1 FROM evaluacion v WHERE v.id_estudiante=s.id_estudiante AND v.id_curso=c.id_curso AND v.fecha=s.fecha AND v.tipo_evaluacion=s.tipo);
 
--- Seguimiento de habilidades asociado a las actividades existentes cuando corresponde.
+                                                                                       
 INSERT INTO estudiante_habilidad (id_estudiante,id_habilidad,id_actividad,nivel,fecha_registro,observacion)
 SELECT s.id_estudiante,h.id_habilidad,a.id_actividad,s.nivel,s.fecha,s.observacion
 FROM (

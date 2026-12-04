@@ -4,7 +4,7 @@ using System.Windows.Forms;
 
 namespace SeguimientoEducativo.Presentacion
 {
-    /// <summary>Renderizador suave para las opciones existentes del MenuStrip.</summary>
+                                                                                         
     public sealed class ModernMenuRenderer : ToolStripProfessionalRenderer
     {
         public ModernMenuRenderer() : base(new ProfessionalColorTable())

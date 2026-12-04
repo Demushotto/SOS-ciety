@@ -31,7 +31,7 @@ namespace SeguimientoEducativo.Presentacion
 
             var header = CrearEncabezado();
             var contenido = CrearContenido();
-            // CrearPie se llama en la cadena de Controls.Add, se define al final
+                                                                                 
 
             Controls.Add(contenido);
             Controls.Add(CrearPie());

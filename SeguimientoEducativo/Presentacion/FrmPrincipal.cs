@@ -29,15 +29,15 @@ namespace SeguimientoEducativo.Presentacion
             Font = F("Segoe UI", 10F);
             BackColor = Fondo;
 
-            // El último control agregado es el primero en acoplarse
-            Controls.Add(CrearModulos());       // Fill
-            Controls.Add(CrearEncabezado());    // Top
-            Controls.Add(CrearBarraLateral());  // Left
-            Controls.Add(CrearBarraEstado());   // Bottom
-            Controls.Add(CrearMenu());          // Top, sobre todo
+                                                                    
+            Controls.Add(CrearModulos());              
+            Controls.Add(CrearEncabezado());          
+            Controls.Add(CrearBarraLateral());         
+            Controls.Add(CrearBarraEstado());            
+            Controls.Add(CrearMenu());                            
         }
 
-        // ---------- Menú superior ----------
+                                              
         MenuStrip CrearMenu()
         {
             var menu = new MenuStrip { BackColor = Color.White };
@@ -52,7 +52,7 @@ namespace SeguimientoEducativo.Presentacion
             return menu;
         }
 
-        // ---------- Barra lateral ----------
+                                              
         Panel CrearBarraLateral()
         {
             var lateral = new Panel { Dock = DockStyle.Left,
@@ -68,7 +68,7 @@ namespace SeguimientoEducativo.Presentacion
             salir.Click += (s, e) => Close();
             lateral.Controls.Add(salir);
 
-            // Al revés, para que "Resumen" quede arriba
+                                                        
             for (int i = modulos.Length - 1; i >= 0; i--)
             {
                 string modulo = modulos[i];
@@ -111,13 +111,13 @@ namespace SeguimientoEducativo.Presentacion
             glifo.Click += (s, e) => boton.PerformClick();
             boton.Controls.Add(glifo);
 
-            if (activo)   // franja amarilla del elemento seleccionado
+            if (activo)                                               
                 boton.Controls.Add(new Panel { Dock = DockStyle.Left,
                     Width = 4, BackColor = Amarillo });
             return boton;
         }
 
-        // ---------- Barra de estado ----------
+                                                
         StatusStrip CrearBarraEstado()
         {
             var barra = new StatusStrip { BackColor = Hex("#EEF1F6") };
@@ -129,7 +129,7 @@ namespace SeguimientoEducativo.Presentacion
             return barra;
         }
 
-        // ---------- Encabezado ----------
+                                           
         Panel CrearEncabezado()
         {
             var panel = new Panel { Dock = DockStyle.Top, Height = 84,
@@ -152,7 +152,7 @@ namespace SeguimientoEducativo.Presentacion
             return panel;
         }
 
-        // ---------- Módulos (tarjetas) ----------
+                                                   
         TableLayoutPanel CrearModulos()
         {
             var rejilla = new TableLayoutPanel
@@ -184,7 +184,7 @@ namespace SeguimientoEducativo.Presentacion
         Panel Tarjeta(string icono, string titulo,
                       string detalle, Color acento)
         {
-            // Panel externo = borde de 1 px; panel interno = contenido
+                                                                       
             var tarjeta = new Panel
             {
                 Dock = DockStyle.Fill, Margin = new Padding(8),
@@ -210,7 +210,7 @@ namespace SeguimientoEducativo.Presentacion
                 TextAlign = ContentAlignment.MiddleLeft
             });
 
-            // Un clic en cualquier parte de la tarjeta abre el módulo
+                                                                      
             void Abrir(object s, EventArgs e) => AbrirModulo(titulo);
             tarjeta.Click += Abrir;
             cuerpo.Click += Abrir;
@@ -218,11 +218,11 @@ namespace SeguimientoEducativo.Presentacion
             return tarjeta;
         }
 
-        // ---------- Utilidades ----------
-        // Crea una fuente con alternativa segura: si la fuente pedida no
-        // está instalada (por ejemplo Segoe MDL2 Assets en Windows
-        // antiguos), usa Segoe UI en su lugar en vez de lanzar una
-        // excepción y romper el formulario al abrirse.
+                                           
+                                                                         
+                                                                   
+                                                                   
+                                                       
         internal static Font F(string fuente, float tamano)
         {
             try
@@ -298,8 +298,8 @@ namespace SeguimientoEducativo.Presentacion
     }
 }
 
-// Para probar, en Program.cs:
-// Application.Run(new FrmPrincipal(
-//     "Nombre del estudiante", "EEC-2026-0001"));
-// Desde la lista de estudiantes se abriría con los datos del
-// estudiante elegido: new FrmPrincipal(nombre, codigo).Show();
+                              
+                                    
+                                                  
+                                                             
+                                                               

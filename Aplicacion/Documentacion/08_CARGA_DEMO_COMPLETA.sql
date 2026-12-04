@@ -1,5 +1,5 @@
--- Carga repetible para una base SOS_star recién restaurada.
--- Las cuentas usan hashes PBKDF2; contraseñas para la defensa en README.md.
+                                                            
+                                                                            
 
 INSERT INTO usuario (nombre,apellido,correo,contrasena,rol)
 SELECT 'Oscar','Bustamante Zurita','oscar.bustamante@estrellasenlacalle.org','pbkdf2-sha256$210000$4FyiwWU1YCYpg6OzSCAwEw==$lrg0uGpUL91NxQK3xHlmZVlQj/FhhOIYWN0uX0KaIos=','admin'

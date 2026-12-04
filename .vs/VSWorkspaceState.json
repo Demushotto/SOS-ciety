@@ -1,8 +1,15 @@
 {
   "ExpandedNodes": [
     "",
+<<<<<<< HEAD
     "\\Aplicacion"
   ],
   "SelectedNode": "\\Aplicacion\\Conexion.cs",
+=======
+    "\\Datos",
+    "\\Presentacion"
+  ],
+  "SelectedNode": "\\Datos\\RepositorioProgreso.cs",
+>>>>>>> 88e360e (version final semana 18)
   "PreviewInSolutionExplorer": false
 }

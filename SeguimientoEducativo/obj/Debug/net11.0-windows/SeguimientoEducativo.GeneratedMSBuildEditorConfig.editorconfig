@@ -17,7 +17,11 @@ build_property.EnforceExtendedAnalyzerRules =
 build_property.EntryPointFilePath = 
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = SeguimientoEducativo
+<<<<<<< HEAD
 build_property.ProjectDir = C:\Users\William\Desktop\SOS-ciety\SeguimientoEducativo\
+=======
+build_property.ProjectDir = C:\Users\akums\Documents\SeguimientoEducativo\SeguimientoEducativo\
+>>>>>>> 88e360e (version final semana 18)
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.CsWinRTUseWindowsUIXamlProjections = false

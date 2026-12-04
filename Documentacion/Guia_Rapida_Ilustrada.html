@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1200, initial-scale=1">
+<title>Guía rápida · Seguimiento Educativo SOS-ciety</title>
+<style>
+  :root{
+    --navy:#0d2340;
+    --navy-2:#15365f;
+    --blue:#2f66d0;
+    --blue-soft:#eaf1ff;
+    --yellow:#ffd23f;
+    --yellow-soft:#fff5c7;
+    --ink:#14243b;
+    --muted:#5e7088;
+    --line:#dbe6f4;
+    --bg:#edf3fb;
+    --white:#ffffff;
+    --green:#168a68;
+    --green-soft:#e6f7f0;
+    --red:#cc5252;
+    --red-soft:#fff0f0;
+    --amber:#b7791f;
+    --amber-soft:#fff7e6;
+    --shadow:0 14px 34px rgba(23,49,86,.10);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);}
+  body{
+    width:1200px;
+    min-width:1200px;
+    font-family:"Segoe UI","Segoe UI Variable",Arial,sans-serif;
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  .poster{
+    width:1200px;
+    overflow:hidden;
+    background:
+      radial-gradient(circle at 92% 8%, rgba(47,102,208,.08), transparent 28%),
+      radial-gradient(circle at 8% 38%, rgba(255,210,63,.09), transparent 22%),
+      var(--bg);
+  }
+  .icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+  .icon-sm{width:17px;height:17px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:360px;
+    padding:32px 64px 38px;
+    color:#fff;
+    background:
+      radial-gradient(circle at 78% 30%, rgba(58,122,219,.44), transparent 34%),
+      radial-gradient(circle at 96% 100%, rgba(255,210,63,.16), transparent 28%),
+      linear-gradient(135deg, #0b1d35 0%, #102b4c 56%, #153b6a 100%);
+    overflow:hidden;
+  }
+  .hero:after{
+    content:"";
+    position:absolute; inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.13) 1px, transparent 1px);
+    background-size:22px 22px;
+    opacity:.25;
+    pointer-events:none;
+  }
+  .hero-top{
+    position:relative; z-index:2;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{display:flex; align-items:center; gap:14px;}
+  .logo{
+    width:54px;height:54px;border-radius:15px;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(145deg,#ffe16f,#ffc51f);
+    color:#0d2340;font-size:30px;font-weight:900;
+    box-shadow:0 10px 22px rgba(255,196,26,.22);
+    transform:rotate(-2deg);
+  }
+  .brand-name{font-size:19px;font-weight:800;letter-spacing:.2px;}
+  .brand-sub{font-size:10.5px;font-weight:700;letter-spacing:2.5px;color:#b9c9df;margin-top:3px;}
+  .hero-badge{
+    border:1px solid rgba(255,255,255,.24);
+    background:rgba(255,255,255,.07);
+    border-radius:999px;
+    padding:9px 15px;
+    font-size:10.5px;font-weight:800;letter-spacing:1.6px;color:#dbe8f8;
+  }
+  .hero-main{
+    position:relative;z-index:2;
+    display:grid;grid-template-columns:1.18fr .82fr;gap:34px;
+    align-items:center;margin-top:28px;
+  }
+  .hero h1{
+    margin:0;
+    font-size:46px;line-height:1.06;letter-spacing:-1.3px;font-weight:900;
+  }
+  .hero h1 span{color:var(--yellow);}
+  .hero p{
+    margin:15px 0 0;max-width:620px;
+    font-size:15.5px;line-height:1.55;color:#c9d7ea;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px;}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;
+    border:1px solid rgba(255,255,255,.19);
+    background:rgba(255,255,255,.08);
+    border-radius:999px;padding:8px 12px;
+    font-size:11.5px;font-weight:700;color:#eaf3ff;
+  }
+  .chip .icon{width:15px;height:15px;color:var(--yellow);}
+  .chip.no-laragon{background:rgba(255,210,63,.13);border-color:rgba(255,210,63,.34);color:#fff7d7;}
+  .hero-art{display:flex;align-items:center;justify-content:center;}
+  .hero-art svg{width:100%;max-width:390px;height:auto;filter:drop-shadow(0 24px 30px rgba(0,0,0,.20));}
+
+  /* ---------- CONTENT ---------- */
+  .content{padding:38px 64px 48px;}
+  .section{margin-top:34px;}
+  .section:first-child{margin-top:0;}
+  .section-head{display:flex;align-items:flex-start;gap:15px;margin-bottom:18px;}
+  .section-num{
+    flex:0 0 auto;min-width:58px;height:34px;padding:0 12px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--navy);color:#fff;font-size:13px;font-weight:900;letter-spacing:.6px;
+    box-shadow:0 6px 14px rgba(13,35,64,.16);
+  }
+  .section-head h2{margin:0;font-size:26px;line-height:1.1;letter-spacing:-.5px;color:var(--navy);}
+  .section-head p{margin:6px 0 0;font-size:13.5px;line-height:1.45;color:var(--muted);}
+  .section-head .head-copy{flex:1;}
+
+  .req-row{display:flex;flex-wrap:wrap;gap:8px;margin:-3px 0 16px 73px;}
+  .req{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:7px 11px;border-radius:999px;
+    background:#fff;border:1px solid var(--line);
+    color:#36516f;font-size:11.5px;font-weight:700;
+  }
+  .req .icon{width:14px;height:14px;color:var(--blue);}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .step-card{
+    position:relative;
+    background:#fff;border:1px solid var(--line);border-radius:19px;
+    padding:20px 20px 18px;
+    box-shadow:var(--shadow);
+    min-height:264px;
+    overflow:hidden;
+  }
+  .step-card:before{
+    content:"";position:absolute;left:0;top:0;right:0;height:5px;
+    background:linear-gradient(90deg,var(--blue),#76a4ff);
+  }
+  .step-top{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+  .step-num{
+    width:29px;height:29px;border-radius:9px;
+    background:var(--yellow);color:var(--navy);
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:900;
+  }
+  .step-card h3{margin:0;font-size:16.5px;line-height:1.2;color:var(--navy);letter-spacing:-.2px;}
+  .step-card p{margin:9px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted);}
+  .step-visual{
+    height:132px;margin:12px 0 10px;border-radius:13px;
+    background:linear-gradient(145deg,#f2f7ff,#e8f0fd);
+    border:1px solid #dfeafb;
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+  }
+  .step-visual svg{width:auto;height:82px;}
+  .file-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;}
+  .file-chip{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:10.5px;font-weight:800;color:#355477;
+    background:#f3f7fd;border:1px solid #dce8f7;border-radius:7px;
+    padding:4px 7px;
+  }
+  .file-chip .icon{width:12px;height:12px;color:var(--blue);}
+  .code-mini{
+    margin:8px 0 0;
+    padding:9px 11px;border-radius:10px;
+    background:#0e223b;color:#d8e8ff;
+    font-family:"Cascadia Code","Consolas",monospace;
+    font-size:10.2px;line-height:1.55;
+    white-space:pre;
+    overflow:hidden;
+  }
+  .code-mini .k{color:#86b4ff;}
+  .code-mini .s{color:#ffd77a;}
+  .login-mini{
+    width:100%;padding:10px 16px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  }
+  .login-mini .mini-logo{
+    width:26px;height:26px;border-radius:8px;background:var(--yellow);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--navy);font-weight:900;font-size:15px;
+  }
+  .login-mini .mini-title{font-size:9px;font-weight:900;color:var(--navy);letter-spacing:.3px;}
+  .mini-field{
+    width:82%;height:16px;border-radius:5px;border:1px solid #cdddf2;background:#fff;
+    display:flex;align-items:center;padding:0 6px;
+    font-size:7px;color:#8a9bb2;
+  }
+  .mini-btn{
+    width:82%;height:17px;border-radius:5px;background:var(--blue);
+    color:#fff;font-size:7.5px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .aiven{
+    margin-top:18px;
+    border-radius:21px;
+    padding:22px 24px;
+    display:grid;grid-template-columns:1.08fr .92fr;gap:24px;align-items:center;
+    background:
+      radial-gradient(circle at 5% 20%, rgba(255,210,63,.16), transparent 24%),
+      linear-gradient(135deg,#0c2038,#133761);
+    color:#fff;
+    box-shadow:0 18px 38px rgba(13,35,64,.18);
+    overflow:hidden;
+    position:relative;
+  }
+  .aiven:after{
+    content:"";position:absolute;right:-40px;top:-70px;width:220px;height:220px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.10);
+  }
+  .aiven-left{display:flex;align-items:center;gap:18px;position:relative;z-index:1;}
+  .cloud-box{
+    width:92px;height:92px;flex:0 0 auto;border-radius:24px;
+    background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .cloud-box svg{width:58px;height:58px;color:var(--yellow);}
+  .aiven .kicker{
+    display:inline-flex;align-items:center;gap:6px;
+    color:#ffe37b;font-size:10px;font-weight:900;letter-spacing:1.4px;
+    margin-bottom:6px;
+  }
+  .aiven h3{margin:0;font-size:22px;line-height:1.15;letter-spacing:-.4px;}
+  .aiven p{margin:7px 0 0;font-size:12.5px;line-height:1.5;color:#c8d8ea;max-width:480px;}
+  .aiven-right{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .aiven-item{
+    display:flex;align-items:flex-start;gap:8px;
+    background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.12);
+    border-radius:11px;padding:9px 10px;
+    font-size:11.3px;line-height:1.35;color:#e8f2ff;font-weight:650;
+  }
+  .aiven-item .icon{width:15px;height:15px;color:#7fe0ba;flex:0 0 auto;margin-top:1px;}
+  .aiven-note{
+    grid-column:1 / -1;position:relative;z-index:1;
+    margin-top:2px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);
+    display:flex;align-items:center;gap:9px;
+    font-size:11.5px;color:#b8cbe2;
+  }
+  .aiven-note .icon{width:15px;height:15px;color:#ffd23f;flex:0 0 auto;}
+  .aiven-note code{
+    background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);
+    border-radius:5px;padding:2px 5px;color:#fff3b8;font-size:10.5px;
+  }
+
+  /* ---------- SCREEN CARDS ---------- */
+  .nav-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .screen-card{
+    background:#fff;border:1px solid var(--line);border-radius:18px;
+    padding:15px 15px 14px;
+    box-shadow:var(--shadow);
+    display:flex;flex-direction:column;
+    min-height:340px;
+  }
+  .screen-head{display:flex;align-items:flex-start;gap:9px;margin-bottom:10px;}
+  .screen-num{
+    flex:0 0 auto;width:26px;height:26px;border-radius:8px;
+    background:var(--blue-soft);color:var(--blue);
+    display:flex;align-items:center;justify-content:center;
+    font-size:11.5px;font-weight:900;
+  }
+  .screen-head h3{margin:0;font-size:14.5px;line-height:1.15;color:var(--navy);letter-spacing:-.15px;}
+  .screen-head .screen-kicker{font-size:9.5px;font-weight:800;letter-spacing:1px;color:#7e91aa;margin-bottom:3px;}
+  .screen-caption{margin:10px 0 0;font-size:11.7px;line-height:1.42;color:var(--muted);}
+  .mock{
+    flex:1;min-height:150px;border-radius:12px;
+    border:1px solid #dce8f7;
+    background:linear-gradient(145deg,#f5f9ff,#eaf2fd);
+    overflow:hidden;position:relative;
+  }
+  .mock-top{
+    height:17px;background:#fff;border-bottom:1px solid #e3edf9;
+    display:flex;align-items:center;gap:4px;padding:0 7px;
+  }
+  .mock-top i{width:5px;height:5px;border-radius:50%;background:#cbd8e8;display:block;}
+  .mock-top i:first-child{background:#ffb5b5;}
+  .mock-top i:nth-child(2){background:#ffdf8a;}
+  .mock-top i:nth-child(3){background:#a9e4c9;}
+  .mock-body{padding:10px;}
+
+  /* Capturas reales dentro de las tarjetas */
+  .shot{
+    flex:1;aspect-ratio:3/2;min-height:190px;
+    border-radius:12px;border:1px solid #dce8f7;
+    background:linear-gradient(145deg,#f5f9ff,#eaf2fd);
+    overflow:hidden;position:relative;
+    display:flex;align-items:center;justify-content:center;
+    padding:7px;
+  }
+  .shot img{
+    display:block;width:100%;height:100%;object-fit:contain;
+    border-radius:7px;
+    box-shadow:0 5px 14px rgba(23,49,86,.14);
+  }
+  .shot-double{padding:0;}
+  .shot-double .shot-main{
+    width:100%;height:100%;object-fit:cover;object-position:top left;
+    border-radius:0;box-shadow:none;
+  }
+  .shot-double .shot-inset{
+    position:absolute;right:8px;bottom:8px;width:49%;height:auto;max-height:54%;
+    object-fit:cover;object-position:top left;
+    border:2px solid #fff;border-radius:7px;
+    box-shadow:0 7px 16px rgba(13,35,64,.30);
+  }
+  .shot-tag{
+    position:absolute;right:8px;bottom:calc(54% + 14px);
+    background:var(--navy);color:#fff;border-radius:5px;
+    padding:3px 6px;font-size:7.5px;font-weight:900;letter-spacing:.6px;
+    text-transform:uppercase;box-shadow:0 4px 10px rgba(13,35,64,.25);
+  }
+  .admin-shots{display:grid;grid-template-columns:1fr 1fr;gap:11px;align-items:start;}
+  .admin-shot{
+    background:#fff;border:1px solid #dce8f7;border-radius:11px;
+    padding:6px 6px 7px;box-shadow:0 6px 16px rgba(23,49,86,.10);
+  }
+  .admin-shot img{
+    display:block;width:100%;height:190px;object-fit:contain;
+    border-radius:6px;background:#eef4fc;
+  }
+  .admin-shot span{
+    display:block;text-align:center;margin-top:5px;
+    font-size:8.5px;font-weight:900;letter-spacing:.7px;
+    color:var(--blue);text-transform:uppercase;
+  }
+
+  .role-mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:18px 12px 12px;}
+  .role-option{
+    border:1px solid #d5e3f5;background:#fff;border-radius:10px;
+    padding:10px 8px;text-align:center;
+    display:flex;flex-direction:column;align-items:center;gap:5px;
+  }
+  .role-option.active{border:1.5px solid var(--blue);box-shadow:0 5px 12px rgba(47,102,208,.12);}
+  .role-option .icon{width:24px;height:24px;color:var(--blue);}
+  .role-option b{font-size:9.5px;color:var(--navy);}
+  .role-option small{font-size:7.5px;color:#7d90a8;}
+
+  .login-mini2{padding:12px 20px;display:flex;flex-direction:column;align-items:center;gap:6px;}
+  .login-mini2 .mini-logo{width:28px;height:28px;border-radius:9px;background:var(--yellow);display:flex;align-items:center;justify-content:center;color:var(--navy);font-weight:900;font-size:16px;}
+  .login-mini2 .mini-title{font-size:9px;font-weight:900;color:var(--navy);}
+  .login-mini2 .mini-field{width:88%;height:18px;font-size:7.5px;}
+  .login-mini2 .mini-btn{width:88%;height:19px;font-size:8px;}
+
+  .search-mini{
+    height:20px;background:#fff;border:1px solid #d5e3f5;border-radius:6px;
+    display:flex;align-items:center;gap:5px;padding:0 7px;
+    color:#93a4b9;font-size:7.5px;margin-bottom:7px;
+  }
+  .search-mini .icon{width:10px;height:10px;}
+  .table-mini{border:1px solid #d8e5f6;border-radius:7px;overflow:hidden;background:#fff;}
+  .table-mini .tr{display:grid;grid-template-columns:1.2fr 1.5fr 1fr;gap:4px;align-items:center;padding:5px 6px;border-bottom:1px solid #edf3fb;font-size:7px;color:#4f657f;}
+  .table-mini .tr:last-child{border-bottom:0;}
+  .table-mini .tr.head{background:#eaf2ff;color:#2e5fae;font-weight:800;font-size:6.6px;text-transform:uppercase;letter-spacing:.3px;}
+  .table-mini .tr:nth-child(3){background:#f7fbff;}
+
+  .profile-mini{display:grid;grid-template-columns:52px 1fr;height:100%;}
+  .profile-side{background:var(--navy);padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:7px;}
+  .avatar-mini{width:26px;height:26px;border-radius:50%;background:var(--yellow);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:900;}
+  .side-line{height:4px;width:32px;border-radius:2px;background:rgba(255,255,255,.28);}
+  .side-line.short{width:22px;}
+  .profile-main{padding:10px 9px;}
+  .profile-title{font-size:9px;font-weight:900;color:var(--navy);margin-bottom:2px;}
+  .profile-sub{font-size:6.7px;color:#8193aa;margin-bottom:7px;}
+  .stat-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-bottom:7px;}
+  .stat-mini{background:#fff;border:1px solid #dce8f7;border-radius:6px;padding:5px 3px;text-align:center;}
+  .stat-mini b{display:block;font-size:9px;color:var(--blue);}
+  .stat-mini span{display:block;font-size:5.8px;color:#8a9bb0;margin-top:1px;}
+  .profile-bar{height:5px;background:#e3edf9;border-radius:3px;overflow:hidden;margin-top:4px;}
+  .profile-bar i{display:block;height:100%;width:78%;background:linear-gradient(90deg,var(--blue),#7ba6ff);border-radius:3px;}
+
+  .att-head{font-size:8px;font-weight:900;color:var(--navy);margin-bottom:6px;}
+  .att-row{display:flex;align-items:center;gap:5px;background:#fff;border:1px solid #dce8f7;border-radius:6px;padding:4px 5px;margin-bottom:4px;font-size:6.8px;color:#4f657f;}
+  .att-row .check{width:13px;height:13px;border-radius:4px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:900;flex:0 0 auto;}
+  .att-row .check.no{background:#f0f3f8;color:#b3c0d1;border:1px solid #dbe5f2;}
+  .att-row .tag{margin-left:auto;background:var(--green-soft);color:var(--green);border-radius:4px;padding:2px 4px;font-size:5.8px;font-weight:800;}
+  .att-row .tag.no{background:#fff0f0;color:var(--red);}
+
+  .course-mini{background:#fff;border:1px solid #dce8f7;border-radius:7px;padding:6px 7px;margin-bottom:5px;}
+  .course-mini b{display:block;font-size:7.5px;color:var(--navy);}
+  .course-mini span{display:block;font-size:6px;color:#8193aa;margin-top:2px;}
+  .note-mini{background:var(--yellow-soft);border:1px solid #f0df91;border-radius:7px;padding:6px 7px;font-size:6.4px;line-height:1.35;color:#6e5b18;}
+
+  .chart-mini{display:flex;align-items:flex-end;gap:7px;height:76px;padding:8px 10px 0;border-bottom:1px solid #d5e3f5;}
+  .chart-mini .bar{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#78a5ff,#2f66d0);position:relative;}
+  .chart-mini .bar:nth-child(2){background:linear-gradient(180deg,#ffd96f,#f2b51f);}
+  .chart-mini .bar:nth-child(4){background:linear-gradient(180deg,#7fe0ba,#168a68);}
+  .chart-mini .bar span{position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-size:5.8px;color:#6d8098;font-weight:800;}
+  .chart-legend{display:flex;justify-content:space-between;padding:6px 10px 0;font-size:6.5px;color:#6e8098;}
+  .chart-legend b{color:var(--navy);}
+
+  .report-mini{padding:10px 12px;}
+  .report-title{font-size:8px;font-weight:900;color:var(--navy);margin-bottom:6px;}
+  .report-line{display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed #dbe6f4;padding:4px 0;font-size:6.7px;color:#61758d;}
+  .report-line b{color:var(--navy);}
+  .print-mini{margin-top:7px;height:17px;border-radius:5px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:6.8px;font-weight:800;}
+
+  .notif-mini{padding:8px 10px;}
+  .bell-line{display:flex;align-items:center;gap:7px;margin-bottom:7px;}
+  .bell-icon{width:26px;height:26px;border-radius:8px;background:var(--yellow-soft);display:flex;align-items:center;justify-content:center;color:var(--amber);position:relative;}
+  .bell-icon .icon{width:16px;height:16px;}
+  .bell-badge{position:absolute;right:-4px;top:-4px;width:12px;height:12px;border-radius:50%;background:var(--red);color:#fff;font-size:6px;font-weight:900;display:flex;align-items:center;justify-content:center;}
+  .bell-line b{font-size:8px;color:var(--navy);}
+  .alert-mini{display:flex;align-items:flex-start;gap:5px;background:#fff;border:1px solid #dce8f7;border-radius:5px;padding:4px 5px;margin-bottom:4px;font-size:6.3px;line-height:1.25;color:#526780;}
+  .dot{width:5px;height:5px;border-radius:50%;flex:0 0 auto;margin-top:2px;}
+  .dot.red{background:var(--red);}
+  .dot.amber{background:#e6a817;}
+  .dot.blue{background:var(--blue);}
+
+  .admin-wide{
+    grid-column:1 / -1;min-height:170px;
+    display:grid;grid-template-columns:.78fr 1.22fr;gap:20px;align-items:center;
+    background:linear-gradient(135deg,#fff,#f5f9ff);
+  }
+  .admin-copy h3{margin:0;font-size:17px;line-height:1.15;color:var(--navy);}
+  .admin-copy p{margin:7px 0 0;font-size:12.3px;line-height:1.45;color:var(--muted);}
+  .admin-badge{display:inline-flex;align-items:center;gap:6px;background:var(--yellow-soft);border:1px solid #f0df91;color:#7a6417;border-radius:999px;padding:5px 9px;font-size:9px;font-weight:900;letter-spacing:.7px;margin-bottom:8px;}
+  .admin-mocks{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .mini-admin{background:#fff;border:1px solid #dce8f7;border-radius:9px;overflow:hidden;}
+  .mini-admin .bar{height:20px;background:#eaf2ff;border-bottom:1px solid #d8e5f6;display:flex;align-items:center;padding:0 7px;font-size:6.8px;font-weight:900;color:#2e5fae;}
+  .mini-admin .rows{padding:5px 6px;}
+  .mini-admin .row{display:grid;grid-template-columns:1.2fr 1.6fr .8fr;gap:4px;padding:3px 0;border-bottom:1px solid #f0f5fb;font-size:6.2px;color:#5a6f87;}
+  .mini-admin .row:last-child{border-bottom:0;}
+  .mini-admin .row.head{color:#8a9bb0;font-size:5.5px;text-transform:uppercase;letter-spacing:.3px;}
+
+  /* ---------- FAQ ---------- */
+  .faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .faq{
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:14px 15px;display:flex;gap:11px;box-shadow:0 8px 20px rgba(23,49,86,.06);
+  }
+  .faq-icon{
+    width:32px;height:32px;flex:0 0 auto;border-radius:9px;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--red-soft);color:var(--red);
+  }
+  .faq:nth-child(2) .faq-icon,.faq:nth-child(5) .faq-icon{background:var(--amber-soft);color:var(--amber);}
+  .faq:nth-child(3) .faq-icon,.faq:nth-child(6) .faq-icon{background:var(--blue-soft);color:var(--blue);}
+  .faq-icon .icon{width:17px;height:17px;}
+  .faq h3{margin:0 0 3px;font-size:12.6px;line-height:1.25;color:var(--navy);}
+  .faq p{margin:0;font-size:11.1px;line-height:1.42;color:var(--muted);}
+  .faq code{background:#f2f6fc;border:1px solid #e1ebf7;border-radius:4px;padding:1px 4px;font-size:10px;color:#365a87;}
+
+  .delivery{
+    margin-top:22px;border-radius:18px;padding:18px 22px;
+    background:linear-gradient(135deg,#102b4c,#0d2340);color:#fff;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+    box-shadow:0 16px 34px rgba(13,35,64,.16);
+  }
+  .delivery h3{margin:0;font-size:17px;letter-spacing:-.2px;}
+  .delivery p{margin:4px 0 0;font-size:11.5px;color:#b9cbe1;}
+  .deliver-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:590px;}
+  .deliver-chip{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);border-radius:7px;padding:6px 8px;font-size:9.5px;font-weight:700;color:#e7f1ff;}
+  .deliver-chip .icon{width:12px;height:12px;color:var(--yellow);}
+  .footer{
+    margin-top:15px;display:flex;align-items:center;justify-content:space-between;
+    color:#7f91a8;font-size:9.5px;line-height:1.4;
+  }
+  .footer b{color:#4f6580;}
+  .footer .mini-brand{display:flex;align-items:center;gap:7px;font-weight:800;color:#4f6580;}
+  .footer .mini-brand .logo{width:20px;height:20px;border-radius:6px;font-size:11px;box-shadow:none;transform:none;}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 9h18"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4"/><path d="M10 12l-2 2 2 2M14 12l2 2-2 2"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8 6 6 0 0 1 11.5 1.5A3.5 3.5 0 0 1 17.5 18z"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v6c0 1.7 3.1 3 7 3s7-1.3 7-3V5"/><path d="M5 11v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5"/><path d="M16 5a3 3 0 0 1 0 6M17 15c2.5.5 4 2.2 4 5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h5v18H6a2 2 0 0 1-2-2z"/><path d="M20 5a2 2 0 0 0-2-2h-5v18h5a2 2 0 0 0 2-2z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3M14 9l2 2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 20h20"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0M8 16a6 6 0 0 1 8 0"/><circle cx="12" cy="20" r="1"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<div class="poster">
+  <header class="hero">
+    <div class="hero-top">
+      <div class="brand">
+        <div class="logo">S</div>
+        <div>
+          <div class="brand-name">SOS-ciety</div>
+          <div class="brand-sub">SEGUIMIENTO EDUCATIVO</div>
+        </div>
+      </div>
+      <div class="hero-badge">GUÍA RÁPIDA · 2026</div>
+    </div>
+    <div class="hero-main">
+      <div class="hero-copy">
+        <h1>Instala, entra y usa<br><span>tu seguimiento educativo.</span></h1>
+        <p>Una guía visual para docentes y administradores. La base de datos vive en un servidor central: no instales MySQL en cada computadora.</p>
+        <div class="chips">
+          <span class="chip"><svg class="icon"><use href="#i-monitor"/></svg>Windows 10/11 · 64 bits</span>
+          <span class="chip no-laragon"><svg class="icon"><use href="#i-close"/></svg>Sin Laragon</span>
+          <span class="chip"><svg class="icon"><use href="#i-cloud"/></svg>MySQL central</span>
+          <span class="chip"><svg class="icon"><use href="#i-shield"/></svg>Conexión TLS</span>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 420 250" role="img" aria-label="Computadora conectada a una base de datos en la nube">
+          <defs>
+            <linearGradient id="gScreen" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#2d6bd6"/><stop offset="1" stop-color="#14345b"/>
+            </linearGradient>
+            <linearGradient id="gCloud" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#ffc21f"/>
+            </linearGradient>
+            <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#06182e" flood-opacity=".35"/>
+            </filter>
+          </defs>
+          <path d="M158 95 C196 68, 235 64, 276 78" fill="none" stroke="#6d9be4" stroke-width="2.5" stroke-dasharray="5 7" opacity=".85"/>
+          <path d="M162 180 C210 204, 270 199, 311 172" fill="none" stroke="#6d9be4" stroke-width="2.5" stroke-dasharray="5 7" opacity=".55"/>
+          <g filter="url(#soft)">
+            <rect x="28" y="68" width="210" height="132" rx="13" fill="#0a1b30" stroke="#5c8bd4" stroke-width="2"/>
+            <rect x="40" y="80" width="186" height="103" rx="7" fill="url(#gScreen)"/>
+            <rect x="52" y="92" width="68" height="7" rx="3.5" fill="#fff" opacity=".92"/>
+            <rect x="52" y="106" width="112" height="5" rx="2.5" fill="#cfe0fa" opacity=".65"/>
+            <rect x="52" y="120" width="52" height="17" rx="5" fill="#ffd23f"/>
+            <rect x="112" y="120" width="52" height="17" rx="5" fill="#ffffff" opacity=".18"/>
+            <rect x="52" y="148" width="150" height="4" rx="2" fill="#ffffff" opacity=".25"/>
+            <rect x="52" y="157" width="124" height="4" rx="2" fill="#ffffff" opacity=".18"/>
+            <rect x="52" y="166" width="137" height="4" rx="2" fill="#ffffff" opacity=".12"/>
+            <rect x="20" y="199" width="226" height="9" rx="4.5" fill="#19395f"/>
+            <rect x="113" y="196" width="40" height="4" rx="2" fill="#315d91"/>
+          </g>
+          <g filter="url(#soft)">
+            <path d="M278 75 a30 30 0 0 1 2-59 40 40 0 0 1 76 10 24 24 0 0 1 3 47z" fill="url(#gCloud)"/>
+            <path d="M285 62 a19 19 0 0 1 1-37 27 27 0 0 1 51 7 16 16 0 0 1 2 30z" fill="#ffdf65" opacity=".55"/>
+            <g fill="#0d2340">
+              <ellipse cx="320" cy="50" rx="22" ry="8"/>
+              <path d="M298 50v14c0 4.4 9.8 8 22 8s22-3.6 22-8V50"/>
+              <path d="M298 64v14c0 4.4 9.8 8 22 8s22-3.6 22-8V64"/>
+            </g>
+            <path d="M307 48h26M307 55h18" stroke="#ffd23f" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+          </g>
+          <g transform="translate(316 145)">
+            <rect x="0" y="0" width="88" height="44" rx="10" fill="#fff" opacity=".96"/>
+            <circle cx="18" cy="22" r="9" fill="#e6f7f0"/>
+            <path d="M13 22l3 3 6-7" fill="none" stroke="#168a68" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="34" y="19" font-family="Segoe UI, Arial" font-size="7.2" font-weight="700" fill="#0d2340">TLS activo</text>
+            <text x="34" y="29" font-family="Segoe UI, Arial" font-size="6.2" fill="#6c8098">Datos protegidos</text>
+          </g>
+          <g transform="translate(272 185)">
+            <rect x="0" y="0" width="116" height="32" rx="8" fill="#fff" opacity=".95"/>
+            <circle cx="16" cy="16" r="7" fill="#eaf1ff"/>
+            <path d="M12 16l3 3 5-6" fill="none" stroke="#2f66d0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="30" y="14" font-family="Segoe UI, Arial" font-size="6.8" font-weight="700" fill="#0d2340">1 sola base</text>
+            <text x="30" y="23" font-family="Segoe UI, Arial" font-size="5.8" fill="#6c8098">para todos los equipos</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+                
+    <section class="section">
+      <div class="section-head">
+        <div class="section-num">9.1</div>
+        <div class="head-copy">
+          <h2>Instalación y requisitos</h2>
+          <p>El cliente no instala Laragon ni MySQL: solo configura la conexión y abre el ejecutable.</p>
+        </div>
+      </div>
+      <div class="req-row">
+        <span class="req"><svg class="icon"><use href="#i-monitor"/></svg>Windows 10/11 · 64 bits</span>
+        <span class="req"><svg class="icon"><use href="#i-db"/></svg>2 GB RAM · 500 MB libres</span>
+        <span class="req"><svg class="icon"><use href="#i-wifi"/></svg>Internet estable</span>
+        <span class="req"><svg class="icon"><use href="#i-check"/></svg>.NET incluido en el EXE</span>
+      </div>
+
+      <div class="steps">
+        <article class="step-card">
+          <div class="step-top"><span class="step-num">1</span><h3>Descomprime la carpeta</h3></div>
+          <div class="step-visual">
+            <svg viewBox="0 0 250 80" role="img" aria-label="Carpeta con archivos de la aplicación">
+              <path d="M24 25a8 8 0 0 1 8-8h33l12 10h68a8 8 0 0 1 8 8v31a8 8 0 0 1-8 8H32a8 8 0 0 1-8-8z" fill="#ffd23f"/>
+              <path d="M24 35h129v39a8 8 0 0 1-8 8H32a8 8 0 0 1-8-8z" fill="#ffe27a"/>
+              <rect x="151" y="18" width="70" height="50" rx="7" fill="#fff" stroke="#bcd2ee" stroke-width="2"/>
+              <rect x="160" y="28" width="38" height="5" rx="2.5" fill="#2f66d0"/>
+              <rect x="160" y="39" width="48" height="4" rx="2" fill="#c9d9ee"/>
+              <rect x="160" y="48" width="42" height="4" rx="2" fill="#c9d9ee"/>
+              <rect x="160" y="57" width="28" height="4" rx="2" fill="#c9d9ee"/>
+              <circle cx="110" cy="55" r="15" fill="#168a68"/>
+              <path d="M103 55l5 5 10-11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p>Extrae el ZIP en una carpeta propia, por ejemplo <b>C:\SeguimientoEducativo</b>. Evita <b>Program Files</b>, OneDrive y carpetas de red.</p>
+          <div class="file-chips">
+            <span class="file-chip"><svg class="icon"><use href="#i-monitor"/></svg>EXE</span>
+            <span class="file-chip"><svg class="icon"><use href="#i-file"/></svg>dbsettings.json</span>
+            <span class="file-chip"><svg class="icon"><use href="#i-lock"/></svg>ca.pem</span>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-top"><span class="step-num">2</span><h3>Configura la conexión</h3></div>
+          <div class="step-visual" style="align-items:stretch;padding:9px 12px;">
+            <div class="code-mini" style="width:100%;margin:0;font-size:9.2px;line-height:1.42;"><span class="k">"server"</span>: <span class="s">"mysql-xxxx.aivencloud.com"</span>,
+<span class="k">"port"</span>: 12345,
+<span class="k">"database"</span>: <span class="s">"sos_star"</span>,
+<span class="k">"user"</span>: <span class="s">"avnadmin"</span>,
+<span class="k">"password"</span>: <span class="s">"••••••••"</span>,
+<span class="k">"sslMode"</span>: <span class="s">"VerifyFull"</span>,
+<span class="k">"sslCa"</span>: <span class="s">"ca.pem"</span></div>
+          </div>
+          <p>Abre <b>dbsettings.json</b> con Bloc de notas y escribe los datos del servidor. Debe quedar en la misma carpeta que el EXE.</p>
+          <div class="file-chips">
+            <span class="file-chip"><svg class="icon"><use href="#i-cloud"/></svg>Aiven</span>
+            <span class="file-chip"><svg class="icon"><use href="#i-shield"/></svg>TLS verificado</span>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-top"><span class="step-num">3</span><h3>Abre el EXE e inicia sesión</h3></div>
+          <div class="step-visual">
+            <div class="login-mini">
+              <div class="mini-logo">S</div>
+              <div class="mini-title">Iniciar sesión</div>
+              <div class="mini-field">ID o correo</div>
+              <div class="mini-field">••••••••</div>
+              <div class="mini-btn">Ingresar</div>
+            </div>
+          </div>
+          <p>Doble clic en <b>SeguimientoEducativo.exe</b>. Elige <b>Docente</b> o <b>Administrador</b> y entra con el ID o correo asignado.</p>
+          <div class="file-chips">
+            <span class="file-chip"><svg class="icon"><use href="#i-check"/></svg>Sin instalar .NET</span>
+            <span class="file-chip"><svg class="icon"><use href="#i-check"/></svg>Sin instalar MySQL</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="aiven">
+        <div class="aiven-left">
+          <div class="cloud-box"><svg class="icon"><use href="#i-cloud"/></svg></div>
+          <div>
+            <div class="kicker"><svg class="icon icon-sm"><use href="#i-check"/></svg>RECOMENDADO PARA EL CLIENTE</div>
+            <h3>MySQL central en Aiven</h3>
+            <p>Una sola base para todos los equipos. El cliente solo abre el EXE; los datos, respaldos y actualizaciones se administran en un servidor.</p>
+          </div>
+        </div>
+        <div class="aiven-right">
+          <div class="aiven-item"><svg class="icon"><use href="#i-shield"/></svg>TLS verificado con <b>ca.pem</b></div>
+          <div class="aiven-item"><svg class="icon"><use href="#i-db"/></svg>Respaldos y disponibilidad administrados</div>
+          <div class="aiven-item"><svg class="icon"><use href="#i-users"/></svg>Mismos datos para docentes y admin</div>
+          <div class="aiven-item"><svg class="icon"><use href="#i-close"/></svg>Sin Laragon en la PC del cliente</div>
+        </div>
+        <div class="aiven-note">
+          <svg class="icon"><use href="#i-alert"/></svg>
+          <span>¿Por qué no instalar MySQL en cada PC? Porque los datos quedarían separados y no se compartirían asistencias, notas ni avisos. La base se importa una sola vez con <code>14_DESPLIEGUE_SOS_STAR.sql</code>.</span>
+        </div>
+      </div>
+    </section>
+
+                
+    <section class="section">
+      <div class="section-head">
+        <div class="section-num">9.2</div>
+        <div class="head-copy">
+          <h2>Navegación operativa</h2>
+          <p>Recorrido visual por las pantallas principales. El administrador ve todo lo del docente y además Docentes y Materias.</p>
+        </div>
+      </div>
+
+      <div class="nav-grid">
+        <article class="screen-card">
+          <div class="screen-head">
+            <div class="screen-num">01</div>
+            <div><div class="screen-kicker">PRIMER PASO</div><h3>Elige tu rol</h3></div>
+          </div>
+          <div class="shot"><img src="capturas/01_rol.png" alt="Pantalla de selección de rol Docente o Administrador"></div>
+          <p class="screen-caption">Docente: estudiantes y asistencia. Administrador: además docentes, materias e inscripciones.</p>
+        </article>
+
+        <article class="screen-card">
+          <div class="screen-head">
+            <div class="screen-num">02</div>
+            <div><div class="screen-kicker">ACCESO</div><h3>Inicia sesión</h3></div>
+          </div>
+          <div class="shot"><img src="capturas/02_login.png" alt="Pantalla de inicio de sesión del administrador"></div>
+          <p class="screen-caption">El sistema valida la contraseña y que la cuenta tenga el rol elegido. Si falla, muestra un mensaje claro.</p>
+        </article>
+
+        <article class="screen-card">
+          <div class="screen-head">
+            <div class="screen-num">03</div>
+            <div><div class="screen-kicker">INICIO</div><h3>Lista de estudiantes</h3></div>
+          </div>
+          <div class="shot"><img src="capturas/03_lista.png" alt="Lista de estudiantes con buscador y acciones Pasar lista y Ver información"></div>
+          <p class="screen-caption">Busca en tiempo real, añade estudiantes o abre la ficha con doble clic. También puedes pasar lista desde aquí.</p>
+        </article>
+
+        <article class="screen-card">
+          <div class="screen-head">
+            <div class="screen-num">04</div>
+            <div><div class="screen-kicker">FICHA</div><h3>Resumen del estudiante</h3></div>
+          </div>
+          <div class="shot"><img src="capturas/04_ficha.png" alt="Ficha del estudiante con accesos a datos personales, asistencia, cursos, observaciones, progreso y reportes"></div>
+          <p class="screen-caption">Datos personales, asistencia, cursos, observaciones, progreso y reportes en una sola ficha.</p>
+        </article>
+
+        <article class="screen-card">
+          <div class="screen-head">
+            <div class="screen-num">05</div>
+            <div><div class="screen-kicker">ASISTENCIA</div><h3>Pasa lista</h3></div>
+          </div>
+          <div class="shot"><img src="capturas/05_pasar_lista.png" alt="Pantalla para pasar lista con curso, fecha y casillas de presente"></div>
+          <p class="screen-caption">Elige curso y fecha, marca presentes con <b>Marcar todos</b> o uno por uno, y pulsa <b>Guardar asistencia</b>.</p>
+        </article>
+
+        <article class="screen-card">
+          <div class="screen-head">
+            <div class="screen-num">06</div>
+            <div><div class="screen-kicker">CURSOS</div><h3>Cursos y observaciones</h3></div>
+          </div>
+          <div class="shot shot-double">
+            <img class="shot-main" src="capturas/11_cursos.png" alt="Cursos y actividades del estudiante">
+            <span class="shot-tag">Observaciones</span>
+            <img class="shot-inset" src="capturas/12_observaciones.png" alt="Historial de observaciones del estudiante">
+          </div>
+          <p class="screen-caption">Inscribe al estudiante, revisa las actividades por semana y registra observaciones asociadas al educador.</p>
+        </article>
+
+        <article class="screen-card">
+          <div class="screen-head">
+            <div class="screen-num">07</div>
+            <div><div class="screen-kicker">SEGUIMIENTO</div><h3>Progreso</h3></div>
+          </div>
+          <div class="shot"><img src="capturas/06_progreso.png" alt="Módulo de progreso con gráfico de promedio por materia y tabla de asistencia"></div>
+          <p class="screen-caption">Barras por materia, línea de referencia del 70 % y alerta de revisión desde 2 faltas. La tabla muestra CA, CF, PA, PF y PAG.</p>
+        </article>
+
+        <article class="screen-card">
+          <div class="screen-head">
+            <div class="screen-num">08</div>
+            <div><div class="screen-kicker">SALIDA</div><h3>Reportes</h3></div>
+          </div>
+          <div class="shot"><img src="capturas/07_reportes.png" alt="Reporte del estudiante con asistencia, evaluaciones y botón Imprimir reporte"></div>
+          <p class="screen-caption">Resumen de asistencia y notas listo para imprimir o guardar como PDF desde la vista previa.</p>
+        </article>
+
+        <article class="screen-card">
+          <div class="screen-head">
+            <div class="screen-num">09</div>
+            <div><div class="screen-kicker">AVISOS</div><h3>Notificaciones</h3></div>
+          </div>
+          <div class="shot"><img src="capturas/08_notificaciones.png" alt="Listado de notificaciones y alertas del sistema"></div>
+          <p class="screen-caption">La campana muestra faltas repetidas, notas bajas, nuevas materias y actividades. Puedes marcar como leído.</p>
+        </article>
+
+        <article class="screen-card admin-wide">
+          <div class="admin-copy">
+            <div class="admin-badge"><svg class="icon icon-sm"><use href="#i-shield"/></svg>SOLO ADMINISTRADOR</div>
+            <h3>Docentes y materias</h3>
+            <p>El administrador crea docentes, asigna materias e inscribe estudiantes. El docente no ve estas opciones: es la separación de permisos del sistema.</p>
+          </div>
+          <div class="admin-shots">
+            <div class="admin-shot">
+              <img src="capturas/09_docentes.png" alt="Módulo de docentes con asignación de materia">
+              <span>Docentes</span>
+            </div>
+            <div class="admin-shot">
+              <img src="capturas/10_materias.png" alt="Módulo de materias con asignación de docente y alumno">
+              <span>Materias</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+                
+    <section class="section">
+      <div class="section-head">
+        <div class="section-num">9.3</div>
+        <div class="head-copy">
+          <h2>Solución de problemas frecuentes</h2>
+          <p>Antes de reinstalar, revisa estos puntos. Casi todos los errores se resuelven en <b>dbsettings.json</b> o en la base central.</p>
+        </div>
+      </div>
+
+      <div class="faq-grid">
+        <article class="faq">
+          <div class="faq-icon"><svg class="icon"><use href="#i-cloud"/></svg></div>
+          <div><h3>“No se pudo conectar con MySQL”</h3><p>Revisa host, puerto y que el servicio esté <b>Running</b>. En Aiven, agrega la IP pública del cliente en <b>Allowed IP addresses</b>.</p></div>
+        </article>
+        <article class="faq">
+          <div class="faq-icon"><svg class="icon"><use href="#i-key"/></svg></div>
+          <div><h3>“Access denied for user…”</h3><p>Usuario o contraseña incorrectos, o faltan permisos sobre <code>sos_star</code>. Confirma los datos en Aiven y en <b>dbsettings.json</b>.</p></div>
+        </article>
+        <article class="faq">
+          <div class="faq-icon"><svg class="icon"><use href="#i-db"/></svg></div>
+          <div><h3>Falta una tabla o la campana no carga</h3><p>Importa <code>14_DESPLIEGUE_SOS_STAR.sql</code> en una base nueva o aplica <code>13_MIGRACION_NOTIFICACIONES.sql</code> si la base es anterior.</p></div>
+        </article>
+        <article class="faq">
+          <div class="faq-icon"><svg class="icon"><use href="#i-shield"/></svg></div>
+          <div><h3>Windows bloquea el EXE</h3><p>Si aparece <b>Control de aplicaciones inteligentes</b>, revísalo en Seguridad de Windows. En Windows 11 actualizado el cambio es reversible: desactívalo solo para la demostración, ejecuta la app y vuelve a activarlo. En equipos administrados, pide autorización a TI.</p></div>
+        </article>
+        <article class="faq">
+          <div class="faq-icon"><svg class="icon"><use href="#i-users"/></svg></div>
+          <div><h3>No veo Docentes ni Materias</h3><p>Es correcto: solo el administrador ve esas opciones. Si necesitas gestionarlas, entra con una cuenta de rol <b>admin</b>.</p></div>
+        </article>
+        <article class="faq">
+          <div class="faq-icon"><svg class="icon"><use href="#i-wifi"/></svg></div>
+          <div><h3>Los datos no se comparten entre PCs</h3><p>Todas las computadoras deben apuntar al mismo MySQL central en <b>dbsettings.json</b>. Dos bases locales no comparten registros.</p></div>
+        </article>
+      </div>
+
+      <div class="delivery">
+        <div>
+          <h3>Lo que debe viajar en la carpeta del cliente</h3>
+          <p>Entrega el ejecutable, la configuración y el certificado. La base se importa una sola vez en el servidor.</p>
+        </div>
+        <div class="deliver-chips">
+          <span class="deliver-chip"><svg class="icon"><use href="#i-monitor"/></svg>SeguimientoEducativo.exe</span>
+          <span class="deliver-chip"><svg class="icon"><use href="#i-file"/></svg>dbsettings.json</span>
+          <span class="deliver-chip"><svg class="icon"><use href="#i-lock"/></svg>ca.pem</span>
+          <span class="deliver-chip"><svg class="icon"><use href="#i-db"/></svg>14_DESPLIEGUE_SOS_STAR.sql</span>
+          <span class="deliver-chip"><svg class="icon"><use href="#i-book"/></svg>Manual y guía de defensa</span>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div class="mini-brand"><div class="logo">S</div><span>SOS-ciety · Fundación Estrellas en la Calle</span></div>
+        <div><b>Guía rápida v2.0</b> · Diciembre 2026 · No incluye contraseñas</div>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

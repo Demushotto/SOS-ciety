@@ -6,10 +6,10 @@ using MySqlConnector;
 
 namespace SeguimientoEducativo.Presentacion
 {
-    /// <summary>
-    /// Módulo "Progreso": muestra las evaluaciones registradas del
-    /// estudiante, su promedio general y un resumen por curso.
-    /// </summary>
+                 
+                                                                   
+                                                               
+                  
     public class FrmProgreso : Form
     {
         readonly string _nombreEstudiante;
@@ -39,16 +39,16 @@ namespace SeguimientoEducativo.Presentacion
             var footer = CrearPie();
             var contenido = CrearContenido();
 
-            Controls.Add(contenido); // Fill
-            Controls.Add(footer);    // Bottom
-            Controls.Add(header);    // Top
+            Controls.Add(contenido);        
+            Controls.Add(footer);             
+            Controls.Add(header);          
 
             CargarProgreso();
         }
 
-        // ══════════════════════════════════════════════════════════════
-        //  Interfaz
-        // ══════════════════════════════════════════════════════════════
+                                                                         
+                    
+                                                                         
         Panel CrearEncabezado()
         {
             var p = new Panel
@@ -265,8 +265,8 @@ namespace SeguimientoEducativo.Presentacion
             area.Controls.Add(_lblVacio);
             _lblVacio.BringToFront();
 
-            cuerpo.Controls.Add(area);     // Fill
-            cuerpo.Controls.Add(cabecera); // Top
+            cuerpo.Controls.Add(area);            
+            cuerpo.Controls.Add(cabecera);       
 
             return borde;
         }
@@ -365,9 +365,9 @@ namespace SeguimientoEducativo.Presentacion
             return g;
         }
 
-        // ══════════════════════════════════════════════════════════════
-        //  Datos
-        // ══════════════════════════════════════════════════════════════
+                                                                         
+                 
+                                                                         
         void CargarProgreso()
         {
             int idEstudiante = 0;

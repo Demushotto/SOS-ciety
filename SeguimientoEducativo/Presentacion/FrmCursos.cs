@@ -7,7 +7,7 @@ using SeguimientoEducativo.Datos;
 
 namespace SeguimientoEducativo.Presentacion
 {
-    /// <summary>Cursos inscritos y actividades del estudiante seleccionado.</summary>
+                                                                                      
     public sealed class FrmCursos : Form
     {
         readonly string _nombreEstudiante;

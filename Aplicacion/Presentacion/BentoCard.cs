@@ -6,7 +6,7 @@ using System.Windows.Forms;
 
 namespace SeguimientoEducativo.Presentacion
 {
-    /// <summary>Tarjeta Bento con un único fondo y borde redondeados.</summary>
+                                                                                
     public class BentoCard : Panel
     {
         private float _borderRadius = 14F;
@@ -109,7 +109,7 @@ namespace SeguimientoEducativo.Presentacion
 
         protected override void OnPaintBackground(PaintEventArgs e)
         {
-            // El fondo exterior se dibuja una sola vez en OnPaint.
+                                                                   
         }
 
         protected override void OnPaint(PaintEventArgs e)

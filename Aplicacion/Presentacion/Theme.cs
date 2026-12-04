@@ -7,7 +7,7 @@ using System.Windows.Forms;
 
 namespace SeguimientoEducativo.Presentacion
 {
-    /// <summary>Paleta y estilos globales claros/oscuros para la aplicación.</summary>
+                                                                                       
     public static class Theme
     {
         private static readonly ConditionalWeakTable<ToolStripDropDown, object> AnimatedMenus =
@@ -288,6 +288,20 @@ namespace SeguimientoEducativo.Presentacion
                 return;
             }
 
+<<<<<<< HEAD:Aplicacion/Presentacion/Theme.cs
+=======
+                                                                            
+                                                                               
+            if (button is RoundedButton customAction && customAction.PreserveActionColor)
+            {
+                button.FlatStyle = FlatStyle.Flat;
+                button.FlatAppearance.BorderSize = 0;
+                button.Cursor = Cursors.Hand;
+                button.UseVisualStyleBackColor = false;
+                return;
+            }
+
+>>>>>>> 88e360e (version final semana 18):Presentacion/Theme.cs
             bool primary = caption.Contains("guardar") || caption.Contains("ingresar") ||
                 caption.Contains("asignar") || caption.Contains("crear") ||
                 caption.Contains("inscribir") || caption.Contains("buscar") ||

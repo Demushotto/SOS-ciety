@@ -2,7 +2,7 @@ using System.Linq;
 
 namespace SeguimientoEducativo.Presentacion
 {
-    /// <summary>Reglas mínimas de complejidad para las nuevas contraseñas.</summary>
+                                                                                     
     internal static class PasswordPolicy
     {
         public const string Description =

@@ -4,11 +4,11 @@ using System.Windows.Forms;
 
 namespace SeguimientoEducativo.Presentacion
 {
-    /// <summary>
-    /// Pantalla inicial: el usuario elige si entra como Docente o como
-    /// Administrador. Según la elección se abre el login correspondiente
-    /// y, después, la lista de estudiantes con los permisos del rol.
-    /// </summary>
+                 
+                                                                       
+                                                                         
+                                                                     
+                  
     public class FrmSeleccionRol : Form
     {
         public bool EsAdmin { get; private set; }
@@ -27,8 +27,8 @@ namespace SeguimientoEducativo.Presentacion
             var header = CrearEncabezado();
             var contenido = CrearContenido();
 
-            Controls.Add(contenido); // Fill
-            Controls.Add(header);    // Top
+            Controls.Add(contenido);        
+            Controls.Add(header);          
         }
 
         Panel CrearEncabezado()

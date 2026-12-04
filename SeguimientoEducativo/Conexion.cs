@@ -3,11 +3,11 @@ using MySqlConnector;
 
 namespace SeguimientoEducativo
 {
-    /// <summary>
-    /// Cadena de conexión y ayuda para abrir la conexión con la base de
-    /// datos SOS_star (servidor Laragon, MySQL 8, puerto 3306, usuario
-    /// root sin contraseña por defecto).
-    /// </summary>
+                 
+                                                                        
+                                                                       
+                                         
+                  
     public static class Conexion
     {
         public const string Server = "127.0.0.1";
@@ -31,10 +31,10 @@ namespace SeguimientoEducativo
             return new MySqlConnection(Cadena);
         }
 
-        /// <summary>
-        /// Devuelve un mensaje claro para el usuario. Si el problema es
-        /// que MySQL no está iniciado, indica cómo levantarlo con Laragon.
-        /// </summary>
+                     
+                                                                        
+                                                                           
+                      
         public static string MensajeError(Exception ex)
         {
             bool sinServidor =

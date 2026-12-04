@@ -5,7 +5,7 @@ using MySqlConnector;
 
 namespace SeguimientoEducativo.Presentacion
 {
-    /// <summary>Consulta las asistencias del estudiante por materia.</summary>
+                                                                               
     public sealed class FrmAsistenciaEstudiante : BentoForm
     {
         readonly string _nombre;

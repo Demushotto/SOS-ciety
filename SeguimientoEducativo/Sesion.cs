@@ -1,10 +1,10 @@
 namespace SeguimientoEducativo
 {
-    /// <summary>
-    /// Datos de la sesión actual del educador. Se llena al iniciar
-    /// sesión y se usa en los módulos que necesitan registrar quién
-    /// hizo una observación o una evaluación.
-    /// </summary>
+                 
+                                                                   
+                                                                    
+                                              
+                  
     public static class Sesion
     {
         public static int IdDocente { get; set; }

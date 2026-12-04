@@ -1,0 +1,3 @@
+C:\Users\akums\Documents\Codex\2026-12-03\referenced-chatgpt-conversation-this-is-an\work\publish\SeguimientoEducativo.pdb
+C:\Users\akums\Documents\Codex\2026-12-03\referenced-chatgpt-conversation-this-is-an\work\publish\dbsettings.json
+C:\Users\akums\Documents\Codex\2026-12-03\referenced-chatgpt-conversation-this-is-an\work\publish\SeguimientoEducativo.exe

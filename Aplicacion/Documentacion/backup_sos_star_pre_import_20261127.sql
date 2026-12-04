@@ -1,8 +1,8 @@
--- MySQL dump 10.13  Distrib 8.4.3, for Win64 (x86_64)
---
--- Host: 127.0.0.1    Database: sos_star
--- ------------------------------------------------------
--- Server version	8.4.3
+                                                      
+  
+                                        
+                                                         
+                 	     
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -15,9 +15,9 @@
 /*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
---
--- Table structure for table `actividad`
---
+  
+                                        
+  
 
 DROP TABLE IF EXISTS `actividad`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -34,9 +34,9 @@ CREATE TABLE `actividad` (
 ) ENGINE=InnoDB AUTO_INCREMENT=17 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `actividad`
---
+  
+                                     
+  
 
 LOCK TABLES `actividad` WRITE;
 /*!40000 ALTER TABLE `actividad` DISABLE KEYS */;
@@ -44,9 +44,9 @@ INSERT INTO `actividad` VALUES (1,'Huerto demostrativo','Siembra, cuidado de cul
 /*!40000 ALTER TABLE `actividad` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Table structure for table `asistencia`
---
+  
+                                         
+  
 
 DROP TABLE IF EXISTS `asistencia`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -69,9 +69,9 @@ CREATE TABLE `asistencia` (
 ) ENGINE=InnoDB AUTO_INCREMENT=261 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `asistencia`
---
+  
+                                      
+  
 
 LOCK TABLES `asistencia` WRITE;
 /*!40000 ALTER TABLE `asistencia` DISABLE KEYS */;
@@ -79,9 +79,9 @@ INSERT INTO `asistencia` VALUES (1,'2026-10-28','asistio',5,8,9),(2,'2026-10-28'
 /*!40000 ALTER TABLE `asistencia` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Table structure for table `curso`
---
+  
+                                    
+  
 
 DROP TABLE IF EXISTS `curso`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -98,9 +98,9 @@ CREATE TABLE `curso` (
 ) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `curso`
---
+  
+                                 
+  
 
 LOCK TABLES `curso` WRITE;
 /*!40000 ALTER TABLE `curso` DISABLE KEYS */;
@@ -108,9 +108,9 @@ INSERT INTO `curso` VALUES (1,'Apoyo en humanidades',NULL,'Lectura, escritura, c
 /*!40000 ALTER TABLE `curso` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Table structure for table `estudiante`
---
+  
+                                         
+  
 
 DROP TABLE IF EXISTS `estudiante`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -126,9 +126,9 @@ CREATE TABLE `estudiante` (
 ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `estudiante`
---
+  
+                                      
+  
 
 LOCK TABLES `estudiante` WRITE;
 /*!40000 ALTER TABLE `estudiante` DISABLE KEYS */;
@@ -136,9 +136,9 @@ INSERT INTO `estudiante` VALUES (1,'SOS-00001','Luis Fernando','Quispe Mamani','
 /*!40000 ALTER TABLE `estudiante` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Table structure for table `estudiante_habilidad`
---
+  
+                                                   
+  
 
 DROP TABLE IF EXISTS `estudiante_habilidad`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -161,18 +161,18 @@ CREATE TABLE `estudiante_habilidad` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `estudiante_habilidad`
---
+  
+                                                
+  
 
 LOCK TABLES `estudiante_habilidad` WRITE;
 /*!40000 ALTER TABLE `estudiante_habilidad` DISABLE KEYS */;
 /*!40000 ALTER TABLE `estudiante_habilidad` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Table structure for table `evaluacion`
---
+  
+                                         
+  
 
 DROP TABLE IF EXISTS `evaluacion`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -203,9 +203,9 @@ CREATE TABLE `evaluacion` (
 ) ENGINE=InnoDB AUTO_INCREMENT=33 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `evaluacion`
---
+  
+                                      
+  
 
 LOCK TABLES `evaluacion` WRITE;
 /*!40000 ALTER TABLE `evaluacion` DISABLE KEYS */;
@@ -213,9 +213,9 @@ INSERT INTO `evaluacion` VALUES (2,1,1,2,1,'2026-11-05','Seguimiento formativo -
 /*!40000 ALTER TABLE `evaluacion` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Table structure for table `habilidad`
---
+  
+                                        
+  
 
 DROP TABLE IF EXISTS `habilidad`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -229,18 +229,18 @@ CREATE TABLE `habilidad` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `habilidad`
---
+  
+                                     
+  
 
 LOCK TABLES `habilidad` WRITE;
 /*!40000 ALTER TABLE `habilidad` DISABLE KEYS */;
 /*!40000 ALTER TABLE `habilidad` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Table structure for table `inscripciones`
---
+  
+                                            
+  
 
 DROP TABLE IF EXISTS `inscripciones`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -258,9 +258,9 @@ CREATE TABLE `inscripciones` (
 ) ENGINE=InnoDB AUTO_INCREMENT=32 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `inscripciones`
---
+  
+                                         
+  
 
 LOCK TABLES `inscripciones` WRITE;
 /*!40000 ALTER TABLE `inscripciones` DISABLE KEYS */;
@@ -268,9 +268,9 @@ INSERT INTO `inscripciones` VALUES (1,'2026-10-01',5,1),(2,'2026-10-01',4,1),(3,
 /*!40000 ALTER TABLE `inscripciones` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Table structure for table `observacion`
---
+  
+                                          
+  
 
 DROP TABLE IF EXISTS `observacion`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -292,9 +292,9 @@ CREATE TABLE `observacion` (
 ) ENGINE=InnoDB AUTO_INCREMENT=32 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `observacion`
---
+  
+                                       
+  
 
 LOCK TABLES `observacion` WRITE;
 /*!40000 ALTER TABLE `observacion` DISABLE KEYS */;
@@ -302,9 +302,9 @@ INSERT INTO `observacion` VALUES (1,'2026-11-10','Observación demo: seguimiento
 /*!40000 ALTER TABLE `observacion` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Table structure for table `usuario`
---
+  
+                                      
+  
 
 DROP TABLE IF EXISTS `usuario`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -320,9 +320,9 @@ CREATE TABLE `usuario` (
 ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `usuario`
---
+  
+                                   
+  
 
 LOCK TABLES `usuario` WRITE;
 /*!40000 ALTER TABLE `usuario` DISABLE KEYS */;
@@ -330,9 +330,9 @@ INSERT INTO `usuario` VALUES (1,'Lucía Fernanda','Paredes Rojas','lucia.paredes
 /*!40000 ALTER TABLE `usuario` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Temporary view structure for view `vw_alertas_inasistencia`
---
+  
+                                                              
+  
 
 DROP TABLE IF EXISTS `vw_alertas_inasistencia`;
 /*!50001 DROP VIEW IF EXISTS `vw_alertas_inasistencia`*/;
@@ -349,9 +349,9 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `estado_alerta`*/;
 SET character_set_client = @saved_cs_client;
 
---
--- Temporary view structure for view `vw_inasistencias`
---
+  
+                                                       
+  
 
 DROP TABLE IF EXISTS `vw_inasistencias`;
 /*!50001 DROP VIEW IF EXISTS `vw_inasistencias`*/;
@@ -367,9 +367,9 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `cantidad_inasistencias`*/;
 SET character_set_client = @saved_cs_client;
 
---
--- Temporary view structure for view `vw_porcentaje_asistencia`
---
+  
+                                                               
+  
 
 DROP TABLE IF EXISTS `vw_porcentaje_asistencia`;
 /*!50001 DROP VIEW IF EXISTS `vw_porcentaje_asistencia`*/;
@@ -388,9 +388,9 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `porcentaje_asistencia`*/;
 SET character_set_client = @saved_cs_client;
 
---
--- Temporary view structure for view `vw_progreso_educativo`
---
+  
+                                                            
+  
 
 DROP TABLE IF EXISTS `vw_progreso_educativo`;
 /*!50001 DROP VIEW IF EXISTS `vw_progreso_educativo`*/;
@@ -410,13 +410,13 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `progreso`*/;
 SET character_set_client = @saved_cs_client;
 
---
--- Dumping routines for database 'sos_star'
---
+  
+                                           
+  
 
---
--- Final view structure for view `vw_alertas_inasistencia`
---
+  
+                                                          
+  
 
 /*!50001 DROP VIEW IF EXISTS `vw_alertas_inasistencia`*/;
 /*!50001 SET @saved_cs_client          = @@character_set_client */;
@@ -432,9 +432,9 @@ SET character_set_client = @saved_cs_client;
 /*!50001 SET character_set_results     = @saved_cs_results */;
 /*!50001 SET collation_connection      = @saved_col_connection */;
 
---
--- Final view structure for view `vw_inasistencias`
---
+  
+                                                   
+  
 
 /*!50001 DROP VIEW IF EXISTS `vw_inasistencias`*/;
 /*!50001 SET @saved_cs_client          = @@character_set_client */;
@@ -450,9 +450,9 @@ SET character_set_client = @saved_cs_client;
 /*!50001 SET character_set_results     = @saved_cs_results */;
 /*!50001 SET collation_connection      = @saved_col_connection */;
 
---
--- Final view structure for view `vw_porcentaje_asistencia`
---
+  
+                                                           
+  
 
 /*!50001 DROP VIEW IF EXISTS `vw_porcentaje_asistencia`*/;
 /*!50001 SET @saved_cs_client          = @@character_set_client */;
@@ -468,9 +468,9 @@ SET character_set_client = @saved_cs_client;
 /*!50001 SET character_set_results     = @saved_cs_results */;
 /*!50001 SET collation_connection      = @saved_col_connection */;
 
---
--- Final view structure for view `vw_progreso_educativo`
---
+  
+                                                        
+  
 
 /*!50001 DROP VIEW IF EXISTS `vw_progreso_educativo`*/;
 /*!50001 SET @saved_cs_client          = @@character_set_client */;
@@ -495,4 +495,4 @@ SET character_set_client = @saved_cs_client;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-11-27 18:57:31
+                                        

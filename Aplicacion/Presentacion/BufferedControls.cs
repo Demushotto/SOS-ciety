@@ -4,7 +4,7 @@ using System.Windows.Forms;
 
 namespace SeguimientoEducativo.Presentacion
 {
-    /// <summary>Controles de composición con doble búfer sin reflexión.</summary>
+                                                                                  
     public class BufferedPanel : Panel
     {
         public BufferedPanel()
@@ -53,7 +53,7 @@ namespace SeguimientoEducativo.Presentacion
         }
     }
 
-    /// <summary>DataGridView con un remate curvo amarillo bajo la cabecera azul.</summary>
+                                                                                           
     public sealed class WavyHeaderGridView : DataGridView
     {
         public WavyHeaderGridView()
@@ -69,7 +69,7 @@ namespace SeguimientoEducativo.Presentacion
         }
     }
 
-    /// <summary>Un botón de búsqueda que se abre como una píldora con un único icono fijo.</summary>
+                                                                                                     
     public sealed class AnimatedSearchBox : UserControl
     {
         private const int ClosedWidth = 44;
@@ -220,7 +220,7 @@ namespace SeguimientoEducativo.Presentacion
         }
     }
 
-    /// <summary>Barra de estado amarilla con un remate negro discreto.</summary>
+                                                                                 
     public sealed class AccentStatusStrip : StatusStrip
     {
         public AccentStatusStrip()
@@ -264,7 +264,7 @@ namespace SeguimientoEducativo.Presentacion
         }
     }
 
-    /// <summary>Menú vertical con márgenes uniformes y botón de salida fijado abajo.</summary>
+                                                                                               
     public sealed class SidebarNavigationPanel : BufferedTableLayoutPanel
     {
         private readonly BufferedPanel _viewport;
@@ -348,7 +348,7 @@ namespace SeguimientoEducativo.Presentacion
 
     }
 
-    /// <summary>TextBox con una pulsación de color breve al escribir y enfocar.</summary>
+                                                                                          
     public class AnimatedTextBox : TextBox
     {
         private readonly Timer _inkTimer;

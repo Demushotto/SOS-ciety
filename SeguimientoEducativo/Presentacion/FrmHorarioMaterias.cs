@@ -3,7 +3,7 @@ using System.Windows.Forms;
 
 namespace SeguimientoEducativo.Presentacion
 {
-    /// <summary>Vista semanal inicial de las cinco materias solicitadas.</summary>
+                                                                                   
     internal sealed class FrmHorarioMaterias : Form
     {
         public FrmHorarioMaterias()
@@ -37,7 +37,7 @@ namespace SeguimientoEducativo.Presentacion
             for (int r = 0; r < horas.Length; r++)
                 grid.Controls.Add(Celda(horas[r], true), 0, r + 1);
 
-            // Horario de ejemplo editable al incorporar el planificador conectado a la BD.
+                                                                                           
             grid.Controls.Add(Celda("Repostería y\nproducción de alimentos", false), 1, 1);
             grid.Controls.Add(Celda("Música", false), 2, 1);
             grid.Controls.Add(Celda("Apoyo en\nhumanidades", false), 3, 1);

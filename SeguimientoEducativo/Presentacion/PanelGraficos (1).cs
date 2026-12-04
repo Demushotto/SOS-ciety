@@ -13,14 +13,14 @@ using SkiaSharp;
 
 namespace SeguimientoEducativo.Presentacion
 {
-    /// <summary>
-    /// Gráficos del progreso de un estudiante (LiveCharts2):
-    ///  1. Asistencia por curso: PA del estudiante frente a PAG del curso.
-    ///  2. Asistencia vs faltas (CA y CF) en total.
-    ///  3. Evolución de las evaluaciones en el tiempo (área) y promedio acumulado.
-    ///  4. Primera vs última evaluación por curso.
-    /// Se llena con <see cref="Actualizar"/>; no consulta la base por sí solo.
-    /// </summary>
+                 
+                                                             
+                                                                           
+                                                    
+                                                                                   
+                                                   
+                                                                               
+                  
     public class PanelGraficos : UserControl
     {
         const string ColAzul = "#1D4ED8";
@@ -83,9 +83,9 @@ namespace SeguimientoEducativo.Presentacion
             Controls.Add(tabla);
         }
 
-        // ══════════════════════════════════════════════════════════════
-        //  Diseño de cada tarjeta
-        // ══════════════════════════════════════════════════════════════
+                                                                         
+                                  
+                                                                         
         static Panel Tarjeta(string titulo, Control grafico,
                              out Label subtitulo)
         {
@@ -124,15 +124,15 @@ namespace SeguimientoEducativo.Presentacion
                 TextAlign = ContentAlignment.MiddleLeft
             };
 
-            cuerpo.Controls.Add(grafico);   // Fill
-            cuerpo.Controls.Add(subtitulo); // Top
-            cuerpo.Controls.Add(lblTitulo); // Top (arriba del todo)
+            cuerpo.Controls.Add(grafico);          
+            cuerpo.Controls.Add(subtitulo);       
+            cuerpo.Controls.Add(lblTitulo);                         
             return borde;
         }
 
-        // ══════════════════════════════════════════════════════════════
-        //  Actualización
-        // ══════════════════════════════════════════════════════════════
+                                                                         
+                         
+                                                                         
         public void Actualizar(List<ResumenCursoProgreso> resumen,
                                List<EvaluacionItem> evaluaciones)
         {
@@ -356,9 +356,9 @@ namespace SeguimientoEducativo.Presentacion
             _chartComparacion.YAxes = new Axis[] { EjePorcentaje() };
         }
 
-        // ══════════════════════════════════════════════════════════════
-        //  Utilidades
-        // ══════════════════════════════════════════════════════════════
+                                                                         
+                      
+                                                                         
         static SolidColorPaint Pintura(string hex, float grosor = 0)
         {
             return grosor > 0

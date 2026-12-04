@@ -19,7 +19,7 @@ namespace SeguimientoEducativo.Presentacion
         Bold
     }
 
-    /// <summary>Carga las caras Inter privadas y mantiene sus recursos hasta salir.</summary>
+                                                                                              
     public static class FontManager
     {
         private static readonly Dictionary<FontWeight, PrivateFontCollection> Collections =
@@ -60,7 +60,7 @@ namespace SeguimientoEducativo.Presentacion
             if (!string.IsNullOrWhiteSpace(familyOverride))
             {
                 try { return new Font(familyOverride, size, fallbackStyle, GraphicsUnit.Point); }
-                catch { /* Usa Inter o Segoe UI debajo. */ }
+                catch {                                    }
             }
 
             try

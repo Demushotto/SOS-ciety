@@ -4,12 +4,30 @@ using MySqlConnector;
 
 namespace SeguimientoEducativo.Datos
 {
+<<<<<<< HEAD:Aplicacion/Datos/RepositorioProgreso.cs
     
+=======
+                                                                     
+                                                                          
+                                                                 
+                                                    
+                                                
+                                       
+                                                                     
+>>>>>>> 88e360e (version final semana 18):Datos/RepositorioProgreso.cs
     public static class CalculosProgreso
     {
         public const int FaltasParaAlerta = 2;
 
+<<<<<<< HEAD:Aplicacion/Datos/RepositorioProgreso.cs
         /// <summary>(parte / total) x 100, con 2 decimales. 0 si total = 0.</summary>
+=======
+                     
+                                                                             
+                                                                     
+                                                                   
+                      
+>>>>>>> 88e360e (version final semana 18):Datos/RepositorioProgreso.cs
         public static decimal Porcentaje(decimal parte, decimal total)
         {
             return total > 0 ? Math.Round(parte * 100m / total, 2) : 0m;
@@ -21,7 +39,7 @@ namespace SeguimientoEducativo.Datos
         }
     }
 
-    /// <summary>Un registro de asistencia de un estudiante.</summary>
+                                                                      
     public sealed class AsistenciaItem
     {
         public int Id { get; set; }
@@ -32,7 +50,7 @@ namespace SeguimientoEducativo.Datos
         public bool Presente { get; set; }
     }
 
-    /// <summary>Una evaluación (nota) de un estudiante.</summary>
+                                                                  
     public sealed class EvaluacionItem
     {
         public int Id { get; set; }
@@ -49,44 +67,44 @@ namespace SeguimientoEducativo.Datos
             CalculosProgreso.Porcentaje(Puntaje, Maximo);
     }
 
-    /// <summary>Asistencia y evaluaciones de un estudiante en un curso.</summary>
+                                                                                  
     public sealed class ResumenCursoProgreso
     {
         public int IdCurso { get; set; }
         public string Curso { get; set; }
 
-        public int Asistio { get; set; }        // CA
-        public int Faltas { get; set; }         // CF
-        public int TotalCurso { get; set; }     // TA de todo el curso
-        public int AsistioCurso { get; set; }   // CA de todo el curso
+        public int Asistio { get; set; }             
+        public int Faltas { get; set; }              
+        public int TotalCurso { get; set; }                           
+        public int AsistioCurso { get; set; }                         
 
         public decimal SumaPuntaje { get; set; }
         public decimal SumaMaximo { get; set; }
         public int CantidadEvaluaciones { get; set; }
 
-        public int Total => Asistio + Faltas;   // TA = CA + CF
+        public int Total => Asistio + Faltas;                  
         public decimal PorcentajeAsistencia =>
-            CalculosProgreso.Porcentaje(Asistio, Total);   // PA
+            CalculosProgreso.Porcentaje(Asistio, Total);        
         public decimal PorcentajeFaltas =>
-            CalculosProgreso.Porcentaje(Faltas, Total);    // PF
+            CalculosProgreso.Porcentaje(Faltas, Total);         
         public decimal? PorcentajeCurso => TotalCurso > 0
             ? (decimal?)CalculosProgreso.Porcentaje(AsistioCurso, TotalCurso)
-            : null;                                        // PAG
+            : null;                                              
         public decimal? PromedioEvaluaciones => SumaMaximo > 0
             ? (decimal?)CalculosProgreso.Porcentaje(SumaPuntaje, SumaMaximo)
             : null;
         public bool Alerta => CalculosProgreso.HayAlerta(Faltas);
     }
 
-    /// <summary>
-    /// Consultas y cambios de asistencia/evaluaciones para el módulo
-    /// Progreso. Los porcentajes NO se guardan: se calculan cada vez
-    /// desde los registros, así que al cambiar una nota o una asistencia
-    /// el porcentaje se actualiza solo.
-    /// </summary>
+                 
+                                                                     
+                                                                     
+                                                                         
+                                        
+                  
     public static class RepositorioProgreso
     {
-        // ───────────────────────── Lecturas ─────────────────────────
+                                                                       
 
         public static List<AsistenciaItem> ListarAsistencia(int idEstudiante)
         {
@@ -151,10 +169,10 @@ namespace SeguimientoEducativo.Datos
             return lista;
         }
 
-        /// <summary>
-        /// Un renglón por curso donde el estudiante tiene asistencia o
-        /// evaluaciones, con CA, CF, PAG y suma de puntajes.
-        /// </summary>
+                     
+                                                                       
+                                                             
+                      
         public static List<ResumenCursoProgreso> ListarResumenCursos(
             int idEstudiante)
         {
@@ -232,7 +250,7 @@ namespace SeguimientoEducativo.Datos
             return resultado;
         }
 
-        // ───────────────────────── Asistencia ─────────────────────────
+                                                                         
 
         public static ResultadoOperacion CambiarEstadoAsistencia(
             int idAsistencia, bool presente)
@@ -280,9 +298,9 @@ namespace SeguimientoEducativo.Datos
             }
         }
 
-        // ───────────────────────── Evaluaciones ─────────────────────────
+                                                                           
 
-        /// <summary>Inserta (Id = 0) o actualiza (Id &gt; 0) una evaluación.</summary>
+                                                                                       
         public static ResultadoOperacion GuardarEvaluacion(
             int idEstudiante, EvaluacionItem e)
         {
@@ -374,7 +392,7 @@ namespace SeguimientoEducativo.Datos
             }
         }
 
-        // ───────────────────────── Utilidades ─────────────────────────
+                                                                         
 
         static string Texto(MySqlDataReader dr, string columna)
         {

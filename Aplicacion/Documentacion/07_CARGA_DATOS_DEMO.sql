@@ -1,6 +1,6 @@
--- Datos de demostración para preparar una defensa. Las inserciones son
--- repetibles y agregan registros identificados como datos de muestra.
--- Las cuentas demo usan hashes PBKDF2; contraseñas para la defensa en README.md.
+                                                                       
+                                                                      
+                                                                                 
 
 INSERT INTO curso (nombre,fecha,descripcion) SELECT 'Apoyo en humanidades',NULL,'Lectura, escritura, comunicación y acompañamiento académico.' WHERE NOT EXISTS (SELECT 1 FROM curso WHERE nombre='Apoyo en humanidades');
 INSERT INTO curso (nombre,fecha,descripcion) SELECT 'Producción agrícola',NULL,'Huertos, cultivo sostenible y producción de alimentos.' WHERE NOT EXISTS (SELECT 1 FROM curso WHERE nombre='Producción agrícola');
@@ -33,7 +33,7 @@ SELECT 'Ritmo y ensamble grupal','Práctica de coordinación musical y ejecució
 INSERT INTO actividad (nombre,descripcion,fecha,id_curso)
 SELECT 'Huerto demostrativo','Siembra, cuidado de cultivos y observación del crecimiento.','2026-11-20',c.id_curso FROM curso c WHERE c.nombre='Producción agrícola' AND NOT EXISTS (SELECT 1 FROM actividad a WHERE a.id_curso=c.id_curso AND a.nombre='Huerto demostrativo');
 
--- Registros de asistencia de semanas anteriores para estudiantes ya inscritos.
+                                                                               
 INSERT INTO asistencia (fecha,estado,id_estudiante,id_curso,id_actividad)
 SELECT '2026-11-04', IF(MOD(i.id_estudiante+i.id_curso,5)=0,'no asistio','asistio'), i.id_estudiante,i.id_curso,
        (SELECT MIN(a.id_actividad) FROM actividad a WHERE a.id_curso=i.id_curso)
@@ -59,7 +59,7 @@ FROM inscripciones i JOIN estudiante e ON e.id_estudiante=i.id_estudiante
 WHERE e.codigo_estudiante IN ('SOS-00001','SOS-00002','SOS-00005','SOS-00008','SOS-00012','SOS-00022')
 AND NOT EXISTS (SELECT 1 FROM asistencia x WHERE x.id_estudiante=i.id_estudiante AND x.id_curso=i.id_curso AND x.fecha='2026-11-25');
 
--- Evaluaciones de ejemplo enlazadas a actividades existentes.
+                                                              
 INSERT INTO evaluacion (id_estudiante,id_curso,id_actividad,id_usuario,fecha,tipo_evaluacion,puntaje,puntaje_maximo,observacion)
 SELECT 1,1,7,COALESCE((SELECT id_docente FROM curso WHERE id_curso=1),1),'2026-11-05','Comprensión lectora - muestra',86,100,'Registro de demostración.'
 WHERE NOT EXISTS (SELECT 1 FROM evaluacion WHERE id_estudiante=1 AND id_curso=1 AND fecha='2026-11-05' AND tipo_evaluacion='Comprensión lectora - muestra');
@@ -74,8 +74,8 @@ INSERT INTO observacion (fecha,comentario,id_estudiante,id_usuario,id_curso)
 SELECT '2026-11-12','Registro de demostración: participa con interés en las actividades musicales y mantiene una actitud colaborativa.',1,1,5
 WHERE NOT EXISTS (SELECT 1 FROM observacion WHERE id_estudiante=1 AND comentario LIKE 'Registro de demostración: participa con interés en las actividades musicales%');
 
--- Historial distribuido por todos los estudiantes inscritos, no solo por
--- los alumnos usados en ejemplos puntuales. Cada fecha representa una clase.
+                                                                         
+                                                                             
 INSERT INTO inscripciones (fecha_inscripcion,id_estudiante,id_curso)
 SELECT '2026-10-01',e.id_estudiante,c.id_curso FROM estudiante e JOIN curso c ON c.nombre='Apoyo escolar y nivelación primaria'
 WHERE e.codigo_estudiante IN ('SOS-00011','SOS-00020','SOS-00021')
@@ -101,7 +101,7 @@ SELECT '2026-11-25','asistio',i.id_estudiante,i.id_curso,
        (SELECT MIN(a.id_actividad) FROM actividad a WHERE a.id_curso=i.id_curso)
 FROM inscripciones i WHERE NOT EXISTS (SELECT 1 FROM asistencia x WHERE x.id_estudiante=i.id_estudiante AND x.id_curso=i.id_curso AND x.fecha='2026-11-25');
 
--- Una evaluación y una observación de muestra por cada inscripción.
+                                                                    
 INSERT INTO evaluacion (id_estudiante,id_curso,id_actividad,id_usuario,fecha,tipo_evaluacion,puntaje,puntaje_maximo,observacion)
 SELECT i.id_estudiante,i.id_curso,(SELECT MIN(a.id_actividad) FROM actividad a WHERE a.id_curso=i.id_curso),
        COALESCE(c.id_docente,1),DATE_ADD('2026-10-20',INTERVAL MOD(i.id_estudiante+i.id_curso,8) DAY),

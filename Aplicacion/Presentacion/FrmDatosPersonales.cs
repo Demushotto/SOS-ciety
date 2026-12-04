@@ -7,11 +7,11 @@ using MySqlConnector;
 
 namespace SeguimientoEducativo.Presentacion
 {
-    /// <summary>
-    /// Ficha de datos personales del estudiante. La ventana es
-    /// redimensionable y el contenido tiene desplazamiento para que
-    /// ningún dato quede cortado.
-    /// </summary>
+                 
+                                                               
+                                                                    
+                                  
+                  
     public class FrmDatosPersonales : BentoForm
     {
         readonly string _nombreEstudiante;
@@ -47,16 +47,16 @@ namespace SeguimientoEducativo.Presentacion
             var footer = CrearPie();
             var contenido = CrearContenido();
 
-            Controls.Add(contenido); // Fill
-            Controls.Add(footer);    // Bottom
-            Controls.Add(header);    // Top
+            Controls.Add(contenido);        
+            Controls.Add(footer);             
+            Controls.Add(header);          
 
             CargarDatos();
         }
 
-        // ══════════════════════════════════════════════════════════════
-        //  Encabezado y pie
-        // ══════════════════════════════════════════════════════════════
+                                                                         
+                            
+                                                                         
         Panel CrearEncabezado()
         {
             var p = new BufferedPanel
@@ -106,9 +106,9 @@ namespace SeguimientoEducativo.Presentacion
             return p;
         }
 
-        // ══════════════════════════════════════════════════════════════
-        //  Contenido desplazable
-        // ══════════════════════════════════════════════════════════════
+                                                                         
+                                 
+                                                                         
         Panel CrearContenido()
         {
             var contenido = new BufferedPanel
@@ -286,10 +286,10 @@ namespace SeguimientoEducativo.Presentacion
             return cursos;
         }
 
-        /// <summary>
-        /// Crea una tarjeta blanca con barra de color, icono, título
-        /// y un área interior donde se colocan los datos.
-        /// </summary>
+                     
+                                                                     
+                                                          
+                      
         Panel CrearTarjeta(string titulo, string icono, Color acento,
                            bool azul, out Panel area)
         {
@@ -321,8 +321,8 @@ namespace SeguimientoEducativo.Presentacion
                 Padding = new Padding(20, 2, 20, 8)
             };
 
-            cuerpo.Controls.Add(area);      // Fill
-            cuerpo.Controls.Add(cabecera);  // Top
+            cuerpo.Controls.Add(area);             
+            cuerpo.Controls.Add(cabecera);        
             return borde;
         }
 
@@ -379,9 +379,9 @@ namespace SeguimientoEducativo.Presentacion
             area.Controls.Add(tabla);
         }
 
-        // ══════════════════════════════════════════════════════════════
-        //  Datos desde MySQL
-        // ══════════════════════════════════════════════════════════════
+                                                                         
+                             
+                                                                         
         void CargarDatos()
         {
             string codigo = _codigoEstudiante;
@@ -519,7 +519,7 @@ namespace SeguimientoEducativo.Presentacion
             return partes.Length == 0 ? "" : partes[0].Substring(0, 1);
         }
 
-        /// <summary>Círculo con las iniciales del estudiante.</summary>
+                                                                        
         sealed class AvatarPanel : Panel
         {
             string _iniciales = "";

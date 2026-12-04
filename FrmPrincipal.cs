@@ -475,4 +475,8 @@ namespace SeguimientoEducativo.Presentacion
                                                   
                                                              
                                                                
+<<<<<<< HEAD:FrmPrincipal.cs
 
+=======
+
+>>>>>>> 88e360e (version final semana 18):Presentacion/FrmPrincipal.cs

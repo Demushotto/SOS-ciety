@@ -7,7 +7,7 @@ using MySqlConnector;
 
 namespace SeguimientoEducativo.Presentacion
 {
-    /// <summary>Resumen imprimible de asistencia y evaluaciones del estudiante.</summary>
+                                                                                          
     public class FrmReportes : BentoForm
     {
         readonly string _nombre;

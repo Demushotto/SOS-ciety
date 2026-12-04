@@ -4,7 +4,7 @@ using MySqlConnector;
 
 namespace SeguimientoEducativo.Datos
 {
-    /// <summary>Consultas de cursos, inscripciones y actividades.</summary>
+                                                                            
     public static class RepositorioCursos
     {
         public static int ObtenerIdEstudiante(string codigo)

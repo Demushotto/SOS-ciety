@@ -7,6 +7,7 @@ using SeguimientoEducativo.Datos;
 
 namespace SeguimientoEducativo.Presentacion
 {
+<<<<<<< HEAD:Aplicacion/Presentacion/FrmProgreso (1).cs
     /// <summary>
     /// Módulo "Progreso" de un estudiante. Tiene tres secciones:
     ///  - Resumen: asistencia (CA, CF, TA, PA, PF, PAG), promedio de
@@ -17,6 +18,18 @@ namespace SeguimientoEducativo.Presentacion
     /// cambiar una nota o una asistencia se actualizan solos.
     /// </summary>
     public class FrmProgreso : Form
+=======
+                 
+                                                                 
+                                                                     
+                                                     
+                                                                            
+                                                                        
+                                                                      
+                                                              
+                  
+    public class FrmProgreso : BentoForm
+>>>>>>> 88e360e (version final semana 18):Presentacion/FrmProgreso.cs
     {
         readonly string _nombreEstudiante;
         readonly string _codigoEstudiante;
@@ -54,7 +67,7 @@ namespace SeguimientoEducativo.Presentacion
                 Padding = new Padding(28, 20, 28, 20)
             };
 
-            // Borde fino alrededor de las secciones.
+                                                     
             var borde = new Panel
             {
                 Dock = DockStyle.Fill,
@@ -80,19 +93,19 @@ namespace SeguimientoEducativo.Presentacion
             var tabs = CrearTabs();
             var tarjetas = CrearTarjetas();
 
-            // El último control Top agregado queda arriba del todo.
-            contenedor.Controls.Add(borde);    // Fill
-            contenedor.Controls.Add(tabs);     // Top (debajo de tarjetas)
-            contenedor.Controls.Add(tarjetas); // Top (arriba)
+                                                                    
+            contenedor.Controls.Add(borde);           
+            contenedor.Controls.Add(tabs);                                
+            contenedor.Controls.Add(tarjetas);                
 
-            Controls.Add(contenedor); // Fill
-            Controls.Add(footer);     // Bottom
-            Controls.Add(header);     // Top
+            Controls.Add(contenedor);        
+            Controls.Add(footer);              
+            Controls.Add(header);           
 
             MostrarSeccion(_seccionResumen);
 
-            // Si se cambia algo desde otra ventana (por ejemplo "Asistencia"),
-            // al volver aquí se recalculan los porcentajes.
+                                                                               
+                                                            
             Activated += (s, e) =>
             {
                 if (!_ocupado) Recargar(true);
@@ -101,9 +114,9 @@ namespace SeguimientoEducativo.Presentacion
             Recargar(false);
         }
 
-        // ══════════════════════════════════════════════════════════════
-        //  Interfaz: encabezado, pie, tarjetas y pestañas
-        // ══════════════════════════════════════════════════════════════
+                                                                         
+                                                          
+                                                                         
         Panel CrearEncabezado()
         {
             var p = new Panel
@@ -309,9 +322,9 @@ namespace SeguimientoEducativo.Presentacion
             b.ForeColor = activo ? Color.White : Styles.Navy;
         }
 
-        // ══════════════════════════════════════════════════════════════
-        //  Interfaz: secciones
-        // ══════════════════════════════════════════════════════════════
+                                                                         
+                               
+                                                                         
         Panel CrearSeccionResumen()
         {
             var p = new Panel { Dock = DockStyle.Fill, BackColor = Color.White };
@@ -353,9 +366,74 @@ namespace SeguimientoEducativo.Presentacion
                 Visible = false
             };
 
+<<<<<<< HEAD:Aplicacion/Presentacion/FrmProgreso (1).cs
             p.Controls.Add(_gridResumen); // Fill
             p.Controls.Add(formulas);     // Bottom
             p.Controls.Add(_lblAlerta);   // Top
+=======
+            var graficoCard = new BentoCard
+            {
+                Dock = DockStyle.Fill,
+                FillColor = Color.White,
+                BorderColor = Styles.Borde,
+                BorderThickness = 1F,
+                BorderRadius = 14F,
+                Padding = new Padding(14),
+                Margin = new Padding(0, 0, 0, 8)
+            };
+            var cabeceraGrafico = new BufferedPanel
+            {
+                Dock = DockStyle.Top,
+                Height = 30,
+                BackColor = Color.White,
+                Padding = new Padding(0, 0, 0, 4)
+            };
+            cabeceraGrafico.Controls.Add(new Label
+            {
+                Text = "Promedio por materia",
+                Dock = DockStyle.Fill,
+                TextAlign = ContentAlignment.MiddleLeft,
+                ForeColor = Styles.Navy,
+                BackColor = Color.White,
+                Font = Styles.F("Segoe UI Semibold", 12F)
+            });
+            _grafico = new GraficoProgreso
+            {
+                Dock = DockStyle.Fill
+            };
+            graficoCard.Controls.Add(_grafico);
+            graficoCard.Controls.Add(cabeceraGrafico);
+
+            var tablaCard = new BentoCard
+            {
+                Dock = DockStyle.Fill,
+                FillColor = Color.White,
+                BorderColor = Styles.Borde,
+                BorderThickness = 1F,
+                BorderRadius = 14F,
+                Padding = new Padding(10),
+                Margin = Padding.Empty
+            };
+            tablaCard.Controls.Add(_gridResumen);        
+            tablaCard.Controls.Add(formulas);              
+            tablaCard.Controls.Add(_lblAlerta);         
+
+            var layout = new BufferedTableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 1,
+                RowCount = 2,
+                BackColor = Color.White,
+                Padding = Padding.Empty,
+                Margin = Padding.Empty
+            };
+            layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            layout.RowStyles.Add(new RowStyle(SizeType.Percent, 43F));
+            layout.RowStyles.Add(new RowStyle(SizeType.Percent, 57F));
+            layout.Controls.Add(graficoCard, 0, 0);
+            layout.Controls.Add(tablaCard, 0, 1);
+            p.Controls.Add(layout);
+>>>>>>> 88e360e (version final semana 18):Presentacion/FrmProgreso.cs
             return p;
         }
 
@@ -385,8 +463,8 @@ namespace SeguimientoEducativo.Presentacion
             barra.Controls.Add(btnEliminar);
             barra.Controls.Add(ayuda);
 
-            p.Controls.Add(_gridAsistencia); // Fill
-            p.Controls.Add(barra);           // Top
+            p.Controls.Add(_gridAsistencia);        
+            p.Controls.Add(barra);                 
             p.Visible = false;
             return p;
         }
@@ -428,8 +506,8 @@ namespace SeguimientoEducativo.Presentacion
                 if (e.RowIndex >= 0) EditarEvaluacion(s, EventArgs.Empty);
             };
 
-            p.Controls.Add(_gridEvaluaciones); // Fill
-            p.Controls.Add(barra);             // Top
+            p.Controls.Add(_gridEvaluaciones);        
+            p.Controls.Add(barra);                   
             p.Visible = false;
             return p;
         }
@@ -530,9 +608,9 @@ namespace SeguimientoEducativo.Presentacion
             return g;
         }
 
-        // ══════════════════════════════════════════════════════════════
-        //  Carga de datos y cálculo
-        // ══════════════════════════════════════════════════════════════
+                                                                         
+                                    
+                                                                         
         void Recargar(bool silencioso)
         {
             if (_ocupado) return;
@@ -676,13 +754,13 @@ namespace SeguimientoEducativo.Presentacion
         void ActualizarTarjetas(List<ResumenCursoProgreso> resumen,
                                 List<EvaluacionItem> evaluaciones)
         {
-            // Asistencia general: CA total / TA total x 100.
+                                                             
             int ca = resumen.Sum(r => r.Asistio);
             int ta = resumen.Sum(r => r.Total);
             _lblAsistencia.Text = ta > 0
                 ? Pct(CalculosProgreso.Porcentaje(ca, ta)) : "—";
 
-            // Promedio general: suma de puntajes / suma de máximos x 100.
+                                                                          
             decimal sumaPuntaje = evaluaciones.Sum(e => e.Puntaje);
             decimal sumaMaximo = evaluaciones.Sum(e => e.Maximo);
             _lblPromedio.Text = sumaMaximo > 0
@@ -694,9 +772,9 @@ namespace SeguimientoEducativo.Presentacion
                 .Distinct().Count().ToString();
         }
 
-        // ══════════════════════════════════════════════════════════════
-        //  Acciones
-        // ══════════════════════════════════════════════════════════════
+                                                                         
+                    
+                                                                         
         void CambiarEstadoAsistencia(object sender, EventArgs e)
         {
             var item = AsistenciaSeleccionada();
@@ -779,7 +857,7 @@ namespace SeguimientoEducativo.Presentacion
                 }
             }
 
-            _ocupado = true; // evita recargas mientras el diálogo está abierto
+            _ocupado = true;                                                   
             EvaluacionItem nueva;
             try
             {
@@ -797,7 +875,7 @@ namespace SeguimientoEducativo.Presentacion
                 _idEstudiante, nueva));
         }
 
-        /// <summary>Ejecuta un cambio en la base y recalcula todo.</summary>
+                                                                             
         void Ejecutar(Func<ResultadoOperacion> accion)
         {
             _ocupado = true;
@@ -817,9 +895,9 @@ namespace SeguimientoEducativo.Presentacion
             Recargar(false);
         }
 
-        // ══════════════════════════════════════════════════════════════
-        //  Utilidades
-        // ══════════════════════════════════════════════════════════════
+                                                                         
+                      
+                                                                         
         AsistenciaItem AsistenciaSeleccionada()
         {
             if (_gridAsistencia.CurrentRow == null) return null;

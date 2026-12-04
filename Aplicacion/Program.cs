@@ -12,8 +12,8 @@ namespace SeguimientoEducativo
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            // Ciclo de sesión: seleccionar rol -> iniciar sesión -> lista.
-            // Al cerrar la lista se vuelve a la selección de rol.
+                                                                           
+                                                                  
             while (true)
             {
                 var seleccion = new FrmSeleccionRol();

@@ -3,6 +3,22 @@
   "WorkspaceRootPath": "C:\\Users\\akums\\Documents\\SeguimientoEducativo\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\akums\\Documents\\SeguimientoEducativo\\Datos\\RepositorioProgreso.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Datos\\RepositorioProgreso.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\akums\\Documents\\SeguimientoEducativo\\Presentacion\\FrmProgreso.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Presentacion\\FrmProgreso.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\akums\\Documents\\SeguimientoEducativo\\Presentacion\\GraficoProgreso.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Presentacion\\GraficoProgreso.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\akums\\Documents\\SeguimientoEducativo\\Presentacion\\PasswordHasher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Presentacion\\PasswordHasher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\akums\\Documents\\SeguimientoEducativo\\Conexion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Conexion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -58,11 +74,67 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 6,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "RepositorioProgreso.cs",
+              "DocumentMoniker": "C:\\Users\\akums\\Documents\\SeguimientoEducativo\\Datos\\RepositorioProgreso.cs",
+              "RelativeDocumentMoniker": "Datos\\RepositorioProgreso.cs",
+              "ToolTip": "C:\\Users\\akums\\Documents\\SeguimientoEducativo\\Datos\\RepositorioProgreso.cs",
+              "RelativeToolTip": "Datos\\RepositorioProgreso.cs",
+              "ViewState": "AgIAAF0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T14:18:55.211Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "FrmProgreso.cs",
+              "DocumentMoniker": "C:\\Users\\akums\\Documents\\SeguimientoEducativo\\Presentacion\\FrmProgreso.cs",
+              "RelativeDocumentMoniker": "Presentacion\\FrmProgreso.cs",
+              "ToolTip": "C:\\Users\\akums\\Documents\\SeguimientoEducativo\\Presentacion\\FrmProgreso.cs",
+              "RelativeToolTip": "Presentacion\\FrmProgreso.cs",
+              "ViewState": "AgIAAEsDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T14:17:32.339Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 2,
+              "Title": "GraficoProgreso.cs",
+              "DocumentMoniker": "C:\\Users\\akums\\Documents\\SeguimientoEducativo\\Presentacion\\GraficoProgreso.cs",
+              "RelativeDocumentMoniker": "Presentacion\\GraficoProgreso.cs",
+              "ToolTip": "C:\\Users\\akums\\Documents\\SeguimientoEducativo\\Presentacion\\GraficoProgreso.cs",
+              "RelativeToolTip": "Presentacion\\GraficoProgreso.cs",
+              "ViewState": "AgIAAKgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T14:17:18.475Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "PasswordHasher.cs",
+              "DocumentMoniker": "C:\\Users\\akums\\Documents\\SeguimientoEducativo\\Presentacion\\PasswordHasher.cs",
+              "RelativeDocumentMoniker": "Presentacion\\PasswordHasher.cs",
+              "ToolTip": "C:\\Users\\akums\\Documents\\SeguimientoEducativo\\Presentacion\\PasswordHasher.cs",
+              "RelativeToolTip": "Presentacion\\PasswordHasher.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T14:11:07.971Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
               "Title": "FrmAgregarMateria.cs",
               "DocumentMoniker": "C:\\Users\\akums\\Documents\\SeguimientoEducativo\\Presentacion\\FrmAgregarMateria.cs",
               "RelativeDocumentMoniker": "Presentacion\\FrmAgregarMateria.cs",
@@ -71,12 +143,11 @@
               "ViewState": "AgIAAAkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-27T23:26:38.728Z",
-              "EditorCaption": "",
               "OwnerCaption": "%3"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 8,
               "Title": "FrmAgregarDocente.cs",
               "DocumentMoniker": "C:\\Users\\akums\\Documents\\SeguimientoEducativo\\Presentacion\\FrmAgregarDocente.cs",
               "RelativeDocumentMoniker": "Presentacion\\FrmAgregarDocente.cs",
@@ -85,12 +156,11 @@
               "ViewState": "AgIAAEgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-27T23:26:13.696Z",
-              "EditorCaption": "",
               "OwnerCaption": "%3"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 5,
               "Title": "FrmAsistencia.cs",
               "DocumentMoniker": "C:\\Users\\akums\\Documents\\SeguimientoEducativo\\Presentacion\\FrmAsistencia.cs",
               "RelativeDocumentMoniker": "Presentacion\\FrmAsistencia.cs",
@@ -99,12 +169,11 @@
               "ViewState": "AgIAAM8AAAAAAAAAAAAAAHoAAAAaAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-27T23:16:22.196Z",
-              "EditorCaption": "",
               "OwnerCaption": "%3"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 11,
               "Title": "RepositorioCursos.cs",
               "DocumentMoniker": "C:\\Users\\akums\\Documents\\SeguimientoEducativo\\Datos\\RepositorioCursos.cs",
               "RelativeDocumentMoniker": "Datos\\RepositorioCursos.cs",
@@ -117,7 +186,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 12,
               "Title": "Modelos.cs",
               "DocumentMoniker": "C:\\Users\\akums\\Documents\\SeguimientoEducativo\\Datos\\Modelos.cs",
               "RelativeDocumentMoniker": "Datos\\Modelos.cs",
@@ -130,7 +199,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 7,
               "Title": "FrmAdmin.cs",
               "DocumentMoniker": "C:\\Users\\akums\\Documents\\SeguimientoEducativo\\Presentacion\\FrmAdmin.cs",
               "RelativeDocumentMoniker": "Presentacion\\FrmAdmin.cs",
@@ -139,12 +208,11 @@
               "ViewState": "AgIAAHgAAAAAAAAAAAAAAIUAAAA0AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-27T15:47:35.32Z",
-              "EditorCaption": "",
               "OwnerCaption": "%3"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 4,
               "Title": "Conexion.cs",
               "DocumentMoniker": "C:\\Users\\akums\\Documents\\SeguimientoEducativo\\Conexion.cs",
               "RelativeDocumentMoniker": "Conexion.cs",
@@ -158,7 +226,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 10,
               "Title": "ResultadoOperacion.cs",
               "DocumentMoniker": "C:\\Users\\akums\\Documents\\SeguimientoEducativo\\Datos\\ResultadoOperacion.cs",
               "RelativeDocumentMoniker": "Datos\\ResultadoOperacion.cs",
@@ -171,7 +239,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 13,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\akums\\Documents\\SeguimientoEducativo\\Program.cs",
               "RelativeDocumentMoniker": "Program.cs",
@@ -184,7 +252,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 9,
               "Title": "03_GUIA_LOGICA_INTERNA.md",
               "DocumentMoniker": "C:\\Users\\akums\\Documents\\SeguimientoEducativo\\Documentacion\\03_GUIA_LOGICA_INTERNA.md",
               "RelativeDocumentMoniker": "Documentacion\\03_GUIA_LOGICA_INTERNA.md",
@@ -197,7 +265,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 15,
               "Title": "Iniciar.bat",
               "DocumentMoniker": "C:\\Users\\akums\\Documents\\SeguimientoEducativo\\Iniciar.bat",
               "RelativeDocumentMoniker": "Iniciar.bat",
@@ -210,7 +278,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 14,
               "Title": "IniciarApp.bat",
               "DocumentMoniker": "C:\\Users\\akums\\Documents\\SeguimientoEducativo\\IniciarApp.bat",
               "RelativeDocumentMoniker": "IniciarApp.bat",

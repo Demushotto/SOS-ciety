@@ -5,7 +5,7 @@ using System.Text;
 
 namespace SeguimientoEducativo.Presentacion
 {
-    /// <summary>Almacena contraseñas con PBKDF2 y migra el formato antiguo al iniciar sesión.</summary>
+                                                                                                        
     internal static class PasswordHasher
     {
         private const string Prefix = "pbkdf2-sha256";
@@ -22,7 +22,7 @@ namespace SeguimientoEducativo.Presentacion
                 Convert.ToBase64String(salt) + "$" + Convert.ToBase64String(hash);
         }
 
-        /// <summary>Verifica hashes actuales y admite contraseñas antiguas solo para migrarlas.</summary>
+                                                                                                          
         public static bool Verify(string password, string storedValue, out string upgradedValue)
         {
             upgradedValue = null;

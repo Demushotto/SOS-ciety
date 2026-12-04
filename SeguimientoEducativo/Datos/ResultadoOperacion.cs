@@ -1,6 +1,6 @@
 namespace SeguimientoEducativo.Datos
 {
-    /// <summary>Resultado sencillo para operaciones de escritura.</summary>
+                                                                            
     public sealed class ResultadoOperacion
     {
         public bool Ok { get; private set; }

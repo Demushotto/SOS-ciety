@@ -6,10 +6,10 @@ using MySqlConnector;
 
 namespace SeguimientoEducativo.Presentacion
 {
-    /// <summary>
-    /// Acceso del estudiante: solicita nombre completo y código para
-    /// validarlos contra la base de datos y abrir su menú personal.
-    /// </summary>
+                 
+                                                                     
+                                                                    
+                  
     public class FrmLoginEstudiante : Form
     {
         TextBox _txtNombre;
@@ -30,8 +30,8 @@ namespace SeguimientoEducativo.Presentacion
             var header = CrearEncabezado();
             var contenido = CrearContenido();
 
-            Controls.Add(contenido); // Fill
-            Controls.Add(header);    // Top
+            Controls.Add(contenido);        
+            Controls.Add(header);          
         }
 
         protected override void OnShown(EventArgs e)
@@ -40,9 +40,9 @@ namespace SeguimientoEducativo.Presentacion
             _txtNombre.Focus();
         }
 
-        // ══════════════════════════════════════════════════════════════
-        //  Interfaz
-        // ══════════════════════════════════════════════════════════════
+                                                                         
+                    
+                                                                         
         Panel CrearEncabezado()
         {
             var p = new Panel { Dock = DockStyle.Top, Height = 104,
@@ -194,16 +194,16 @@ namespace SeguimientoEducativo.Presentacion
                 BackColor = Color.Transparent
             }, 0, 4);
 
-            cuerpo.Controls.Add(campos);    // Fill
-            cuerpo.Controls.Add(acciones);  // Bottom
+            cuerpo.Controls.Add(campos);           
+            cuerpo.Controls.Add(acciones);           
 
             AcceptButton = _btnIngresar;
             return contenedor;
         }
 
-        // ══════════════════════════════════════════════════════════════
-        //  Validación
-        // ══════════════════════════════════════════════════════════════
+                                                                         
+                      
+                                                                         
         void Ingresar()
         {
             string nombre = Normalizar(_txtNombre.Text);

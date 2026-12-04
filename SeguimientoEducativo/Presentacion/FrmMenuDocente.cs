@@ -7,13 +7,13 @@ using SeguimientoEducativo;
 
 namespace SeguimientoEducativo.Presentacion
 {
-    /// <summary>
-    /// Menú principal del docente después de iniciar sesión.
-    /// Ofrece opciones: "Lista" (ver listado de estudiantes),
-    /// "Admin" (acceso completo para administrar el sistema) e
-    /// "Info de estudiante" (ingresar con nombre y código).
-    /// El menú Admin hereda todas las capacidades del docente.
-    /// </summary>
+                 
+                                                             
+                                                              
+                                                               
+                                                            
+                                                               
+                  
     public class FrmMenuDocente : Form
     {
         static Color Hex(string c) => ColorTranslator.FromHtml(c);
@@ -40,7 +40,7 @@ namespace SeguimientoEducativo.Presentacion
             Font = F("Segoe UI", 10F);
             BackColor = Fondo;
 
-            // ── Encabezado ──
+                               
             var header = new Panel
             {
                 Dock = DockStyle.Top, Height = 100, BackColor = Navy
@@ -55,8 +55,8 @@ namespace SeguimientoEducativo.Presentacion
                 "  ·  " + hoy,
                 "Segoe UI", 10F, Hex("#B8C4DA"), 32, 56));
 
-            // Una cuadrícula raíz evita que el encabezado se superponga
-            // sobre las tarjetas cuando WinForms aplica Dock.
+                                                                        
+                                                              
             var raiz = new TableLayoutPanel
             {
                 Dock = DockStyle.Fill,
@@ -71,7 +71,7 @@ namespace SeguimientoEducativo.Presentacion
             raiz.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             raiz.RowStyles.Add(new RowStyle(SizeType.Absolute, 26F));
 
-            // ── Área central con las dos tarjetas ──
+                                                      
             var contenedor = new TableLayoutPanel
             {
                 Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1,
@@ -85,9 +85,9 @@ namespace SeguimientoEducativo.Presentacion
             contenedor.RowStyles.Add(
                 new RowStyle(SizeType.Percent, 100F));
 
-            // Tarjeta 1 – Lista de estudiantes
+                                               
             contenedor.Controls.Add(
-                CrearTarjeta("\uE716",             // icono lista
+                CrearTarjeta("\uE716",                           
                     "Lista",
                     "Pasar lista y ver el registro de\n" +
                     "todos los estudiantes. Haz doble\n" +
@@ -96,9 +96,9 @@ namespace SeguimientoEducativo.Presentacion
                     (s, e) => AbrirLista()),
                 0, 0);
 
-// Tarjeta 2 – Admin (hereda todo de docente)
+                                             
             contenedor.Controls.Add(
-                CrearTarjeta("\uE7AD",             // icono admin / llave
+                CrearTarjeta("\uE7AD",                                   
                     "Admin",
                     "Acceso completo al sistema:\n" +
                     "- Ver docentes y sus materias.\n" +
@@ -109,9 +109,9 @@ namespace SeguimientoEducativo.Presentacion
                     (s, e) => AbrirAdmin()),
                 1, 0);
 
-// Tarjeta 3 – Info de estudiante
+                                 
             contenedor.Controls.Add(
-                CrearTarjeta("\uE72E",             // icono candado / acceso
+                CrearTarjeta("\uE72E",                                      
                     "Info de estudiante",
                     "Ingresar con el nombre y el ID\n" +
                     "del estudiante para abrir su\n" +
@@ -120,7 +120,7 @@ namespace SeguimientoEducativo.Presentacion
                     (s, e) => AbrirLoginEstudiante()),
                 2, 0);
 
-            // ── Barra inferior ──
+                                   
             var barra = new StatusStrip { BackColor = Hex("#EEF1F6") };
             barra.Items.Add(new ToolStripStatusLabel("●")
                 { ForeColor = Hex("#15803D") });
@@ -135,9 +135,9 @@ namespace SeguimientoEducativo.Presentacion
             Controls.Add(raiz);
         }
 
-        // ══════════════════════════════════════════════════════════════
-        //  Tarjeta genérica
-        // ══════════════════════════════════════════════════════════════
+                                                                         
+                            
+                                                                         
         Panel CrearTarjeta(string icono, string titulo, string detalle,
                            Color acento, EventHandler onClick)
         {
@@ -173,41 +173,41 @@ namespace SeguimientoEducativo.Presentacion
             };
             cuerpo.Controls.Add(lblAbrir);
 
-            // Clic en cualquier parte abre la acción
+                                                     
             tarjeta.Click += onClick;
             cuerpo.Click  += onClick;
             foreach (Control c in cuerpo.Controls) c.Click += onClick;
             return tarjeta;
         }
 
-        // ══════════════════════════════════════════════════════════════
-        //  Acción: Lista de estudiantes (ventana nueva)
-        // ══════════════════════════════════════════════════════════════
+                                                                         
+                                                        
+                                                                         
         void AbrirLista()
         {
             AbrirVentana(new FrmListaEstudiantes(_nombreDocente, _idDocente));
         }
 
-        // ══════════════════════════════════════════════════════════════
-        //  Acción: Login del estudiante (ventana nueva)
-        // ══════════════════════════════════════════════════════════════
+                                                                         
+                                                        
+                                                                         
         void AbrirLoginEstudiante()
         {
             AbrirVentana(new FrmLoginEstudiante());
         }
 
-        // ═══════════════════════════════════════════════════════════════
-        //  Acción: Menú Admin (hereda todo de docente + más permisos)
-        // ═══════════════════════════════════════════════════════════════
+                                                                          
+                                                                      
+                                                                          
         void AbrirAdmin()
         {
             AbrirVentana(new FrmAdmin(_nombreDocente, _idDocente));
         }
 
-        /// <summary>
-        /// Abre una ventana independiente y vuelve a mostrar el menú
-        /// del docente cuando esa ventana se cierra.
-        /// </summary>
+                     
+                                                                     
+                                                     
+                      
         void AbrirVentana(Form ventana)
         {
             Hide();
@@ -219,7 +219,7 @@ namespace SeguimientoEducativo.Presentacion
             ventana.Show();
         }
 
-        // ── Utilidades ──
+                           
         static Font F(string fuente, float tamano)
         {
             try { return new Font(fuente, tamano); }

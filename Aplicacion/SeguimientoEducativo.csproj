@@ -20,6 +20,19 @@
     <EmbeddedResource Include="Resources\Fonts\Inter-SemiBold.ttf" />
     <EmbeddedResource Include="Resources\Fonts\Inter-Bold.ttf" />
     <EmbeddedResource Include="Resources\Fonts\OFL.txt" />
+    <EmbeddedResource Include="Resources\Images\fundacion-estrellas-calle.png"
+                      LogicalName="SeguimientoEducativo.Branding.FundacionEstrellas.png" />
+    <EmbeddedResource Include="Resources\Images\notification-bell.png"
+                      LogicalName="SeguimientoEducativo.Branding.CampanaNotificaciones.png" />
   </ItemGroup>
 
+<<<<<<< HEAD:Aplicacion/SeguimientoEducativo.csproj
+=======
+                                                                                    
+  <ItemGroup>
+    <Compile Remove="SeguimientoEducativo\**\*.cs" />
+    <Compile Remove="C#\**\*.cs" />
+  </ItemGroup>
+
+>>>>>>> 88e360e (version final semana 18):SeguimientoEducativo.csproj
 </Project>

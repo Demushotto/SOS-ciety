@@ -6,11 +6,11 @@ using MySqlConnector;
 
 namespace SeguimientoEducativo.Presentacion
 {
-    /// <summary>
-    /// Lista de materias (cursos) con su ID, fecha y docente asignado.
-    /// Solo accesible para administradores. Permite crear materias,
-    /// asignarles un docente y asignarlas a un alumno.
-    /// </summary>
+                 
+                                                                       
+                                                                    
+                                                       
+                  
     public class FrmMaterias : BentoForm
     {
         readonly string _nombreDocente;
@@ -75,12 +75,11 @@ namespace SeguimientoEducativo.Presentacion
         Panel CrearMarca()
         {
             var p = new BufferedPanel { Dock = DockStyle.Fill, BackColor = Styles.Navy };
-            p.Controls.Add(Styles.Etiqueta("\uE7BE", Styles.Iconos, 22F,
-                Styles.Amarillo, 20, 24));
+            p.Controls.Add(BrandingAssets.CrearInsignia(12, 17, 52));
             p.Controls.Add(Styles.EtiquetaFuerte("SOS-ciety", 14F,
-                Color.White, 62, 20));
+                Color.White, 76, 20));
             p.Controls.Add(Styles.Etiqueta("Seguimiento Educativo",
-                "Segoe UI", 8.5F, Styles.TextoSuave, 64, 48));
+                "Segoe UI", 8.5F, Styles.TextoSuave, 78, 48));
             return p;
         }
 
@@ -178,9 +177,9 @@ namespace SeguimientoEducativo.Presentacion
             var pie = CrearPie();
             var asignacion = CrearPanelAsignacion();
 
-            cuerpo.Controls.Add(_grid);        // Fill
-            cuerpo.Controls.Add(asignacion);   // Bottom
-            cuerpo.Controls.Add(pie);          // Bottom
+            cuerpo.Controls.Add(_grid);               
+            cuerpo.Controls.Add(asignacion);            
+            cuerpo.Controls.Add(pie);                   
             return contenedor;
         }
 
@@ -305,7 +304,7 @@ namespace SeguimientoEducativo.Presentacion
             };
             filas.Controls.Add(_lblSeleccion, 0, 0);
 
-            // Fila: asignar docente
+                                    
             var filaDocente = new BufferedFlowLayoutPanel
             {
                 Dock = DockStyle.Fill,
@@ -340,7 +339,7 @@ namespace SeguimientoEducativo.Presentacion
             filaDocente.Controls.Add(_btnAsignarDocente);
             filas.Controls.Add(filaDocente, 0, 1);
 
-            // Fila: asignar alumno
+                                   
             var filaAlumno = new BufferedFlowLayoutPanel
             {
                 Dock = DockStyle.Fill,
@@ -433,9 +432,9 @@ namespace SeguimientoEducativo.Presentacion
             return barra;
         }
 
-        // ══════════════════════════════════════════════════════════════
-        //  Datos
-        // ══════════════════════════════════════════════════════════════
+                                                                         
+                 
+                                                                         
         void CargarMaterias()
         {
             _grid.Rows.Clear();

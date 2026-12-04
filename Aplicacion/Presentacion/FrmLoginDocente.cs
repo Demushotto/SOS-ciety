@@ -6,11 +6,11 @@ using SeguimientoEducativo;
 
 namespace SeguimientoEducativo.Presentacion
 {
-    /// <summary>
-    /// Inicio de sesión para Docente o Administrador.
-    /// Acepta el ID numérico o el correo electrónico junto con la
-    /// contraseña. Valida el rol seleccionado en la pantalla anterior.
-    /// </summary>
+                 
+                                                      
+                                                                  
+                                                                       
+                  
     public class FrmLoginDocente : BentoForm
     {
         public int IdDocente { get; private set; }
@@ -38,8 +38,8 @@ namespace SeguimientoEducativo.Presentacion
             var header = CrearEncabezado();
             var contenido = CrearContenido();
 
-            Controls.Add(contenido); // Fill
-            Controls.Add(header);    // Top
+            Controls.Add(contenido);        
+            Controls.Add(header);          
         }
 
         protected override void OnShown(EventArgs e)
@@ -48,9 +48,9 @@ namespace SeguimientoEducativo.Presentacion
             _txtUsuario.Focus();
         }
 
-        // ══════════════════════════════════════════════════════════════
-        //  Interfaz
-        // ══════════════════════════════════════════════════════════════
+                                                                         
+                    
+                                                                         
         Panel CrearEncabezado()
         {
             var p = new BufferedPanel
@@ -157,8 +157,8 @@ namespace SeguimientoEducativo.Presentacion
             };
             pie.Controls.Add(nota);
 
-            cuerpo.Controls.Add(campos); // Fill
-            cuerpo.Controls.Add(pie);    // Bottom
+            cuerpo.Controls.Add(campos);        
+            cuerpo.Controls.Add(pie);             
 
             AcceptButton = _btnIngresar;
             return contenedor;
@@ -188,9 +188,9 @@ namespace SeguimientoEducativo.Presentacion
             };
         }
 
-        // ══════════════════════════════════════════════════════════════
-        //  Datos y validación
-        // ══════════════════════════════════════════════════════════════
+                                                                         
+                              
+                                                                         
         void Ingresar()
         {
             string usuario = (_txtUsuario.Text ?? "").Trim();

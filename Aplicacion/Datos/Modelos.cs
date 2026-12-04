@@ -2,7 +2,7 @@ using System;
 
 namespace SeguimientoEducativo.Datos
 {
-    /// <summary>Datos básicos de un estudiante para los módulos.</summary>
+                                                                           
     public sealed class EstudianteResumen
     {
         public int Id { get; set; }
@@ -16,7 +16,7 @@ namespace SeguimientoEducativo.Datos
             (Nombre + " " + Apellido).Trim();
     }
 
-    /// <summary>Curso con los conteos que necesita la pantalla Cursos.</summary>
+                                                                                 
     public sealed class CursoResumen
     {
         public int Id { get; set; }
@@ -27,7 +27,7 @@ namespace SeguimientoEducativo.Datos
         public int Evaluaciones { get; set; }
     }
 
-    /// <summary>Actividad de un curso.</summary>
+                                                 
     public sealed class ActividadItem
     {
         public int Id { get; set; }
@@ -37,7 +37,7 @@ namespace SeguimientoEducativo.Datos
         public DateTime Fecha { get; set; }
     }
 
-    /// <summary>Observación con el nombre del educador que la registró.</summary>
+                                                                                  
     public sealed class ObservacionItem
     {
         public int Id { get; set; }

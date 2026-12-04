@@ -14,7 +14,11 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SeguimientoEducativo")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
+<<<<<<< HEAD
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+aeb0f4d87021b480fa1466fc10cce4c32e031ccf")]
+=======
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2a4e6db6e26635cd3fd5069892052512b9d473b8")]
+>>>>>>> 88e360e (version final semana 18)
 [assembly: System.Reflection.AssemblyProductAttribute("SeguimientoEducativo")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SeguimientoEducativo")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

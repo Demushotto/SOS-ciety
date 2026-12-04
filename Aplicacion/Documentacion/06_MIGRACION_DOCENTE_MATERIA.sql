@@ -1,4 +1,4 @@
--- Ejecutar una sola vez. Vincula cada materia con un docente de usuario.
+                                                                         
 ALTER TABLE curso
     ADD COLUMN id_docente INT NULL AFTER descripcion,
     ADD INDEX idx_curso_docente (id_docente),

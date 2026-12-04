@@ -4,7 +4,7 @@ using System.Windows.Forms;
 
 namespace SeguimientoEducativo.Presentacion
 {
-    /// <summary>Geometría compartida para todos los elementos redondeados.</summary>
+                                                                                     
     public static class RoundedGeometry
     {
         public static GraphicsPath GetPath(RectangleF bounds, float radius)

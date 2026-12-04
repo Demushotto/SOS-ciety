@@ -6,11 +6,11 @@ using MySqlConnector;
 
 namespace SeguimientoEducativo.Presentacion
 {
-    /// <summary>
-    /// Lista de docentes con su ID, correo y materia asignada.
-    /// Solo accesible para administradores. Permite añadir docentes
-    /// y asignarles una materia.
-    /// </summary>
+                 
+                                                               
+                                                                    
+                                 
+                  
     public class FrmDocentes : BentoForm
     {
         readonly string _nombreDocente;
@@ -73,12 +73,11 @@ namespace SeguimientoEducativo.Presentacion
         Panel CrearMarca()
         {
             var p = new BufferedPanel { Dock = DockStyle.Fill, BackColor = Styles.Navy };
-            p.Controls.Add(Styles.Etiqueta("\uE7BE", Styles.Iconos, 22F,
-                Styles.Amarillo, 20, 24));
+            p.Controls.Add(BrandingAssets.CrearInsignia(12, 17, 52));
             p.Controls.Add(Styles.EtiquetaFuerte("SOS-ciety", 14F,
-                Color.White, 62, 20));
+                Color.White, 76, 20));
             p.Controls.Add(Styles.Etiqueta("Seguimiento Educativo",
-                "Segoe UI", 8.5F, Styles.TextoSuave, 64, 48));
+                "Segoe UI", 8.5F, Styles.TextoSuave, 78, 48));
             return p;
         }
 
@@ -176,9 +175,9 @@ namespace SeguimientoEducativo.Presentacion
             var pie = CrearPie();
             var asignacion = CrearPanelAsignacion();
 
-            cuerpo.Controls.Add(_grid);        // Fill
-            cuerpo.Controls.Add(asignacion);   // Bottom
-            cuerpo.Controls.Add(pie);          // Bottom
+            cuerpo.Controls.Add(_grid);               
+            cuerpo.Controls.Add(asignacion);            
+            cuerpo.Controls.Add(pie);                   
             return contenedor;
         }
 
@@ -362,9 +361,9 @@ namespace SeguimientoEducativo.Presentacion
             return barra;
         }
 
-        // ══════════════════════════════════════════════════════════════
-        //  Datos
-        // ══════════════════════════════════════════════════════════════
+                                                                         
+                 
+                                                                         
         void CargarDocentes()
         {
             _grid.Rows.Clear();

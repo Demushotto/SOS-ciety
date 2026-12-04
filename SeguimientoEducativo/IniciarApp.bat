@@ -1,9 +1,9 @@
 @echo off
 chcp 65001 >nul
 title Seguimiento Educativo
-REM === Iniciador de Seguimiento Educativo ===
-REM Cada clic reconstruye y ejecuta la aplicacion
-REM (login del docente -> menu docente -> estudiantes).
+                                              
+                                                 
+                                                       
 
 cd /d "%~dp0"
 

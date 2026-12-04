@@ -6,11 +6,11 @@ using MySqlConnector;
 
 namespace SeguimientoEducativo.Presentacion
 {
-    /// <summary>
-    /// Ventana independiente con el listado completo de estudiantes.
-    /// Desde aquí se puede pasar lista o abrir la información de un
-    /// estudiante con doble clic (o con el botón "Ver información").
-    /// </summary>
+                 
+                                                                     
+                                                                    
+                                                                     
+                  
     public class FrmListaEstudiantes : BentoForm
     {
         readonly string _nombreDocente;
@@ -57,17 +57,17 @@ namespace SeguimientoEducativo.Presentacion
             root.Controls.Add(CrearEncabezado(), 1, 0);
             root.Controls.Add(CrearContenido(), 1, 1);
 
-            Controls.Add(root);       // Fill
-            Controls.Add(CrearBarraEstado()); // Bottom
-            Controls.Add(menu);       // Top
+            Controls.Add(root);              
+            Controls.Add(CrearBarraEstado());          
+            Controls.Add(menu);             
             MainMenuStrip = menu;
 
             CargarEstudiantes();
         }
 
-        // ══════════════════════════════════════════════════════════════
-        //  Menú superior
-        // ══════════════════════════════════════════════════════════════
+                                                                         
+                         
+                                                                         
         MenuStrip CrearMenu()
         {
             return SettingsMenu.Create(
@@ -75,18 +75,17 @@ namespace SeguimientoEducativo.Presentacion
                 refreshAction: CargarEstudiantes, refreshText: "Actualizar lista");
         }
 
-        // ══════════════════════════════════════════════════════════════
-        //  Marca / barra lateral
-        // ══════════════════════════════════════════════════════════════
+                                                                         
+                                 
+                                                                         
         Panel CrearMarca()
         {
             var p = new BufferedPanel { Dock = DockStyle.Fill, BackColor = Styles.Navy };
-            p.Controls.Add(Styles.Etiqueta("\uE7BE", Styles.Iconos, 22F,
-                Styles.Amarillo, 20, 24));
+            p.Controls.Add(BrandingAssets.CrearInsignia(12, 17, 52));
             p.Controls.Add(Styles.EtiquetaFuerte("SOS-ciety", 14F,
-                Color.White, 62, 20));
+                Color.White, 76, 20));
             p.Controls.Add(Styles.Etiqueta("Seguimiento Educativo",
-                "Segoe UI", 8.5F, Styles.TextoSuave, 64, 48));
+                "Segoe UI", 8.5F, Styles.TextoSuave, 78, 48));
             return p;
         }
 
@@ -101,7 +100,7 @@ namespace SeguimientoEducativo.Presentacion
             var btnAsistencia = BotonNav("\uE9D5", "Asistencia", false);
             btnAsistencia.Click += (s, e) => AbrirAsistencia();
 
-            // Solo el administrador ve Docentes y Materias.
+                                                            
             RoundedButton btnMaterias = null;
             RoundedButton btnDocentes = null;
             if (_esAdmin)
@@ -148,9 +147,9 @@ namespace SeguimientoEducativo.Presentacion
             return b;
         }
 
-        // ══════════════════════════════════════════════════════════════
-        //  Encabezado
-        // ══════════════════════════════════════════════════════════════
+                                                                         
+                      
+                                                                         
         Panel CrearEncabezado()
         {
             var p = new BufferedPanel { Dock = DockStyle.Fill, BackColor = Color.White };
@@ -178,9 +177,9 @@ namespace SeguimientoEducativo.Presentacion
             return p;
         }
 
-        // ══════════════════════════════════════════════════════════════
-        //  Contenido: búsqueda, tabla y acciones
-        // ══════════════════════════════════════════════════════════════
+                                                                         
+                                                 
+                                                                         
         Panel CrearContenido()
         {
             var contenedor = new BufferedPanel
@@ -206,9 +205,9 @@ namespace SeguimientoEducativo.Presentacion
             var pie = CrearPie();
             var barra = CrearBarraBusqueda();
 
-            cuerpo.Controls.Add(_grid);   // Fill
-            cuerpo.Controls.Add(pie);     // Bottom
-            cuerpo.Controls.Add(barra);   // Top
+            cuerpo.Controls.Add(_grid);          
+            cuerpo.Controls.Add(pie);              
+            cuerpo.Controls.Add(barra);         
             return contenedor;
         }
 
@@ -414,9 +413,9 @@ namespace SeguimientoEducativo.Presentacion
             return barra;
         }
 
-        // ══════════════════════════════════════════════════════════════
-        //  Datos
-        // ══════════════════════════════════════════════════════════════
+                                                                         
+                 
+                                                                         
         void CargarEstudiantes()
         {
             _grid.Rows.Clear();
@@ -491,9 +490,9 @@ namespace SeguimientoEducativo.Presentacion
             return v == null ? "" : v.ToString();
         }
 
-        // ══════════════════════════════════════════════════════════════
-        //  Navegación
-        // ══════════════════════════════════════════════════════════════
+                                                                         
+                      
+                                                                         
         void AbrirEstudiante(DataGridViewRow row)
         {
             if (row == null)

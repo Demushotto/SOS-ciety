@@ -4,7 +4,7 @@ using System.Windows.Forms;
 
 namespace SeguimientoEducativo.Presentacion
 {
-    /// <summary>Utilidades y colores compartidos por las ventanas.</summary>
+                                                                             
     internal static class Styles
     {
         public static readonly Color Navy = Hex("#0F2A52");
@@ -39,7 +39,7 @@ namespace SeguimientoEducativo.Presentacion
             catch (Exception) { return new Font("Segoe UI", tamano, estilo); }
         }
 
-        /// <summary>Etiqueta transparente con posición absoluta.</summary>
+                                                                           
         public static Label Etiqueta(string texto, string fuente, float tamano,
                                      Color color, int x, int y)
         {
@@ -54,7 +54,7 @@ namespace SeguimientoEducativo.Presentacion
             };
         }
 
-        /// <summary>Etiqueta transparente con posición absoluta y negrita.</summary>
+                                                                                     
         public static Label EtiquetaFuerte(string texto, float tamano,
                                            Color color, int x, int y)
         {
@@ -69,7 +69,7 @@ namespace SeguimientoEducativo.Presentacion
             };
         }
 
-        /// <summary>Botón plano de acción principal.</summary>
+                                                               
         public static Button Boton(string texto, Color fondo, Color letra)
         {
             var b = new Button
@@ -87,7 +87,7 @@ namespace SeguimientoEducativo.Presentacion
             return b;
         }
 
-        /// <summary>Botón plano con borde (acción secundaria).</summary>
+                                                                         
         public static Button BotonContorno(string texto, Color borde, Color letra)
         {
             var b = new Button

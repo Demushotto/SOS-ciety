@@ -4,7 +4,7 @@ using System.Windows.Forms;
 
 namespace SeguimientoEducativo.Presentacion
 {
-    /// <summary>Utilidades y colores compartidos por las ventanas.</summary>
+                                                                             
     internal static class Styles
     {
         public static readonly Color Navy = Hex("#0F2A52");
@@ -54,7 +54,7 @@ namespace SeguimientoEducativo.Presentacion
             return FontWeight.Regular;
         }
 
-        /// <summary>Etiqueta transparente con posición absoluta.</summary>
+                                                                           
         public static Label Etiqueta(string texto, string fuente, float tamano,
                                      Color color, int x, int y)
         {
@@ -69,7 +69,7 @@ namespace SeguimientoEducativo.Presentacion
             };
         }
 
-        /// <summary>Etiqueta transparente con posición absoluta y negrita.</summary>
+                                                                                     
         public static Label EtiquetaFuerte(string texto, float tamano,
                                            Color color, int x, int y)
         {
@@ -84,7 +84,11 @@ namespace SeguimientoEducativo.Presentacion
             };
         }
 
+<<<<<<< HEAD:Aplicacion/Presentacion/Styles.cs
         /// <summary>Botón plano de acción principal.</summary>
+=======
+                                                                                      
+>>>>>>> 88e360e (version final semana 18):Presentacion/Styles.cs
         public static Button Boton(string texto, Color fondo, Color letra)
         {
             var b = new RoundedButton
@@ -102,7 +106,11 @@ namespace SeguimientoEducativo.Presentacion
             return b;
         }
 
+<<<<<<< HEAD:Aplicacion/Presentacion/Styles.cs
         /// <summary>Botón plano con borde (acción secundaria).</summary>
+=======
+                                                                             
+>>>>>>> 88e360e (version final semana 18):Presentacion/Styles.cs
         public static Button BotonContorno(string texto, Color borde, Color letra)
         {
             var b = new RoundedButton

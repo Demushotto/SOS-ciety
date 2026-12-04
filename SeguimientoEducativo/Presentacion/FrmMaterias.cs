@@ -6,11 +6,11 @@ using MySqlConnector;
 
 namespace SeguimientoEducativo.Presentacion
 {
-    /// <summary>
-    /// Lista de materias (cursos) con su ID, fecha y docente asignado.
-    /// Solo accesible para administradores. Permite crear materias,
-    /// asignarles un docente y asignarlas a un alumno.
-    /// </summary>
+                 
+                                                                       
+                                                                    
+                                                       
+                  
     public class FrmMaterias : Form
     {
         readonly string _nombreDocente;
@@ -198,9 +198,9 @@ namespace SeguimientoEducativo.Presentacion
             var pie = CrearPie();
             var asignacion = CrearPanelAsignacion();
 
-            cuerpo.Controls.Add(_grid);        // Fill
-            cuerpo.Controls.Add(asignacion);   // Bottom
-            cuerpo.Controls.Add(pie);          // Bottom
+            cuerpo.Controls.Add(_grid);               
+            cuerpo.Controls.Add(asignacion);            
+            cuerpo.Controls.Add(pie);                   
             return contenedor;
         }
 
@@ -325,7 +325,7 @@ namespace SeguimientoEducativo.Presentacion
             };
             filas.Controls.Add(_lblSeleccion, 0, 0);
 
-            // Fila: asignar docente
+                                    
             var filaDocente = new FlowLayoutPanel
             {
                 Dock = DockStyle.Fill,
@@ -360,7 +360,7 @@ namespace SeguimientoEducativo.Presentacion
             filaDocente.Controls.Add(_btnAsignarDocente);
             filas.Controls.Add(filaDocente, 0, 1);
 
-            // Fila: asignar alumno
+                                   
             var filaAlumno = new FlowLayoutPanel
             {
                 Dock = DockStyle.Fill,
@@ -453,9 +453,9 @@ namespace SeguimientoEducativo.Presentacion
             return barra;
         }
 
-        // ══════════════════════════════════════════════════════════════
-        //  Datos
-        // ══════════════════════════════════════════════════════════════
+                                                                         
+                 
+                                                                         
         void CargarMaterias()
         {
             _grid.Rows.Clear();

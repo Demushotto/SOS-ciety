@@ -4,7 +4,7 @@ using System.Windows.Forms;
 
 namespace SeguimientoEducativo.Presentacion
 {
-    /// <summary>Menú compacto de ajustes con las acciones de cada pantalla.</summary>
+                                                                                      
     internal static class SettingsMenu
     {
         public static ContextMenuStrip CreateContextMenu(Action closeAction, string closeText)
@@ -57,7 +57,8 @@ namespace SeguimientoEducativo.Presentacion
             {
                 BackColor = Theme.Card,
                 GripStyle = ToolStripGripStyle.Hidden,
-                Padding = new Padding(6, 2, 6, 2)
+                Padding = new Padding(6, 2, 6, 2),
+                ImageScalingSize = new Size(20, 20)
             };
             var gear = new ToolStripMenuItem("\uE713")
             {
@@ -68,6 +69,33 @@ namespace SeguimientoEducativo.Presentacion
                 Padding = new Padding(8, 3, 8, 3),
                 Margin = new Padding(0)
             };
+<<<<<<< HEAD:Aplicacion/Presentacion/SettingsMenu.cs
+=======
+            var avisos = new ToolStripMenuItem(string.Empty)
+            {
+                Tag = "notifications-icon",
+                AccessibleName = "Notificaciones",
+                AccessibleDescription = "Abrir alertas y novedades",
+                Alignment = ToolStripItemAlignment.Right,
+                Image = BrandingAssets.Campana,
+                DisplayStyle = ToolStripItemDisplayStyle.Image,
+                ImageScaling = ToolStripItemImageScaling.SizeToFit,
+                ToolTipText = "Notificaciones: alertas y novedades",
+                Padding = new Padding(8, 3, 8, 3),
+                Margin = new Padding(0)
+            };
+            avisos.Click += (sender, args) =>
+            {
+                if (Sesion.IdDocente <= 0)
+                {
+                    MessageBox.Show("Inicia sesión para consultar las notificaciones.",
+                        "Notificaciones", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+                using var ventana = new FrmNotificaciones(Sesion.IdDocente);
+                ventana.ShowDialog(menu.FindForm());
+            };
+>>>>>>> 88e360e (version final semana 18):Presentacion/SettingsMenu.cs
 
             if (refreshAction != null)
                 gear.DropDownItems.Add(refreshText ?? "Actualizar", null,

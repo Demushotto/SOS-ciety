@@ -6,9 +6,9 @@ using SeguimientoEducativo;
 
 namespace SeguimientoEducativo.Presentacion
 {
-    /// <summary>
-    /// Formulario para registrar un estudiante nuevo en la base de datos.
-    /// </summary>
+                 
+                                                                          
+                  
     public class FrmAgregarEstudiante : Form
     {
         TextBox _txtCodigo, _txtNombre, _txtApellido, _txtContacto, _txtDireccion;
@@ -28,8 +28,8 @@ namespace SeguimientoEducativo.Presentacion
             var header = CrearEncabezado();
             var contenido = CrearContenido();
 
-            Controls.Add(contenido); // Fill
-            Controls.Add(header);    // Top
+            Controls.Add(contenido);        
+            Controls.Add(header);          
         }
 
         Panel CrearEncabezado()
@@ -139,8 +139,8 @@ namespace SeguimientoEducativo.Presentacion
 
             pie.Controls.Add(acciones);
 
-            cuerpo.Controls.Add(campos); // Fill
-            cuerpo.Controls.Add(pie);    // Bottom
+            cuerpo.Controls.Add(campos);        
+            cuerpo.Controls.Add(pie);             
 
             AcceptButton = btnGuardar;
             CancelButton = btnCancelar;

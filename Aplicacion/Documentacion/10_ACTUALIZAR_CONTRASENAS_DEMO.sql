@@ -1,5 +1,5 @@
--- Actualiza contraseñas de las cinco cuentas presentes en la base SOS_star.
--- Cada valor es un hash PBKDF2-SHA256; las claves de acceso están en README.md.
+                                                                            
+                                                                                
 START TRANSACTION;
 
 UPDATE usuario SET contrasena='pbkdf2-sha256$210000$sRHzHLUuvODcBwnSCXR4qA==$MrxdGiq8MPjnZopvWBl28MDKoXG7mLXBdBYBu0RGSZs='

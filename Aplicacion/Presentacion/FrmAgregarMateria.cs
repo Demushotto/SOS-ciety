@@ -6,11 +6,11 @@ using SeguimientoEducativo;
 
 namespace SeguimientoEducativo.Presentacion
 {
-    /// <summary>
-    /// Formulario para crear una materia (tabla curso). La materia
-    /// aparece de inmediato en el panel de Materias y puede asignarse
-    /// a un docente o inscribirse a un alumno.
-    /// </summary>
+                 
+                                                                   
+                                                                      
+                                               
+                  
     public class FrmAgregarMateria : BentoForm
     {
         TextBox _txtNombre, _txtDescripcion;
@@ -31,8 +31,8 @@ namespace SeguimientoEducativo.Presentacion
             var header = CrearEncabezado();
             var contenido = CrearContenido();
 
-            Controls.Add(contenido); // Fill
-            Controls.Add(header);    // Top
+            Controls.Add(contenido);        
+            Controls.Add(header);          
         }
 
         Panel CrearEncabezado()
@@ -140,8 +140,8 @@ namespace SeguimientoEducativo.Presentacion
 
             pie.Controls.Add(acciones);
 
-            cuerpo.Controls.Add(campos); // Fill
-            cuerpo.Controls.Add(pie);    // Bottom
+            cuerpo.Controls.Add(campos);        
+            cuerpo.Controls.Add(pie);             
 
             AcceptButton = btnGuardar;
             CancelButton = btnCancelar;
