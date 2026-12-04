@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SeguimientoEducativo")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+aeb0f4d87021b480fa1466fc10cce4c32e031ccf")]
 [assembly: System.Reflection.AssemblyProductAttribute("SeguimientoEducativo")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SeguimientoEducativo")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

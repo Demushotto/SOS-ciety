@@ -1,11 +1,17 @@
-INSERT INTO estudiante
-(id_estudiante, codigo_estudiante, nombre, apellido, numero_contacto, direccion)
-VALUES
-(1, 'SOS-00001', 'Luis Fernando', 'Quispe Mamani', '76451238', 'Villa Pagador, calle S/N, Cochabamba'),
-(2, 'SOS-00002', 'María Elena', 'Choquehuanca Flores', '71238945', 'Villa Coronilla, pasaje Los Álamos Nº 12'),
-(3, 'SOS-00003', 'José Miguel', 'Condori Huanca', '68541237', 'Alto de la Alianza, calle 4 Nº 230'),
-(4, 'SOS-00004', 'Nayra Alejandra', 'Ticona Vargas', '75412896', 'Villa México, calle Beni Nº 87'),
-(5, 'SOS-00005', 'Juan Carlos', 'Colque Ramos', '72345618', 'Zona Pacata, av. Circunvalación Nº 145'),
+INSERT INTO usuario (id_usuario, uuid_usuario, nombre, apellido, correo, contrasena, rol) VALUES
+(1, '7df21f83-ee9c-11f1-918a-00155dc38bec', 'Lucía Fernanda', 'Paredes Rojas', 'lucia.paredes.demo@estrellasenlacalle.org', 'pbkdf2-sha256$210000$sRHzHLUuvODcBwnSCXR4qA==$MrxdGiq8MPjnZopvWBl28MDKoXG7mLXBdBYBu0RGSZs=', 'docente'),
+(2, '7df2776d-ee9c-11f1-918a-00155dc38bec', 'Diego Marcelo', 'Rojas Alarcón', 'diego.rojas.demo@estrellasenlacalle.org', 'pbkdf2-sha256$210000$FfiaTT7/fYoszvphpObHwQ==$TnrCNqEy5ehZG6ZiIXumPe2K7o6+FYI3jWNCaDcqUFE=', 'docente'),
+(3, '7df27b9a-ee9c-11f1-918a-00155dc38bec', 'Valeria Natalia', 'Flores Quispe', 'valeria.flores.demo@estrellasenlacalle.org', 'pbkdf2-sha256$210000$SfcoPWLIUyXDTV5b5PJsxA==$UK8HRiOzcH1hZ8lZx8TqlSGRMmP5StvL9fbdx+qT714=', 'docente'),
+(4, '7df27d83-ee9c-11f1-918a-00155dc38bec', 'Oscar', 'Bustamante Zurita', 'oscar.bustamante@estrellasenlacalle.org', 'pbkdf2-sha256$210000$4FyiwWU1YCYpg6OzSCAwEw==$lrg0uGpUL91NxQK3xHlmZVlQj/FhhOIYWN0uX0KaIos=', 'admin'),
+(5, '7df284c7-ee9c-11f1-918a-00155dc38bec', 'jenny', 'borda', 'jennyborda@gmail.com', 'pbkdf2-sha256$210000$c+GhOOjSYtFZnSshPVnNCA==$XXNsACtNxr1IEy5wiMD7LKtlqtXprp6iGSC3jcxc4rY=', 'docente'),
+(6, 'd03ae6d3-3e9f-4da5-b519-39fbfe2e7d75', 'Isaias', 'Adrian', 'Isaias@gmail.com', 'pbkdf2-sha256$210000$SxTAPuR4mSmCbexkdJBvCA==$jyjlDv/d39jQPOOcEfBgrFG6waGWUn7kI19ZSNS1KtQ=', 'docente');
+
+INSERT INTO estudiante (id_estudiante, codigo_estudiante, nombre, apellido, numero_contacto, direccion) VALUES
+(1, 'SOS-00001', 'Luis Fernando', 'Quispe Mamani', '70010001', 'Zona Central'),
+(2, 'SOS-00002', 'María Elena', 'Choquehuanca Flores', '70010002', 'Villa Esperanza'),
+(3, 'SOS-00003', 'José Miguel', 'Condori Huanca', '70010003', 'Barrio Norte'),
+(4, 'SOS-00004', 'Nayra Alejandra', 'Ticona Vargas', '70010004', 'Villa Fátima'),
+(5, 'SOS-00005', 'Juan Carlos', 'Colque Ramos', '70010005', 'Plan 3000'),
 (6, 'SOS-00006', 'Ruth Noemí', 'Challapa Cruz', '69874125', 'Cerro San Pedro, calle S/N'),
 (7, 'SOS-00007', 'Kevin Alexander', 'Aruquipa López', '74125698', 'Villa Sebastián Pagador, calle 8 Nº 56'),
 (8, 'SOS-00008', 'Deysi Maribel', 'Huanca Quispe', '76543219', 'Zona Temporal, calle Los Pinos Nº 21'),
@@ -24,136 +30,6 @@ VALUES
 (21, 'SOS-00021', 'José Luis', 'Puma Huayta', '71567823', 'Zona San Antonio, calle 2 Nº 8'),
 (22, 'SOS-00022', 'Griselda Roxana', 'Sejas Arce', '74985231', 'Arocagua, calle S/N');
 
-INSERT INTO curso (id_curso, nombre, fecha, descripcion) VALUES
-(1, 'Apoyo escolar y nivelación primaria', '2026-02-09',
-'Refuerzo en lectura, escritura y matemáticas para niños y niñas con retraso escolar o que abandonaron temporalmente la escuela.'),
-(2, 'Taller de panadería y repostería', '2026-03-02',
-'Capacitación técnica en panadería y repostería artesanal orientada a la generación de ingresos para adolescentes y madres jóvenes.'),
-(3, 'Taller de carpintería básica', '2026-03-05',
-'Formación en carpintería y elaboración de muebles sencillos, con énfasis en seguridad laboral y trabajo en equipo.'),
-(4, 'Taller de arte, pintura y muralismo', '2026-03-10',
-'Espacio de expresión artística y muralismo comunitario para fortalecer la autoestima y la identidad de los participantes.'),
-(5, 'Taller de música: charango y guitarra', '2026-04-06',
-'Iniciación musical en charango y guitarra, instrumentos tradicionales bolivianos, como herramienta de contención y disciplina.'),
-(6, 'Alfabetización digital y computación básica', '2026-04-13',
-'Uso básico de computadora, internet, correo electrónico y herramientas digitales para el estudio y el trabajo.'),
-(7, 'Taller de tejido y manualidades', '2026-05-04',
-'Producción de tejidos y artesanías con técnicas andinas, fomentando la creatividad y el rescate cultural.'),
-(8, 'Fútbol y deporte recreativo', '2026-05-11',
-'Actividades deportivas y recreativas que promueven la salud, la disciplina y la integración entre los estudiantes.'),
-(9, 'Taller de emprendimiento y habilidades para la vida', '2026-08-03',
-'Formación en planificación de pequeños emprendimientos, manejo de dinero, comunicación y resolución de conflictos.');
-
-INSERT INTO usuario
-(id_usuario, nombre, apellido, correo, contrasena)
-VALUES
-(1, 'Oscar', 'Bustamante Zurita', 'oscar.bustamante@estrellasenlacalle.org', '12345678'),
-(2, 'Silvana Rocío', 'Méndez Ferrufino', 'silvana.mendez@estrellasenlacalle.org', '23456789'),
-(3, 'Carla Patricia', 'Arce Villarroel', 'carla.arce@estrellasenlacalle.org', '34567890'),
-(4, 'Juan Carlos', 'Ledezma Fuentes', 'juan.ledezma@estrellasenlacalle.org', '45678901'),
-(5, 'María Antonieta', 'Soliz Cabrera', 'antonieta.soliz@estrellasenlacalle.org', '56789012'),
-(6, 'Grover Antonio', 'Mamani Quispe', 'grover.mamani@estrellasenlacalle.org', '67890123'),
-(7, 'Adelaida', 'Nina Choque', 'adelaida.nina@estrellasenlacalle.org', '78901234'),
-(8, 'Fabiola Andrea', 'Rojas Zambrana', 'fabiola.rojas@estrellasenlacalle.org', '89012345');
-
-INSERT INTO inscripciones (fecha_inscripcion, id_estudiante, id_curso) VALUES
-('2026-02-04', 1, 1),
-('2026-02-05', 5, 1),
-('2026-02-06', 14, 1),
-('2026-02-25', 2, 2),
-('2026-02-26', 4, 2),
-('2026-02-27', 13, 2),
-('2026-03-02', 7, 3),
-('2026-03-03', 15, 3),
-('2026-03-04', 17, 3),
-('2026-03-05', 4, 4),
-('2026-03-06', 12, 4),
-('2026-03-09', 16, 4),
-('2026-03-30', 1, 5),
-('2026-04-01', 10, 5),
-('2026-04-02', 18, 5),
-('2026-04-07', 3, 6),
-('2026-04-08', 8, 6),
-('2026-04-09', 19, 6),
-('2026-04-28', 2, 7),
-('2026-04-29', 6, 7),
-('2026-05-05', 5, 8),
-('2026-05-06', 9, 8),
-('2026-07-28', 8, 9),
-('2026-07-29', 12, 9),
-('2026-07-30', 22, 9);
-
-INSERT INTO actividad
-(id_actividad, nombre, descripcion, fecha, id_curso)
-VALUES
-(1, 'Planificación de emprendimientos', 'Actividad de planificación de pequeños emprendimientos.', '2026-10-03', 9),
-(2, 'Organización de un negocio', 'Actividad sobre organización y administración de un negocio.', '2026-10-10', 9),
-(3, 'Presentación de productos', 'Presentación de ideas y productos de emprendimiento.', '2026-10-17', 9),
-(4, 'Cálculo de costos', 'Ejercicio práctico para calcular costos y precios.', '2026-10-24', 9),
-(5, 'Trabajo en equipo', 'Actividad grupal para fortalecer la colaboración.', '2026-10-31', 9),
-(6, 'Exposición de proyectos', 'Presentación de proyectos de emprendimiento.', '2026-11-07', 9),
-(7, 'Comprensión lectora', 'Ejercicios de lectura y comprensión de textos.', '2026-10-05', 1),
-(8, 'Escritura y redacción', 'Prácticas de escritura y formación de oraciones.', '2026-10-12', 1),
-(9, 'Matemáticas básicas', 'Ejercicios de operaciones matemáticas.', '2026-10-19', 1),
-(10, 'Resolución de problemas', 'Resolución de problemas matemáticos y escolares.', '2026-10-26', 1),
-(11, 'Entrenamiento deportivo', 'Ejercicios físicos y coordinación en equipo.', '2026-10-10', 8),
-(12, 'Partido recreativo', 'Actividad deportiva de integración.', '2026-10-17', 8);
-
-INSERT INTO asistencia (fecha, estado, id_estudiante, id_curso) VALUES
-('2026-10-03', 'asistio', 8, 9),
-('2026-10-03', 'asistio', 12, 9),
-('2026-10-03', 'no asistio', 22, 9),
-('2026-10-10', 'asistio', 8, 9),
-('2026-10-10', 'asistio', 22, 9),
-('2026-10-10', 'no asistio', 12, 9),
-('2026-10-17', 'asistio', 8, 9),
-('2026-10-17', 'asistio', 12, 9),
-('2026-10-17', 'asistio', 22, 9),
-('2026-10-24', 'asistio', 8, 9),
-('2026-10-24', 'no asistio', 12, 9),
-('2026-10-31', 'asistio', 12, 9),
-('2026-10-31', 'asistio', 22, 9),
-('2026-11-07', 'asistio', 8, 9),
-('2026-11-07', 'asistio', 12, 9),
-('2026-10-05', 'asistio', 1, 1),
-('2026-10-05', 'asistio', 5, 1),
-('2026-10-05', 'no asistio', 14, 1),
-('2026-10-12', 'asistio', 1, 1),
-('2026-10-12', 'no asistio', 5, 1),
-('2026-10-19', 'asistio', 14, 1),
-('2026-10-26', 'asistio', 1, 1),
-('2026-10-10', 'asistio', 5, 8),
-('2026-10-10', 'asistio', 9, 8),
-('2026-10-17', 'no asistio', 5, 8);
-
-UPDATE asistencia AS a
-INNER JOIN actividad AS ac
-    ON ac.id_curso = a.id_curso
-    AND ac.fecha = a.fecha
-SET a.id_actividad = ac.id_actividad
-WHERE a.id_asistencia > 0;
-
-
-INSERT INTO observacion
-(fecha, comentario, id_estudiante, id_usuario)
-VALUES
-('2026-03-13', 'Se integra con entusiasmo al taller de panadería y muestra buena disposición para el trabajo en grupo.', 2, 2),
-('2026-03-20', 'Presentó dificultades para asistir con regularidad por responsabilidades laborales familiares; se coordinó con la trabajadora social.', 7, 3),
-('2026-04-08', 'Avanzó notablemente en lectura y escritura; se recomienda continuar con el refuerzo de matemáticas.', 1, 4),
-('2026-04-15', 'Participa activamente en el taller de arte y expresa sus emociones con mayor confianza.', 4, 2),
-('2026-04-22', 'La familia requiere apoyo con documentación de identidad para completar su inscripción escolar.', 14, 3),
-('2026-05-06', 'Muestra interés por la música y practica el charango fuera del horario del taller.', 10, 4),
-('2026-05-20', 'Se observa mejora en su autoestima y en la relación con sus compañeros durante las actividades deportivas.', 9, 2),
-('2026-06-03', 'Cumple con las normas de higiene y seguridad del taller de carpintería; buen desempeño manual.', 15, 6),
-('2026-06-17', 'Se conversó con la madre sobre la importancia de la asistencia continua al apoyo escolar.', 5, 3),
-('2026-07-08', 'Finalizó el módulo básico de computación y ya utiliza el correo electrónico para tareas escolares.', 3, 4),
-('2026-08-12', 'Inició el taller de emprendimiento con una idea de venta de repostería; requiere acompañamiento en costos.', 8, 4),
-('2026-09-09', 'Participó en la feria de emprendimientos de la Fundación y presentó su producto con seguridad.', 12, 1),
-('2026-09-23', 'Se encuentra en seguimiento psicológico por duelo familiar; asiste con regularidad y muestra apertura al diálogo.', 22, 2),
-('2026-10-14', 'Colabora con el orden y la limpieza del espacio del taller; se destaca su compañerismo.', 19, 7),
-('2026-11-04', 'Cerró el año con asistencia constante y mejoras en sus calificaciones escolares; se sugiere continuar en 2027.', 1, 1);
-
-
 INSERT INTO habilidad (id_habilidad, nombre, descripcion) VALUES
 (1, 'Comunicación', 'Capacidad para expresar ideas y comunicarse con otras personas.'),
 (2, 'Trabajo en equipo', 'Capacidad para colaborar y trabajar con otras personas.'),
@@ -164,193 +40,198 @@ INSERT INTO habilidad (id_habilidad, nombre, descripcion) VALUES
 (7, 'Coordinación motriz', 'Capacidad para realizar movimientos y actividades físicas.'),
 (8, 'Emprendimiento', 'Capacidad para planificar y desarrollar ideas de negocio.');
 
+INSERT INTO curso (id_curso, nombre, fecha, descripcion, id_docente) VALUES
+(1, 'Apoyo en humanidades', NULL, 'Lectura, escritura, comunicación y acompañamiento académico.', 1),
+(2, 'Producción agrícola', NULL, 'Huertos, cultivo sostenible y producción de alimentos.', 2),
+(3, 'Prevención y salud', NULL, 'Autocuidado, prevención y hábitos saludables.', 3),
+(4, 'Apoyo escolar y nivelación primaria', NULL, 'Refuerzo en lectura, escritura y matemáticas.', 1),
+(5, 'Taller de panadería y repostería', NULL, 'Preparación de alimentos, pastelería e higiene.', 2),
+(6, 'Taller de carpintería básica', NULL, 'Herramientas, seguridad y proyectos manuales.', 1),
+(7, 'Taller de arte, pintura y muralismo', NULL, 'Expresión artística y trabajo colaborativo.', 1),
+(8, 'Taller de música: charango y guitarra', NULL, 'Ritmo, práctica instrumental y ensamble.', 2),
+(9, 'Alfabetización digital y computación básica', NULL, 'Uso seguro de herramientas digitales.', 5),
+(10, 'Taller de tejido y manualidades', NULL, 'Técnicas textiles y creatividad.', 2),
+(11, 'Fútbol y deporte recreativo', NULL, 'Actividad física, convivencia y juego limpio.', 3),
+(12, 'Taller de emprendimiento y habilidades para la vida', NULL, 'Planificación, costos y habilidades de emprendimiento.', 3);
 
-INSERT INTO estudiante_habilidad
-(id_estudiante, id_habilidad, id_actividad, nivel, fecha_registro, observacion)
-VALUES
-(1, 4, 7, 'intermedio', '2026-10-05', 'Presenta avances en lectura y escritura.'),
-(1, 5, 9, 'basico', '2026-10-19', 'Continúa practicando operaciones matemáticas.'),
-(2, 2, NULL, 'intermedio', '2026-03-13', 'Muestra disposición para trabajar en grupo.'),
-(3, 6, NULL, 'intermedio', '2026-07-08', 'Utiliza herramientas digitales y correo electrónico.'),
-(4, 3, NULL, 'intermedio', '2026-04-15', 'Expresa sus ideas mediante actividades artísticas.'),
-(5, 4, 8, 'basico', '2026-10-12', 'Continúa fortaleciendo la escritura.'),
-(8, 8, 1, 'basico', '2026-08-12', 'Tiene una idea inicial de emprendimiento.'),
-(9, 7, 11, 'intermedio', '2026-10-10', 'Participa en actividades deportivas.'),
-(10, 3, NULL, 'intermedio', '2026-05-06', 'Demuestra interés por la música.'),
-(12, 1, 6, 'intermedio', '2026-11-07', 'Presenta sus ideas con mayor seguridad.'),
-(15, 7, NULL, 'intermedio', '2026-06-03', 'Demuestra habilidad en actividades manuales.'),
-(19, 2, NULL, 'intermedio', '2026-10-14', 'Colabora con sus compañeros.'),
-(22, 8, 3, 'basico', '2026-10-17', 'Participa en actividades de emprendimiento.');
+INSERT INTO actividad (id_actividad, nombre, descripcion, fecha, id_curso) VALUES
+(1, 'Huerto demostrativo', 'Siembra, cuidado de cultivos y observación del crecimiento.', '2026-11-20', 2),
+(2, 'Clase demo: Apoyo en humanidades', 'Actividad de demostración para mostrar el historial del curso.', '2026-11-04', 1),
+(3, 'Clase demo: Producción agrícola', 'Actividad de demostración para mostrar el historial del curso.', '2026-11-04', 2),
+(4, 'Clase demo: Prevención y salud', 'Actividad de demostración para mostrar el historial del curso.', '2026-11-04', 3),
+(5, 'Clase demo: Apoyo escolar y nivelación primaria', 'Actividad de demostración para mostrar el historial del curso.', '2026-11-04', 4),
+(6, 'Clase demo: Taller de panadería y repostería', 'Actividad de demostración para mostrar el historial del curso.', '2026-11-04', 5),
+(7, 'Clase demo: Taller de carpintería básica', 'Actividad de demostración para mostrar el historial del curso.', '2026-11-04', 6),
+(8, 'Clase demo: Taller de arte, pintura y muralismo', 'Actividad de demostración para mostrar el historial del curso.', '2026-11-04', 7),
+(9, 'Clase demo: Taller de música: charango y guitarra', 'Actividad de demostración para mostrar el historial del curso.', '2026-11-04', 8),
+(10, 'Clase demo: Alfabetización digital y computación básica', 'Actividad de demostración para mostrar el historial del curso.', '2026-11-04', 9),
+(11, 'Clase demo: Taller de tejido y manualidades', 'Actividad de demostración para mostrar el historial del curso.', '2026-11-04', 10),
+(12, 'Clase demo: Fútbol y deporte recreativo', 'Actividad de demostración para mostrar el historial del curso.', '2026-11-04', 11),
+(13, 'Clase demo: Taller de emprendimiento y habilidades para la vida', 'Actividad de demostración para mostrar el historial del curso.', '2026-11-04', 12),
+(17, 'Planificación de emprendimientos', 'Actividad de planificación de pequeños emprendimientos.', '2026-10-03', 12),
+(18, 'Organización de un negocio', 'Actividad sobre organización y administración de un negocio.', '2026-10-10', 12),
+(19, 'Presentación de productos', 'Presentación de ideas y productos de emprendimiento.', '2026-10-17', 12),
+(20, 'Cálculo de costos', 'Ejercicio práctico para calcular costos y precios.', '2026-10-24', 12),
+(21, 'Trabajo en equipo', 'Actividad grupal para fortalecer la colaboración.', '2026-10-31', 12),
+(22, 'Exposición de proyectos', 'Presentación de proyectos de emprendimiento.', '2026-11-07', 12),
+(23, 'Comprensión lectora', 'Ejercicios de lectura y comprensión de textos.', '2026-10-05', 4),
+(24, 'Escritura y redacción', 'Prácticas de escritura y formación de oraciones.', '2026-10-12', 4),
+(25, 'Matemáticas básicas', 'Ejercicios de operaciones matemáticas.', '2026-10-19', 4),
+(26, 'Resolución de problemas', 'Resolución de problemas matemáticos y escolares.', '2026-10-26', 4),
+(27, 'Entrenamiento deportivo', 'Ejercicios físicos y coordinación en equipo.', '2026-10-10', 11),
+(28, 'Partido recreativo', 'Actividad deportiva de integración.', '2026-10-17', 11);
 
+INSERT INTO inscripciones (id_inscripcion, fecha_inscripcion, id_estudiante, id_curso) VALUES
+(1, '2026-10-01', 5, 1), (2, '2026-10-01', 4, 1), (3, '2026-10-01', 3, 1), (4, '2026-10-01', 2, 1), (5, '2026-10-01', 1, 1),
+(6, '2026-10-01', 5, 2), (7, '2026-10-01', 4, 2), (8, '2026-10-01', 3, 2), (9, '2026-10-01', 2, 2), (10, '2026-10-01', 1, 2),
+(11, '2026-10-01', 5, 3), (12, '2026-10-01', 4, 3), (13, '2026-10-01', 3, 3), (14, '2026-10-01', 2, 3), (15, '2026-10-01', 1, 3),
+(16, '2026-10-01', 5, 4), (17, '2026-10-01', 4, 4), (18, '2026-10-01', 3, 4), (19, '2026-10-01', 2, 4), (20, '2026-10-01', 1, 4),
+(21, '2026-10-01', 5, 5), (22, '2026-10-01', 4, 5), (23, '2026-10-01', 3, 5), (24, '2026-10-01', 2, 5), (25, '2026-10-01', 1, 5),
+(26, '2026-10-01', 5, 8), (27, '2026-10-01', 4, 8), (28, '2026-10-01', 3, 8), (29, '2026-10-01', 2, 8), (30, '2026-10-01', 1, 8),
+(32, '2026-02-06', 14, 4), (33, '2026-02-27', 13, 5), (34, '2026-03-02', 7, 6), (35, '2026-03-03', 15, 6), (36, '2026-03-04', 17, 6),
+(37, '2026-03-05', 4, 7), (38, '2026-03-06', 12, 7), (39, '2026-03-09', 16, 7), (40, '2026-04-01', 10, 8), (41, '2026-04-02', 18, 8),
+(42, '2026-04-07', 3, 9), (43, '2026-04-08', 8, 9), (44, '2026-04-09', 19, 9), (45, '2026-04-28', 2, 10), (46, '2026-04-29', 6, 10),
+(47, '2026-05-05', 5, 11), (48, '2026-05-06', 9, 11), (49, '2026-07-28', 8, 12), (50, '2026-07-29', 12, 12), (51, '2026-07-30', 22, 12);
 
-INSERT INTO evaluacion
-(id_estudiante, id_curso, id_actividad, id_usuario, fecha,
- tipo_evaluacion, puntaje, puntaje_maximo, observacion)
-VALUES
-(1, 1, 7, 4, '2026-10-05', 'Comprensión lectora', 80, 100,
- 'Buen avance en comprensión de textos.'),
-(1, 1, 9, 4, '2026-10-19', 'Matemáticas', 70, 100,
- 'Necesita continuar practicando operaciones.'),
-(8, 9, 1, 4, '2026-10-03', 'Participación', 85, 100,
- 'Presenta interés en desarrollar su emprendimiento.'),
-(12, 9, 6, 1, '2026-11-07', 'Presentación de proyecto', 90, 100,
- 'Expone sus ideas con seguridad.'),
-(15, 3, NULL, 6, '2026-06-03', 'Trabajo práctico', 88, 100,
- 'Buen desempeño en el trabajo manual.'),
-(3, 6, NULL, 4, '2026-07-08', 'Computación básica', 85, 100,
- 'Maneja correctamente las herramientas digitales.'),
-(9, 8, 11, 2, '2026-10-10', 'Participación deportiva', 90, 100,
- 'Participa activamente en las actividades deportivas.');
+INSERT INTO asistencia (id_asistencia, fecha, estado, id_estudiante, id_curso, id_actividad) VALUES
+(1,'2026-10-28','asistio',5,8,9),(2,'2026-10-28','asistio',5,5,6),(3,'2026-10-28','asistio',5,4,5),(4,'2026-10-28','asistio',5,3,4),(5,'2026-10-28','no asistio',5,2,1),(6,'2026-10-28','asistio',5,1,2),
+(7,'2026-10-28','no asistio',4,8,9),(8,'2026-10-28','asistio',4,5,6),(9,'2026-10-28','asistio',4,4,5),(10,'2026-10-28','no asistio',4,3,4),(11,'2026-10-28','asistio',4,2,1),(12,'2026-10-28','asistio',4,1,2),
+(13,'2026-10-28','asistio',3,8,9),(14,'2026-10-28','asistio',3,5,6),(15,'2026-10-28','no asistio',3,4,5),(16,'2026-10-28','asistio',3,3,4),(17,'2026-10-28','asistio',3,2,1),(18,'2026-10-28','asistio',3,1,2),
+(19,'2026-10-28','asistio',2,8,9),(20,'2026-10-28','no asistio',2,5,6),(21,'2026-10-28','asistio',2,4,5),(22,'2026-10-28','asistio',2,3,4),(23,'2026-10-28','asistio',2,2,1),(24,'2026-10-28','asistio',2,1,2),
+(25,'2026-10-28','asistio',1,8,9),(26,'2026-10-28','asistio',1,5,6),(27,'2026-10-28','asistio',1,4,5),(28,'2026-10-28','asistio',1,3,4),(29,'2026-10-28','asistio',1,2,1),(30,'2026-10-28','no asistio',1,1,2),
+(31,'2026-11-04','asistio',5,8,9),(32,'2026-11-04','asistio',5,5,6),(33,'2026-11-04','asistio',5,4,5),(34,'2026-11-04','asistio',5,3,4),(35,'2026-11-04','asistio',5,2,1),(36,'2026-11-04','no asistio',5,1,2),
+(37,'2026-11-04','asistio',4,8,9),(38,'2026-11-04','asistio',4,5,6),(39,'2026-11-04','asistio',4,4,5),(40,'2026-11-04','asistio',4,3,4),(41,'2026-11-04','no asistio',4,2,1),(42,'2026-11-04','asistio',4,1,2),
+(43,'2026-11-04','no asistio',3,8,9),(44,'2026-11-04','asistio',3,5,6),(45,'2026-11-04','asistio',3,4,5),(46,'2026-11-04','no asistio',3,3,4),(47,'2026-11-04','asistio',3,2,1),(48,'2026-11-04','asistio',3,1,2),
+(49,'2026-11-04','asistio',2,8,9),(50,'2026-11-04','asistio',2,5,6),(51,'2026-11-04','no asistio',2,4,5),(52,'2026-11-04','asistio',2,3,4),(53,'2026-11-04','asistio',2,2,1),(54,'2026-11-04','asistio',2,1,2),
+(55,'2026-11-04','asistio',1,8,9),(56,'2026-11-04','no asistio',1,5,6),(57,'2026-11-04','asistio',1,4,5),(58,'2026-11-04','asistio',1,3,4),(59,'2026-11-04','asistio',1,2,1),(60,'2026-11-04','asistio',1,1,2),
+(61,'2026-11-11','asistio',5,8,9),(62,'2026-11-11','asistio',5,5,6),(63,'2026-11-11','no asistio',5,4,5),(64,'2026-11-11','asistio',5,3,4),(65,'2026-11-11','asistio',5,2,1),(66,'2026-11-11','asistio',5,1,2),
+(67,'2026-11-11','asistio',4,8,9),(68,'2026-11-11','no asistio',4,5,6),(69,'2026-11-11','asistio',4,4,5),(70,'2026-11-11','asistio',4,3,4),(71,'2026-11-11','asistio',4,2,1),(72,'2026-11-11','asistio',4,1,2),
+(73,'2026-11-11','asistio',3,8,9),(74,'2026-11-11','asistio',3,5,6),(75,'2026-11-11','asistio',3,4,5),(76,'2026-11-11','asistio',3,3,4),(77,'2026-11-11','asistio',3,2,1),(78,'2026-11-11','no asistio',3,1,2),
+(79,'2026-11-11','asistio',2,8,9),(80,'2026-11-11','asistio',2,5,6),(81,'2026-11-11','asistio',2,4,5),(82,'2026-11-11','asistio',2,3,4),(83,'2026-11-11','no asistio',2,2,1),(84,'2026-11-11','asistio',2,1,2),
+(85,'2026-11-11','no asistio',1,8,9),(86,'2026-11-11','asistio',1,5,6),(87,'2026-11-11','asistio',1,4,5),(88,'2026-11-11','no asistio',1,3,4),(89,'2026-11-11','asistio',1,2,1),(90,'2026-11-11','asistio',1,1,2),
+(91,'2026-11-18','asistio',5,8,9),(92,'2026-11-18','asistio',5,5,6),(93,'2026-11-18','asistio',5,4,5),(94,'2026-11-18','asistio',5,3,4),(95,'2026-11-18','no asistio',5,2,1),(96,'2026-11-18','asistio',5,1,2),
+(97,'2026-11-18','no asistio',4,8,9),(98,'2026-11-18','asistio',4,5,6),(99,'2026-11-18','asistio',4,4,5),(100,'2026-11-18','no asistio',4,3,4),(101,'2026-11-18','asistio',4,2,1),(102,'2026-11-18','asistio',4,1,2),
+(103,'2026-11-18','asistio',3,8,9),(104,'2026-11-18','asistio',3,5,6),(105,'2026-11-18','no asistio',3,4,5),(106,'2026-11-18','asistio',3,3,4),(107,'2026-11-18','asistio',3,2,1),(108,'2026-11-18','asistio',3,1,2),
+(109,'2026-11-18','asistio',2,8,9),(110,'2026-11-18','no asistio',2,5,6),(111,'2026-11-18','asistio',2,4,5),(112,'2026-11-18','asistio',2,3,4),(113,'2026-11-18','asistio',2,2,1),(114,'2026-11-18','asistio',2,1,2),
+(115,'2026-11-18','asistio',1,8,9),(116,'2026-11-18','asistio',1,5,6),(117,'2026-11-18','asistio',1,4,5),(118,'2026-11-18','asistio',1,3,4),(119,'2026-11-18','asistio',1,2,1),(120,'2026-11-18','no asistio',1,1,2),
+(121,'2026-11-25','asistio',5,8,9),(122,'2026-11-25','no asistio',5,5,6),(123,'2026-11-25','asistio',5,4,5),(124,'2026-11-25','asistio',5,3,4),(125,'2026-11-25','asistio',5,2,1),(126,'2026-11-25','asistio',5,1,2),
+(127,'2026-11-25','asistio',4,8,9),(128,'2026-11-25','asistio',4,5,6),(129,'2026-11-25','asistio',4,4,5),(130,'2026-11-25','asistio',4,3,4),(131,'2026-11-25','asistio',4,2,1),(132,'2026-11-25','no asistio',4,1,2),
+(133,'2026-11-25','asistio',3,8,9),(134,'2026-11-25','asistio',3,5,6),(135,'2026-11-25','asistio',3,4,5),(136,'2026-11-25','asistio',3,3,4),(137,'2026-11-25','no asistio',3,2,1),(138,'2026-11-25','asistio',3,1,2),
+(139,'2026-11-25','no asistio',2,8,9),(140,'2026-11-25','asistio',2,5,6),(141,'2026-11-25','asistio',2,4,5),(142,'2026-11-25','no asistio',2,3,4),(143,'2026-11-25','asistio',2,2,1),(144,'2026-11-25','asistio',2,1,2),
+(145,'2026-11-25','asistio',1,8,9),(146,'2026-11-25','asistio',1,5,6),(147,'2026-11-25','no asistio',1,4,5),(148,'2026-11-25','asistio',1,3,4),(149,'2026-11-25','asistio',1,2,1),(150,'2026-11-25','asistio',1,1,2),
+(256,'2026-11-27','asistio',2,1,NULL),(257,'2026-11-27','asistio',5,1,NULL),(258,'2026-11-27','asistio',3,1,NULL),(259,'2026-11-27','asistio',1,1,NULL),(260,'2026-11-27','no asistio',4,1,NULL),
+(261,'2026-10-03','asistio',8,12,17),(262,'2026-10-03','asistio',12,12,17),(263,'2026-10-03','no asistio',22,12,17),
+(264,'2026-10-10','asistio',8,12,18),(265,'2026-10-10','asistio',22,12,18),(266,'2026-10-10','no asistio',12,12,18),
+(267,'2026-10-17','asistio',8,12,19),(268,'2026-10-17','asistio',12,12,19),(269,'2026-10-17','asistio',22,12,19),
+(270,'2026-10-24','asistio',8,12,20),(271,'2026-10-24','no asistio',12,12,20),
+(272,'2026-10-31','asistio',12,12,21),(273,'2026-10-31','asistio',22,12,21),
+(274,'2026-11-07','asistio',8,12,22),(275,'2026-11-07','asistio',12,12,22),
+(276,'2026-10-05','asistio',1,4,23),(277,'2026-10-05','asistio',5,4,23),(278,'2026-10-05','no asistio',14,4,23),
+(279,'2026-10-12','asistio',1,4,24),(280,'2026-10-12','no asistio',5,4,24),
+(281,'2026-10-19','asistio',14,4,25),(282,'2026-10-26','asistio',1,4,26),
+(283,'2026-10-10','asistio',5,11,27),(284,'2026-10-10','asistio',9,11,27),(285,'2026-10-17','no asistio',5,11,28);
 
+INSERT INTO estudiante_habilidad (id_estudiante_habilidad, id_estudiante, id_habilidad, id_actividad, nivel, fecha_registro, observacion) VALUES
+(1, 1, 4, 23, 'intermedio', '2026-10-05', 'Presenta avances en lectura y escritura.'),
+(2, 1, 5, 25, 'basico', '2026-10-19', 'Continúa practicando operaciones matemáticas.'),
+(3, 2, 2, NULL, 'intermedio', '2026-03-13', 'Muestra disposición para trabajar en grupo.'),
+(4, 3, 6, NULL, 'intermedio', '2026-07-08', 'Utiliza herramientas digitales y correo electrónico.'),
+(5, 4, 3, NULL, 'intermedio', '2026-04-15', 'Expresa sus ideas mediante actividades artísticas.'),
+(6, 5, 4, 24, 'basico', '2026-10-12', 'Continúa fortaleciendo la escritura.'),
+(7, 8, 8, 17, 'basico', '2026-08-12', 'Tiene una idea inicial de emprendimiento.'),
+(8, 9, 7, 27, 'intermedio', '2026-10-10', 'Participa en actividades deportivas.'),
+(9, 10, 3, NULL, 'intermedio', '2026-05-06', 'Demuestra interés por la música.'),
+(10, 12, 1, 22, 'intermedio', '2026-11-07', 'Presenta sus ideas con mayor seguridad.'),
+(11, 15, 7, NULL, 'intermedio', '2026-06-03', 'Demuestra habilidad en actividades manuales.'),
+(12, 19, 2, NULL, 'intermedio', '2026-10-14', 'Colabora con sus compañeros.'),
+(13, 22, 8, 19, 'basico', '2026-10-17', 'Participa en actividades de emprendimiento.');
 
-CREATE OR REPLACE VIEW vw_porcentaje_asistencia AS
-SELECT
-    e.id_estudiante,
-    CONCAT(e.nombre, ' ', e.apellido) AS estudiante,
-    c.id_curso,
-    c.nombre AS curso,
-    COUNT(a.id_asistencia) AS total_clases,
+INSERT INTO evaluacion (id_evaluacion, id_estudiante, id_curso, id_actividad, id_usuario, fecha, tipo_evaluacion, puntaje, puntaje_maximo, observacion) VALUES
+(2, 1, 1, 2, 1, '2026-11-05', 'Seguimiento formativo - demo', 74.00, 100.00, 'Evaluación de demostración para la defensa.'),
+(3, 1, 2, 1, 2, '2026-11-06', 'Seguimiento formativo - demo', 75.00, 100.00, 'Evaluación de demostración para la defensa.'),
+(4, 1, 3, 4, 3, '2026-11-07', 'Seguimiento formativo - demo', 76.00, 100.00, 'Evaluación de demostración para la defensa.'),
+(5, 1, 4, 5, 1, '2026-11-08', 'Seguimiento formativo - demo', 77.00, 100.00, 'Evaluación de demostración para la defensa.'),
+(6, 1, 5, 6, 2, '2026-11-09', 'Seguimiento formativo - demo', 78.00, 100.00, 'Evaluación de demostración para la defensa.'),
+(7, 1, 8, 9, 2, '2026-11-12', 'Seguimiento formativo - demo', 81.00, 100.00, 'Evaluación de demostración para la defensa.'),
+(8, 2, 1, 2, 1, '2026-11-06', 'Seguimiento formativo - demo', 77.00, 100.00, 'Evaluación de demostración para la defensa.'),
+(9, 2, 2, 1, 2, '2026-11-07', 'Seguimiento formativo - demo', 78.00, 100.00, 'Evaluación de demostración para la defensa.'),
+(10, 2, 3, 4, 3, '2026-11-08', 'Seguimiento formativo - demo', 79.00, 100.00, 'Evaluación de demostración para la defensa.'),
+(11, 2, 4, 5, 1, '2026-11-09', 'Seguimiento formativo - demo', 80.00, 100.00, 'Evaluación de demostración para la defensa.'),
+(12, 2, 5, 6, 2, '2026-11-10', 'Seguimiento formativo - demo', 81.00, 100.00, 'Evaluación de demostración para la defensa.'),
+(13, 2, 8, 9, 2, '2026-11-03', 'Seguimiento formativo - demo', 84.00, 100.00, 'Evaluación de demostración para la defensa.'),
+(14, 3, 1, 2, 1, '2026-11-07', 'Seguimiento formativo - demo', 80.00, 100.00, 'Evaluación de demostración para la defensa.'),
+(15, 3, 2, 1, 2, '2026-11-08', 'Seguimiento formativo - demo', 81.00, 100.00, 'Evaluación de demostración para la defensa.'),
+(16, 3, 3, 4, 3, '2026-11-09', 'Seguimiento formativo - demo', 82.00, 100.00, 'Evaluación de demostración para la defensa.'),
+(17, 3, 4, 5, 1, '2026-11-10', 'Seguimiento formativo - demo', 83.00, 100.00, 'Evaluación de demostración para la defensa.'),
+(18, 3, 5, 6, 2, '2026-11-11', 'Seguimiento formativo - demo', 84.00, 100.00, 'Evaluación de demostración para la defensa.'),
+(19, 3, 8, 9, 2, '2026-11-04', 'Seguimiento formativo - demo', 87.00, 100.00, 'Evaluación de demostración para la defensa.'),
+(20, 4, 1, 2, 1, '2026-11-08', 'Seguimiento formativo - demo', 83.00, 100.00, 'Evaluación de demostración para la defensa.'),
+(21, 4, 2, 1, 2, '2026-11-09', 'Seguimiento formativo - demo', 84.00, 100.00, 'Evaluación de demostración para la defensa.'),
+(22, 4, 3, 4, 3, '2026-11-10', 'Seguimiento formativo - demo', 85.00, 100.00, 'Evaluación de demostración para la defensa.'),
+(23, 4, 4, 5, 1, '2026-11-11', 'Seguimiento formativo - demo', 86.00, 100.00, 'Evaluación de demostración para la defensa.'),
+(24, 4, 5, 6, 2, '2026-11-12', 'Seguimiento formativo - demo', 87.00, 100.00, 'Evaluación de demostración para la defensa.'),
+(25, 4, 8, 9, 2, '2026-11-05', 'Seguimiento formativo - demo', 90.00, 100.00, 'Evaluación de demostración para la defensa.'),
+(26, 5, 1, 2, 1, '2026-11-09', 'Seguimiento formativo - demo', 86.00, 100.00, 'Evaluación de demostración para la defensa.'),
+(27, 5, 2, 1, 2, '2026-11-10', 'Seguimiento formativo - demo', 87.00, 100.00, 'Evaluación de demostración para la defensa.'),
+(28, 5, 3, 4, 3, '2026-11-11', 'Seguimiento formativo - demo', 88.00, 100.00, 'Evaluación de demostración para la defensa.'),
+(29, 5, 4, 5, 1, '2026-11-12', 'Seguimiento formativo - demo', 89.00, 100.00, 'Evaluación de demostración para la defensa.'),
+(30, 5, 5, 6, 2, '2026-11-03', 'Seguimiento formativo - demo', 90.00, 100.00, 'Evaluación de demostración para la defensa.'),
+(31, 5, 8, 9, 2, '2026-11-06', 'Seguimiento formativo - demo', 93.00, 100.00, 'Evaluación de demostración para la defensa.'),
+(33, 1, 4, 23, 1, '2026-10-05', 'Comprensión lectora', 80.00, 100.00, 'Buen avance en comprensión de textos.'),
+(34, 1, 4, 25, 1, '2026-10-19', 'Matemáticas', 70.00, 100.00, 'Necesita continuar practicando operaciones.'),
+(35, 8, 12, 17, 3, '2026-10-03', 'Participación', 85.00, 100.00, 'Presenta interés en desarrollar su emprendimiento.'),
+(36, 12, 12, 22, 3, '2026-11-07', 'Presentación de proyecto', 90.00, 100.00, 'Expone sus ideas con seguridad.'),
+(37, 15, 6, NULL, 1, '2026-06-03', 'Trabajo práctico', 88.00, 100.00, 'Buen desempeño en el trabajo manual.'),
+(38, 3, 9, NULL, 3, '2026-07-08', 'Computación básica', 85.00, 100.00, 'Maneja correctamente las herramientas digitales.'),
+(39, 9, 11, 27, 3, '2026-10-10', 'Participación deportiva', 90.00, 100.00, 'Participa activamente en las actividades deportivas.');
 
-    SUM(
-        CASE WHEN a.estado = 'asistio'
-        THEN 1 ELSE 0 END
-    ) AS asistencias,
-
-    SUM(
-        CASE WHEN a.estado = 'no asistio'
-        THEN 1 ELSE 0 END
-    ) AS inasistencias,
-
-    ROUND(
-        SUM(CASE WHEN a.estado = 'asistio'
-            THEN 1 ELSE 0 END) * 100.0 /
-        NULLIF(COUNT(a.id_asistencia), 0),
-        2
-    ) AS porcentaje_asistencia
-
-FROM estudiante e
-INNER JOIN asistencia a
-    ON e.id_estudiante = a.id_estudiante
-INNER JOIN curso c
-    ON a.id_curso = c.id_curso
-
-GROUP BY
-    e.id_estudiante,
-    e.nombre,
-    e.apellido,
-    c.id_curso,
-    c.nombre;
-
-
-CREATE OR REPLACE VIEW vw_inasistencias AS
-SELECT
-    e.id_estudiante,
-    CONCAT(e.nombre, ' ', e.apellido) AS estudiante,
-    c.id_curso,
-    c.nombre AS curso,
-    COUNT(a.id_asistencia) AS cantidad_inasistencias
-
-FROM asistencia a
-INNER JOIN estudiante e
-    ON a.id_estudiante = e.id_estudiante
-INNER JOIN curso c
-    ON a.id_curso = c.id_curso
-
-WHERE a.estado = 'no asistio'
-
-GROUP BY
-    e.id_estudiante,
-    e.nombre,
-    e.apellido,
-    c.id_curso,
-    c.nombre;
-
-CREATE OR REPLACE VIEW vw_alertas_inasistencia AS
-SELECT
-    id_estudiante,
-    estudiante,
-    id_curso,
-    curso,
-    cantidad_inasistencias,
-    'ALERTA: estudiante con 3 o más inasistencias'
-        AS mensaje_alerta
-
-FROM vw_inasistencias
-
-WHERE cantidad_inasistencias >= 3;
-
-
-CREATE OR REPLACE VIEW vw_progreso_educativo AS
-SELECT
-    e.id_estudiante,
-    CONCAT(e.nombre, ' ', e.apellido) AS estudiante,
-    c.id_curso,
-    c.nombre AS curso,
-
-    (
-        SELECT ev.puntaje
-        FROM evaluacion ev
-        WHERE ev.id_estudiante = e.id_estudiante
-          AND ev.id_curso = c.id_curso
-        ORDER BY ev.fecha ASC, ev.id_evaluacion ASC
-        LIMIT 1
-    ) AS puntaje_inicial,
-
-    (
-        SELECT ev.puntaje
-        FROM evaluacion ev
-        WHERE ev.id_estudiante = e.id_estudiante
-          AND ev.id_curso = c.id_curso
-        ORDER BY ev.fecha DESC, ev.id_evaluacion DESC
-        LIMIT 1
-    ) AS puntaje_actual,
-
-    (
-        SELECT ev.fecha
-        FROM evaluacion ev
-        WHERE ev.id_estudiante = e.id_estudiante
-          AND ev.id_curso = c.id_curso
-        ORDER BY ev.fecha ASC, ev.id_evaluacion ASC
-        LIMIT 1
-    ) AS fecha_evaluacion_inicial,
-
-    (
-        SELECT ev.fecha
-        FROM evaluacion ev
-        WHERE ev.id_estudiante = e.id_estudiante
-          AND ev.id_curso = c.id_curso
-        ORDER BY ev.fecha DESC, ev.id_evaluacion DESC
-        LIMIT 1
-    ) AS fecha_evaluacion_actual,
-
-    (
-        SELECT ev.puntaje
-        FROM evaluacion ev
-        WHERE ev.id_estudiante = e.id_estudiante
-          AND ev.id_curso = c.id_curso
-        ORDER BY ev.fecha DESC, ev.id_evaluacion DESC
-        LIMIT 1
-    )
-    -
-    (
-        SELECT ev.puntaje
-        FROM evaluacion ev
-        WHERE ev.id_estudiante = e.id_estudiante
-          AND ev.id_curso = c.id_curso
-        ORDER BY ev.fecha ASC, ev.id_evaluacion ASC
-        LIMIT 1
-    ) AS progreso
-
-FROM estudiante e
-INNER JOIN evaluacion ev_base
-    ON e.id_estudiante = ev_base.id_estudiante
-INNER JOIN curso c
-    ON ev_base.id_curso = c.id_curso
-
-GROUP BY
-    e.id_estudiante,
-    e.nombre,
-    e.apellido,
-    c.id_curso,
-    c.nombre;
-
+INSERT INTO observacion (id_observacion, fecha, comentario, id_estudiante, id_usuario, id_curso) VALUES
+(1, '2026-11-10', 'Observación demo: seguimiento de participación en Apoyo en humanidades.', 1, 1, 1),
+(2, '2026-11-10', 'Observación demo: seguimiento de participación en Producción agrícola.', 1, 2, 2),
+(3, '2026-11-10', 'Observación demo: seguimiento de participación en Prevención y salud.', 1, 3, 3),
+(4, '2026-11-10', 'Observación demo: seguimiento de participación en Apoyo escolar y nivelación primaria.', 1, 1, 4),
+(5, '2026-11-10', 'Observación demo: seguimiento de participación en Taller de panadería y repostería.', 1, 2, 5),
+(6, '2026-11-10', 'Observación demo: seguimiento de participación en Taller de música: charango y guitarra.', 1, 2, 8),
+(7, '2026-11-10', 'Observación demo: seguimiento de participación en Apoyo en humanidades.', 2, 1, 1),
+(8, '2026-11-10', 'Observación demo: seguimiento de participación en Producción agrícola.', 2, 2, 2),
+(9, '2026-11-10', 'Observación demo: seguimiento de participación en Prevención y salud.', 2, 3, 3),
+(10, '2026-11-10', 'Observación demo: seguimiento de participación en Apoyo escolar y nivelación primaria.', 2, 1, 4),
+(11, '2026-11-10', 'Observación demo: seguimiento de participación en Taller de panadería y repostería.', 2, 2, 5),
+(12, '2026-11-10', 'Observación demo: seguimiento de participación en Taller de música: charango y guitarra.', 2, 2, 8),
+(13, '2026-11-10', 'Observación demo: seguimiento de participación en Apoyo en humanidades.', 3, 1, 1),
+(14, '2026-11-10', 'Observación demo: seguimiento de participación en Producción agrícola.', 3, 2, 2),
+(15, '2026-11-10', 'Observación demo: seguimiento de participación en Prevención y salud.', 3, 3, 3),
+(16, '2026-11-10', 'Observación demo: seguimiento de participación en Apoyo escolar y nivelación primaria.', 3, 1, 4),
+(17, '2026-11-10', 'Observación demo: seguimiento de participación en Taller de panadería y repostería.', 3, 2, 5),
+(18, '2026-11-10', 'Observación demo: seguimiento de participación en Taller de música: charango y guitarra.', 3, 2, 8),
+(19, '2026-11-10', 'Observación demo: seguimiento de participación en Apoyo en humanidades.', 4, 1, 1),
+(20, '2026-11-10', 'Observación demo: seguimiento de participación en Producción agrícola.', 4, 2, 2),
+(21, '2026-11-10', 'Observación demo: seguimiento de participación en Prevención y salud.', 4, 3, 3),
+(22, '2026-11-10', 'Observación demo: seguimiento de participación en Apoyo escolar y nivelación primaria.', 4, 1, 4),
+(23, '2026-11-10', 'Observación demo: seguimiento de participación en Taller de panadería y repostería.', 4, 2, 5),
+(24, '2026-11-10', 'Observación demo: seguimiento de participación en Taller de música: charango y guitarra.', 4, 2, 8),
+(25, '2026-11-10', 'Observación demo: seguimiento de participación en Apoyo en humanidades.', 5, 1, 1),
+(26, '2026-11-10', 'Observación demo: seguimiento de participación en Producción agrícola.', 5, 2, 2),
+(27, '2026-11-10', 'Observación demo: seguimiento de participación en Prevención y salud.', 5, 3, 3),
+(28, '2026-11-10', 'Observación demo: seguimiento de participación en Apoyo escolar y nivelación primaria.', 5, 1, 4),
+(29, '2026-11-10', 'Observación demo: seguimiento de participación en Taller de panadería y repostería.', 5, 2, 5),
+(30, '2026-11-10', 'Observación demo: seguimiento de participación en Taller de música: charango y guitarra.', 5, 2, 8),
+(32, '2026-03-13', 'Se integra con entusiasmo al taller de panadería y muestra buena disposición para el trabajo en grupo.', 2, 2, 5),
+(33, '2026-03-20', 'Presentó dificultades para asistir con regularidad por responsabilidades laborales familiares; se coordinó con la trabajadora social.', 7, 1, 6),
+(34, '2026-04-08', 'Avanzó notablemente en lectura y escritura; se recomienda continuar con el refuerzo de matemáticas.', 1, 1, 4),
+(35, '2026-04-15', 'Participa activamente en el taller de arte y expresa sus emociones con mayor confianza.', 4, 1, 7),
+(36, '2026-04-22', 'La familia requiere apoyo con documentación de identidad para completar su inscripción escolar.', 14, 1, 4),
+(37, '2026-05-06', 'Muestra interés por la música y practica el charango fuera del horario del taller.', 10, 2, 8),
+(38, '2026-05-20', 'Se observa mejora en su autoestima y en la relación con sus compañeros durante las actividades deportivas.', 9, 3, 11),
+(39, '2026-06-03', 'Cumple con las normas de higiene y seguridad del taller de carpintería; buen desempeño manual.', 15, 1, 6),
+(40, '2026-06-17', 'Se conversó con la madre sobre la importancia de la asistencia continua al apoyo escolar.', 5, 1, 4),
+(41, '2026-07-08', 'Finalizó el módulo básico de computación y ya utiliza el correo electrónico para tareas escolares.', 3, 3, 9),
+(42, '2026-08-12', 'Inició el taller de emprendimiento con una idea de venta de repostería; requiere acompañamiento en costos.', 8, 3, 12),
+(43, '2026-09-09', 'Participó en la feria de emprendimientos de la Fundación y presentó su producto con seguridad.', 12, 3, 12),
+(44, '2026-09-23', 'Se encuentra en seguimiento psicológico por duelo familiar; asiste con regularidad y muestra apertura al diálogo.', 22, 1, NULL),
+(45, '2026-10-14', 'Colabora con el orden y la limpieza del espacio del taller; se destaca su compañerismo.', 19, 2, 10),
+(46, '2026-11-04', 'Cerró el año con asistencia constante y mejoras en sus calificaciones escolares; se sugiere continuar en 2027.', 1, 1, 4),
+(47, '2026-11-26', 'hoy salio de clase sin permiso', 6, 4, 10),
+(48, '2026-11-27', 'no asistio a clases', 17, 4, 6),
+(49, '2026-11-23', 'no vino a la clase', 4, 4, 3),
+(50, '2026-11-30', 'No vino prescensialmente por paro de transporte', 17, 4, 6);

@@ -1,8 +1,8 @@
 {
   "ExpandedNodes": [
     "",
-    "\\Presentacion"
+    "\\Aplicacion"
   ],
-  "SelectedNode": "\\Conexion.cs",
+  "SelectedNode": "\\Aplicacion\\Conexion.cs",
   "PreviewInSolutionExplorer": false
 }

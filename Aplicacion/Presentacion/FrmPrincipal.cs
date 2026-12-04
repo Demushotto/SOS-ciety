@@ -1,0 +1,371 @@
+using System;
+using System.Drawing;
+using System.Globalization;
+using System.Windows.Forms;
+
+namespace SeguimientoEducativo.Presentacion
+{
+    public class FrmPrincipal : BentoForm
+    {
+        internal static Color Hex(string c) => ColorTranslator.FromHtml(c);
+        static readonly Color Navy = Hex("#0F2A52");
+        static readonly Color Fondo = Hex("#F4F6FA");
+        static readonly Color Gris = Hex("#4B5563");
+        static readonly Color Azul = Hex("#1D4ED8");
+        static readonly Color Rojo = Hex("#D62F2F");
+        static readonly Color Amarillo = Hex("#F5B800");
+        const string Iconos = "Segoe MDL2 Assets";
+        readonly string _nombreEstudiante, _codigoEstudiante;
+        Form _moduloAbierto;
+
+        public FrmPrincipal(string nombre, string codigo)
+        {
+            _nombreEstudiante = nombre;
+            _codigoEstudiante = codigo;
+            Text = "Seguimiento Educativo - " + nombre;
+            Size = new Size(1160, 720);
+            MinimumSize = new Size(1000, 640);
+            StartPosition = FormStartPosition.CenterScreen;
+            Font = F("Segoe UI", 10F);
+            BackColor = Fondo;
+
+            // El último control agregado es el primero en acoplarse
+            Controls.Add(CrearModulos());       // Fill
+            Controls.Add(CrearEncabezado());    // Top
+            Controls.Add(CrearBarraLateral());  // Left
+            Controls.Add(CrearBarraEstado());   // Bottom
+        }
+
+        // ---------- Menú superior ----------
+        RoundedButton CrearMenu()
+        {
+            var menu = SettingsMenu.CreateContextMenu(
+                closeAction: () => Close(), closeText: "Volver a estudiantes");
+            var gear = new RoundedButton
+            {
+                Name = "btnConfiguracionPrincipal",
+                AccessibleName = "Configuración",
+                IconGlyph = "\uE713",
+                IconSize = 17F,
+                IconColor = Navy,
+                ForeColor = Navy,
+                BackColor = Color.White,
+                BorderRadius = 10F,
+                Size = new Size(44, 40),
+                Margin = Padding.Empty,
+                Padding = Padding.Empty,
+                ContextMenuStrip = menu
+            };
+            gear.Click += (sender, args) =>
+                menu.Show(gear, new Point(Math.Max(0, gear.Width - menu.Width), gear.Height));
+            return gear;
+        }
+
+        // ---------- Barra lateral ----------
+        Panel CrearBarraLateral()
+        {
+            var lateral = new BufferedTableLayoutPanel
+            {
+                Dock = DockStyle.Left, Width = 232, BackColor = Navy,
+                Margin = Padding.Empty, Padding = Padding.Empty,
+                ColumnCount = 1, RowCount = 2
+            };
+            lateral.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            lateral.RowStyles.Add(new RowStyle(SizeType.Absolute, 84F));
+            lateral.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+
+            var marca = new BufferedPanel { Dock = DockStyle.Fill, BackColor = Navy };
+            marca.Controls.Add(Etiqueta("", Iconos, 22F, Amarillo, 20, 24));
+            marca.Controls.Add(Etiqueta("SOS-ciety", "Segoe UI Semibold", 14F,
+                                        Color.White, 62, 18));
+            marca.Controls.Add(Etiqueta("Seguimiento Educativo", "Segoe UI", 9F,
+                                        Hex("#B8C4DA"), 64, 46));
+            lateral.Controls.Add(marca, 0, 0);
+
+            var navigation = new SidebarNavigationPanel(Navy);
+            string[] modulos = { "Resumen", "Datos personales",
+                "Asistencia", "Cursos", "Observaciones", "Progreso",
+                "Reportes" };
+            string[] iconos = { "", "", "", "",
+                "", "", "" };
+
+            for (int i = 0; i < modulos.Length; i++)
+            {
+                string modulo = modulos[i];
+                var boton = BotonNav(iconos[i], modulo, i == 0);
+                if (i > 0) boton.Click += (s, e) => AbrirModulo(modulo);
+                navigation.AddItem(boton);
+            }
+
+            var salir = BotonNav("", "Volver a estudiantes", false);
+            salir.Click += (s, e) => Close();
+            navigation.SetFooter(salir);
+            lateral.Controls.Add(navigation, 0, 1);
+            return lateral;
+        }
+
+        RoundedButton BotonNav(string icono, string texto, bool activo)
+        {
+            var boton = new RoundedButton
+            {
+                Text = texto, Height = 44, Margin = new Padding(5),
+                Cursor = Cursors.Hand, FlatStyle = FlatStyle.Flat,
+                ForeColor = Color.White,
+                TextAlign = ContentAlignment.MiddleLeft,
+                Padding = new Padding(52, 0, 0, 0),
+                Font = F("Segoe UI Medium", 10F),
+                BackColor = Navy,
+                BorderRadius = 10F,
+                IconGlyph = icono,
+                IconColor = Color.White,
+                IconSize = 13F,
+                NavigationItem = true,
+                NavigationActive = activo
+            };
+            boton.FlatAppearance.BorderSize = 0;
+            boton.FlatAppearance.MouseOverBackColor = Hex("#1E3F73");
+            return boton;
+        }
+
+        // ---------- Barra de estado ----------
+        StatusStrip CrearBarraEstado()
+        {
+            var barra = new AccentStatusStrip();
+            barra.Items.Add(new ToolStripStatusLabel("●")
+                { ForeColor = Color.Black });
+            barra.Items.Add(new ToolStripStatusLabel("Conectado a MySQL") { ForeColor = Color.Black });
+            barra.Items.Add(new ToolStripStatusLabel { Spring = true });
+            barra.Items.Add(new ToolStripStatusLabel(DateTime.Now.ToString(
+                "dddd, d 'de' MMMM 'de' yyyy  ·  HH:mm", new CultureInfo("es-BO")))
+            {
+                ForeColor = Color.Black,
+                Font = Theme.Font(9F, FontWeight.Bold)
+            });
+            barra.Items.Add(new ToolStripStatusLabel { Spring = true });
+            barra.Items.Add(new ToolStripStatusLabel("Rol: Educador") { ForeColor = Color.Black });
+            return barra;
+        }
+
+        // ---------- Encabezado ----------
+        Panel CrearEncabezado()
+        {
+            var panel = new BufferedPanel
+            {
+                Dock = DockStyle.Top,
+                Height = 104,
+                BackColor = Color.White,
+                Padding = new Padding(14, 8, 14, 8)
+            };
+            var layout = new BufferedTableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 3,
+                RowCount = 1,
+                BackColor = Color.White,
+                Padding = Padding.Empty,
+                Margin = Padding.Empty
+            };
+            layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
+            layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 60F));
+            layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
+            layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+
+            Color fichaAmarillo = Hex("#F5C400");
+            var identidad = new BentoCard
+            {
+                Dock = DockStyle.Fill,
+                FillColor = fichaAmarillo,
+                BorderColor = Color.FromArgb(25, 25, 25),
+                BorderThickness = 1.5F,
+                BorderRadius = 14F,
+                Padding = new Padding(12, 6, 12, 6),
+                Margin = new Padding(0, 2, 0, 2),
+                UseThemeSurface = false,
+                DecorativeWave = true
+            };
+            var datosIdentidad = new BufferedTableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 1,
+                RowCount = 2,
+                BackColor = fichaAmarillo,
+                Margin = Padding.Empty,
+                Padding = Padding.Empty
+            };
+            datosIdentidad.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            datosIdentidad.RowStyles.Add(new RowStyle(SizeType.Percent, 58F));
+            datosIdentidad.RowStyles.Add(new RowStyle(SizeType.Percent, 42F));
+            datosIdentidad.Controls.Add(new Label
+            {
+                Text = _nombreEstudiante,
+                Dock = DockStyle.Fill,
+                AutoSize = false,
+                AutoEllipsis = true,
+                TextAlign = ContentAlignment.MiddleCenter,
+                Font = Theme.Font(17F, FontWeight.Regular, "Segoe Print"),
+                ForeColor = Color.FromArgb(25, 25, 25),
+                Margin = Padding.Empty
+            }, 0, 0);
+            datosIdentidad.Controls.Add(new Label
+            {
+                Text = "Código " + _codigoEstudiante + "  ·  Fundación Estrellas en la Calle",
+                Dock = DockStyle.Fill,
+                AutoSize = false,
+                AutoEllipsis = true,
+                TextAlign = ContentAlignment.MiddleCenter,
+                Font = Theme.Font(9.5F, FontWeight.Regular, "Segoe Print"),
+                ForeColor = Color.FromArgb(25, 25, 25),
+                Margin = Padding.Empty
+            }, 0, 1);
+            identidad.Controls.Add(datosIdentidad);
+            layout.Controls.Add(identidad, 1, 0);
+            var opciones = CrearMenu();
+            opciones.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            opciones.Margin = Padding.Empty;
+            layout.Controls.Add(opciones, 2, 0);
+
+            panel.Controls.Add(layout);
+            return panel;
+        }
+
+        // ---------- Módulos (tarjetas) ----------
+        TableLayoutPanel CrearModulos()
+        {
+            var rejilla = new BufferedTableLayoutPanel
+            {
+                Dock = DockStyle.Fill, BackColor = Fondo,
+                ColumnCount = 3, RowCount = 2, Padding = new Padding(16)
+            };
+            for (int i = 0; i < 3; i++)
+                rejilla.ColumnStyles.Add(
+                    new ColumnStyle(SizeType.Percent, 100F / 3));
+            for (int i = 0; i < 2; i++)
+                rejilla.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+
+            rejilla.Controls.Add(Tarjeta("", "Datos personales",
+                "Ficha y datos de contacto.", Azul), 0, 0);
+            rejilla.Controls.Add(Tarjeta("", "Asistencia",
+                "Presentes y ausentes.", Rojo), 1, 0);
+            rejilla.Controls.Add(Tarjeta("", "Cursos",
+                "Cursos y actividades inscritas.", Amarillo), 2, 0);
+            rejilla.Controls.Add(Tarjeta("", "Observaciones",
+                "Comentarios de los educadores.", Azul), 0, 1);
+            rejilla.Controls.Add(Tarjeta("", "Progreso",
+                "Evaluaciones y avances.", Rojo), 1, 1);
+            rejilla.Controls.Add(Tarjeta("", "Reportes",
+                "Historial e indicadores.", Amarillo), 2, 1);
+            return rejilla;
+        }
+
+        Panel Tarjeta(string icono, string titulo,
+                      string detalle, Color acento)
+        {
+            // Panel externo = borde de 1 px; panel interno = contenido
+            var tarjeta = new BentoCard
+            {
+                Dock = DockStyle.Fill, Margin = new Padding(8),
+                Padding = new Padding(18), FillColor = Color.White,
+                BorderColor = Hex("#E5E7EB"), BorderThickness = 1F,
+                BorderRadius = 14F,
+                Cursor = Cursors.Hand
+            };
+            tarjeta.Controls.Add(Etiqueta(icono, Iconos, 24F, Navy, 22, 26));
+            tarjeta.Controls.Add(Etiqueta(titulo, "Segoe UI Semibold",
+                13F, Hex("#111827"), 22, 88));
+            tarjeta.Controls.Add(Etiqueta(detalle, "Segoe UI", 10F,
+                Gris, 22, 122));
+            tarjeta.Controls.Add(new Label
+            {
+                Text = "Abrir  →", Dock = DockStyle.Bottom, Height = 46,
+                Font = F("Segoe UI Semibold", 10F),
+                ForeColor = Theme.Accent, Padding = new Padding(22, 0, 0, 14),
+                TextAlign = ContentAlignment.MiddleLeft
+            });
+
+            // Un clic en cualquier parte de la tarjeta abre el módulo
+            void Abrir(object s, EventArgs e) => AbrirModulo(titulo);
+            tarjeta.Click += Abrir;
+            foreach (Control c in tarjeta.Controls) c.Click += Abrir;
+            tarjeta.HoverGrowthEnabled = true;
+            return tarjeta;
+        }
+
+        // ---------- Utilidades ----------
+        // Crea una fuente con alternativa segura: si la fuente pedida no
+        // está instalada (por ejemplo Segoe MDL2 Assets en Windows
+        // antiguos), usa Segoe UI en su lugar en vez de lanzar una
+        // excepción y romper el formulario al abrirse.
+        internal static Font F(string fuente, float tamano)
+        {
+            return Styles.F(fuente, tamano);
+        }
+
+        static Label Etiqueta(string texto, string fuente, float tamano,
+                              Color color, int x, int y)
+        {
+            return new Label
+            {
+                Text = texto, Font = F(fuente, tamano),
+                ForeColor = color, AutoSize = true,
+                 Location = new Point(x, y)
+            };
+        }
+
+        void AbrirModulo(string modulo)
+        {
+            if (_moduloAbierto != null && !_moduloAbierto.IsDisposed)
+            {
+                _moduloAbierto.Close();
+                _moduloAbierto = null;
+            }
+
+            Form siguiente = null;
+            switch (modulo)
+            {
+                case "Datos personales":
+                    siguiente = new FrmDatosPersonales(_nombreEstudiante,
+                                                       _codigoEstudiante);
+                    break;
+                case "Asistencia":
+                    siguiente = new FrmAsistenciaEstudiante(_nombreEstudiante,
+                                                            _codigoEstudiante);
+                    break;
+                case "Cursos":
+                    siguiente = new FrmCursos(_nombreEstudiante, _codigoEstudiante);
+                    break;
+                case "Progreso":
+                    siguiente = new FrmProgreso(_nombreEstudiante, _codigoEstudiante);
+                    break;
+                case "Observaciones":
+                    siguiente = new FrmObservaciones(_nombreEstudiante, _codigoEstudiante);
+                    break;
+                case "Reportes":
+                    siguiente = new FrmReportes(_nombreEstudiante, _codigoEstudiante);
+                    break;
+                default:
+                    MessageBox.Show("Este módulo está en construcción.",
+                        modulo + " - " + _nombreEstudiante,
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    break;
+            }
+
+            if (siguiente != null)
+            {
+                _moduloAbierto = siguiente;
+                siguiente.FormClosed += (s, e) =>
+                {
+                    if (ReferenceEquals(_moduloAbierto, siguiente))
+                        _moduloAbierto = null;
+                };
+                siguiente.Show(this);
+            }
+        }
+    }
+}
+
+// Para probar, en Program.cs:
+// Application.Run(new FrmPrincipal(
+//     "Nombre del estudiante", "EEC-2026-0001"));
+// Desde la lista de estudiantes se abriría con los datos del
+// estudiante elegido: new FrmPrincipal(nombre, codigo).Show();
+
