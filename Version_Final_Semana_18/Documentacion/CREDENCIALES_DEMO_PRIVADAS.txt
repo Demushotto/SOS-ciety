@@ -1,0 +1,34 @@
+CREDENCIALES DEMO - USO INTERNO
+================================
+No versionar este archivo. No incluir en el ZIP del cliente ni en la guía pública.
+Cambiar estas claves antes de una entrega real.
+
+Administrador
+  Nombre: Oscar Bustamante Zurita
+  ID: 4
+  Correo: oscar.bustamante@estrellasenlacalle.org
+  Contraseña: S0s#Estrella!26
+
+Docente
+  Nombre: Lucía Fernanda Paredes Rojas
+  ID: 1
+  Correo: lucia.paredes.demo@estrellasenlacalle.org
+  Contraseña: Luci4#Aula!2026
+
+Docente
+  Nombre: Diego Marcelo Rojas Alarcón
+  ID: 2
+  Correo: diego.rojas.demo@estrellasenlacalle.org
+  Contraseña: D1ego!Taller#26
+
+Docente
+  Nombre: Valeria Natalia Flores Quispe
+  ID: 3
+  Correo: valeria.flores.demo@estrellasenlacalle.org
+  Contraseña: V4leria*Curso!26
+
+Docente
+  Nombre: Jenny Borda
+  ID: 5
+  Correo: jennyborda@gmail.com
+  Contraseña: Jenn7!Apoyo#26
