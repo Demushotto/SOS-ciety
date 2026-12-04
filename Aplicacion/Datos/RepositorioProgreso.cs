@@ -4,13 +4,7 @@ using MySqlConnector;
 
 namespace SeguimientoEducativo.Datos
 {
-    // ══════════════════════════════════════════════════════════════
-    //  Modelo matemático del proyecto (capítulo 2, sección 1 del informe)
-    //    CA = asistencias        CF = faltas        TA = CA + CF
-    //    PA = CA / TA x 100      PF = CF / TA x 100
-    //    PAG = CA / TA del curso completo x 100
-    //    Alerta de revisión si CF >= 2
-    // ══════════════════════════════════════════════════════════════
+    
     public static class CalculosProgreso
     {
         public const int FaltasParaAlerta = 2;
